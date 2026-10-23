@@ -1,0 +1,68 @@
+{
+  "studio": {
+    "title": "Fanglao Dance Studio | Vientiane | Facebook",
+    "pageUrl": "https://www.facebook.com/2180227848974630/",
+    "photos": [
+      {
+        "src": "assets/organizer/fanglao-studio-1.jpg",
+        "caption": "FANGLAO DANCE STUDIO",
+        "alt": "Fanglao Dance Studio team and dance programmes",
+        "sourceUrl": "https://www.facebook.com/photo/?fbid=1661284139332291&set=a.528646685929381",
+        "width": 1945,
+        "height": 720
+      },
+      {
+        "src": "assets/organizer/fanglao-studio-2.jpg",
+        "caption": "FANGLAO · DANCE CLASS",
+        "alt": "Dance teacher and students at Fanglao Dance Studio",
+        "sourceUrl": "https://www.facebook.com/photo/?fbid=122151807177188628&set=a.122134089459188628",
+        "width": 1080,
+        "height": 1440
+      }
+    ]
+  },
+  "event": {
+    "title": "Fanglao Creative Event | Facebook",
+    "pageUrl": "https://www.facebook.com/profile.php?id=61589581273526",
+    "photos": [
+      {
+        "src": "assets/organizer/fanglao-event-1.jpg",
+        "caption": "FANGLAO CREATIVE EVENT",
+        "alt": "Fanglao Creative Event services and festival production",
+        "sourceUrl": "https://www.facebook.com/photo/?fbid=122099780889319375&set=a.122099716953319375",
+        "width": 2048,
+        "height": 1154
+      }
+    ]
+  },
+  "performance": {
+    "title": "ຮັບອອກແບບ - ການສະແດງເຕັ້ນ ໂດຍ Fanglao Studio | Vientiane | Facebook",
+    "pageUrl": "https://www.facebook.com/profile.php?id=61566428499341",
+    "photos": [
+      {
+        "src": "assets/organizer/fanglao-performance-1.jpg",
+        "caption": "FANGLAO · NAREE ANNIVERSARY",
+        "alt": "Fanglao contemporary dance performance at Naree anniversary",
+        "sourceUrl": "https://www.facebook.com/photo/?fbid=1528891289276558&set=pcb.1527684589397228",
+        "width": 1439,
+        "height": 960
+      },
+      {
+        "src": "assets/organizer/fanglao-performance-2.jpg",
+        "caption": "FANGLAO · LIVE PERFORMANCE",
+        "alt": "Fanglao dancers performing on stage under spotlights",
+        "sourceUrl": "https://www.facebook.com/photo/?fbid=122132108006547616&set=a.122103339854547616",
+        "width": 2048,
+        "height": 1152
+      },
+      {
+        "src": "assets/organizer/fanglao-performance-3.jpg",
+        "caption": "FANGLAO · EVENT PERFORMANCE",
+        "alt": "Fanglao dance team at a live brand event",
+        "sourceUrl": "https://www.facebook.com/photo/?fbid=122206815818547616&set=pcb.122206816820547616",
+        "width": 1280,
+        "height": 960
+      }
+    ]
+  }
+}

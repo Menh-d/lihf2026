@@ -1,0 +1,53 @@
+/* Illustrated campaign map. Pin positions communicate sequence, not geography. */
+.beer-route-board{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;margin-bottom:24px;align-items:stretch}
+.beer-route-map{border:1px solid #dce3d6;border-radius:26px;overflow:hidden;min-width:0;background:#f0f3eb}
+.beer-route-map-header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid #dce3d6;background:#f9fbf7}
+.beer-map-kicker{font:750 10px/1.6 var(--ff-body);letter-spacing:1px;color:#25412f}
+.beer-map-key{font:600 8px/1.6 var(--ff-body);color:#5c7565;letter-spacing:.5px;white-space:nowrap}
+.beer-route-canvas{position:relative;height:450px;isolation:isolate}
+.beer-city-base,.beer-route-lines,.beer-route-pins{position:absolute;inset:0;width:100%;height:100%}
+.beer-city-base{z-index:-2}.beer-route-lines{z-index:-1;overflow:visible}
+.beer-route-lines-tall{display:none}
+.beer-route-line-halo{stroke:#fff;stroke-width:14;fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.beer-route-line{stroke:#087f47;stroke-width:4;fill:none;stroke-linecap:round;stroke-dasharray:9 8;vector-effect:non-scaling-stroke}
+.beer-route-pin{position:absolute;left:var(--pin-x);top:var(--pin-y);transform:translateX(-50%);border:0;background:transparent;padding:0;width:154px;text-align:center;color:#25412f;z-index:1;outline-offset:8px}
+.beer-pin-marker{display:grid;place-items:center;width:42px;height:42px;margin-inline:auto;transform:translateY(-50%);border:3px solid #fff;border-radius:50%;position:relative;background:#fff;color:#087f47;box-shadow:0 3px 12px #173f2420;font:800 14px/1 var(--ff-body);transition:background .2s,color .2s,box-shadow .2s}
+.beer-pin-marker::after{content:'';position:absolute;bottom:-6px;left:50%;width:10px;height:10px;transform:translateX(-50%) rotate(45deg);background:inherit;border-right:2px solid #fff;border-bottom:2px solid #fff;z-index:-1}
+.beer-pin-label{display:flex;flex-direction:column;gap:4px;margin-top:-11px;padding:11px 10px;background:#fffffff2;border:1px solid #d5dfd0;border-radius:14px;box-shadow:0 3px 10px #173f2409;transition:border-color .2s,background .2s}
+.beer-pin-week{font:700 8px/1.3 var(--ff-body);letter-spacing:.8px;color:#6c7d6d}
+.beer-pin-label strong{font:750 12px/1.3 var(--ff-body);letter-spacing:-.3px;overflow-wrap:break-word}
+.beer-route-pin[aria-pressed=true]{z-index:2}
+.beer-route-pin[aria-pressed=true] .beer-pin-marker{background:#087f47;color:#fff;box-shadow:0 0 0 5px #087f4722,0 4px 14px #173f2420}
+.beer-route-pin[aria-pressed=true] .beer-pin-label{border-color:#087f47;background:#fff}
+.beer-route-pin-final .beer-pin-marker{background:#173e2b;color:#fff;font-size:19px}
+.beer-route-pin-final .beer-pin-label{background:#087f47;border-color:#087f47;color:#fff}
+.beer-route-pin-final .beer-pin-week{color:#daefe2}
+.beer-route-pin-final[aria-pressed=true] .beer-pin-label{background:#075530;color:#fff}
+.beer-route-pin:hover .beer-pin-label{border-color:#087f47}
+.beer-map-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;background:#f9fbf7;border-top:1px solid #dce3d6;color:#6c786a;font:400 10px/1.6 var(--ff-lao)}
+.beer-map-instruction{color:#087f47}
+.beer-route-sidebar{display:flex;flex-direction:column;min-width:0;background:#f4f6f1;border:1px solid #dce3d6;border-radius:26px;overflow:hidden}
+.beer-route-details{flex:1;min-width:0;padding:26px}
+.beer-route-details>.stop-col,.beer-route-details>.stop-col.final-destination{display:flex;flex-direction:column;padding:0;gap:26px;border:0;background:transparent;min-width:0;grid-column:auto}
+.beer-route-details .stop-indicator{font:800 45px/1 var(--ff-body);letter-spacing:-2px;margin:0;background:transparent;border:0;box-shadow:none;color:#087f47}
+.beer-route-details .stop-card-inner,.beer-route-details .final-destination .stop-card-inner{display:flex;flex-direction:column;gap:15px;padding:0;background:transparent;border:0}
+.beer-route-details .stop-date-pill{font-size:10px;line-height:1.8;color:#087f47;letter-spacing:0}
+.beer-route-details .stop-venue-name{font-size:28px;line-height:1.12;letter-spacing:-.8px;color:#191919}
+.beer-route-details .stop-venue-lao{font-size:12px;line-height:1.7;margin:0;color:#687365}
+.beer-route-details .stop-detail-row{display:block;padding-top:16px;border-top:1px solid #dce3d6}
+.beer-route-details .stop-detail-row .k{font-size:11px;color:#6d796a;display:block;margin-bottom:6px}
+.beer-route-details .stop-detail-row .v{font-size:12px;line-height:1.8;text-align:left;color:#25412f}
+.beer-route-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;border-top:1px solid #dce3d6}
+.beer-route-controls button{width:34px;height:34px;border:1px solid #cedac7;border-radius:50%;background:#fff;color:#087f47;font:600 17px/1 var(--ff-body);display:grid;place-items:center}
+.beer-route-controls button:hover{background:#e4eee0}
+.beer-route-counter{font:650 9px/1.5 var(--ff-body);letter-spacing:.4px;color:#5f735f}
+.beer-route-sidebar.is-final{background:#087f47;border-color:#087f47}
+.beer-route-sidebar.is-final :is(.stop-indicator,.stop-date-pill,.stop-venue-name,.big-stat,.stat-desc,.beer-route-counter){color:#fff}
+.beer-route-sidebar.is-final .stop-indicator{font-size:30px;letter-spacing:0}
+.beer-route-sidebar.is-final .big-stat{font-size:74px;line-height:1;letter-spacing:-3px}
+.beer-route-sidebar.is-final .stat-desc{font-size:12px;line-height:1.85}
+.beer-route-sidebar.is-final .beer-route-controls{border-color:#ffffff30}
+@media(max-width:1100px){.beer-route-board{grid-template-columns:minmax(0,1fr) 260px;gap:14px}.beer-route-details{padding:22px}.beer-route-map-header{flex-direction:column;align-items:flex-start;gap:4px;padding:15px 18px}.beer-route-canvas{height:460px}.beer-route-pin{width:140px}.beer-pin-label strong{font-size:11px}.beer-map-footer{flex-direction:column;align-items:flex-start;gap:3px;padding:12px 16px}}
+@media(max-width:850px){.beer-route-board{grid-template-columns:1fr}.beer-route-canvas{height:430px}.beer-route-map-header{flex-direction:row;align-items:center;padding:18px 20px}.beer-map-footer{flex-direction:row}.beer-route-details>.stop-col{gap:20px}.beer-route-details{padding:24px}.beer-route-details .stop-card-inner{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}.beer-route-details .stop-date-pill,.beer-route-details .stop-venue-name,.beer-route-details .stop-venue-lao{grid-column:1/-1}.beer-route-details>.stop-col.final-destination{display:grid;grid-template-columns:35px 1fr}.beer-route-details .final-destination .stop-card-inner{display:grid;grid-template-columns:70px 1fr}.beer-route-details .final-destination .big-stat{grid-row:2}.beer-route-details .final-destination .stop-venue-name{grid-column:2;grid-row:2;align-self:center}.beer-route-details .final-destination .stat-desc{grid-column:1/-1}}
+@media(max-width:600px){.beer-route-map,.beer-route-sidebar{border-radius:22px}.beer-route-map-header{flex-direction:column;align-items:flex-start;gap:5px;padding:16px 18px}.beer-map-kicker{font-size:9px;letter-spacing:.8px}.beer-map-key{font-size:8px}.beer-route-canvas{height:590px}.beer-route-lines-wide{display:none}.beer-route-lines-tall{display:block}.beer-route-pin{left:var(--pin-mobile-x);top:var(--pin-mobile-y);width:140px}.beer-pin-marker{width:44px;height:44px}.beer-pin-label{padding:10px 8px}.beer-pin-label strong{font-size:11px}.beer-pin-week{font-size:8px;letter-spacing:.4px}.beer-map-footer{font-size:10px;padding:13px 16px}.beer-route-details{padding:24px}.beer-route-details>.stop-col{gap:20px}.beer-route-details .stop-indicator{font-size:34px}.beer-route-details .stop-venue-name{font-size:27px}.beer-route-details .stop-card-inner{display:flex}.beer-route-controls{padding:14px 22px}.beer-route-controls button{width:40px;height:40px}}
+@media(prefers-reduced-motion:reduce){.beer-route-board *{transition:none!important}}

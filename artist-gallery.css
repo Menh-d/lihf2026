@@ -1,0 +1,75 @@
+#lao-artists{background:#080808!important;width:100%!important;max-width:none!important;padding:28px 0 22px!important;border:0!important;border-radius:0!important;overflow:hidden!important}
+#lao-artists .cf-stage-wrapper,#lao-artists #cf-active-detail{display:none!important}
+#lao-artists .lao-artists-header{padding:0 24px!important;margin:0 auto 20px!important;max-width:1000px!important;text-align:center!important}
+#lao-artists .lao-artists-eyebrow{color:#ef443b!important;justify-content:center!important}
+#lao-artists .lao-artists-h2{color:#fff!important;font:700 clamp(26px,3.4vw,46px)/1.08 'Inter',sans-serif!important;letter-spacing:-.045em!important;margin:12px 0!important}
+#lao-artists .lao-artists-lead-p{color:#aaa!important;font-size:12px!important;line-height:1.65!important}
+.kinetic-stage{position:relative;height:350px;overflow:hidden}
+.kinetic-card{position:absolute;left:50%;top:12px;width:260px;height:320px;border:2px solid #e5e5e5;border-radius:28px;overflow:hidden;padding:0;background:#333;cursor:pointer;transition:transform .75s cubic-bezier(.22,.61,.36,1);color:#fff;text-align:left}
+.kinetic-card>img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .3s}
+.kinetic-card.centered>img,.kinetic-card:hover>img{filter:none}
+.kinetic-caption{position:absolute;inset:0;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(transparent 45%,#000c)}
+.kinetic-caption strong{font:600 24px/1 'Inter',sans-serif;letter-spacing:-.04em}
+.kinetic-caption small{font:400 9px/1.5 'Inter',sans-serif;margin-top:6px}
+.kinetic-controls{display:flex;justify-content:center;gap:8px;padding-top:12px}
+.kinetic-controls button{background:#fff;color:#111;border:0;border-radius:9px;padding:10px 14px;font:600 13px 'Inter',sans-serif;cursor:pointer}
+.kinetic-controls button:nth-child(2){background:#cc0000;color:#fff}
+.artist-flip-dialog{width:min(760px,94vw);max-height:90svh;padding:0;border:1px solid #555;border-radius:24px;background:#151515;color:#fff;overflow:auto;margin:auto;perspective:1400px}
+.artist-flip-dialog::backdrop{background:#000b;backdrop-filter:blur(8px)}
+.artist-flip-panel{position:relative;transform-style:preserve-3d;animation:artist-open .65s ease both}
+.artist-flip-front{position:absolute;inset:0;backface-visibility:hidden;animation:artist-front .65s both;pointer-events:none;overflow:hidden;border-radius:24px}
+.artist-flip-front img{width:100%;height:100%;object-fit:cover}
+.artist-flip-back{padding:28px;animation:artist-back .65s both}
+.artist-dialog-close{position:absolute;right:16px;top:12px;background:#333;color:#fff;border:0;border-radius:50%;width:34px;height:34px;font-size:24px;cursor:pointer}
+.artist-dialog-kicker{color:#ff6258;font:600 10px 'Inter',sans-serif;letter-spacing:.1em}
+.artist-flip-back h2{font:700 34px/1.1 'Inter',sans-serif!important;color:#fff;margin:12px 40px 10px 0}
+.artist-members,.artist-description{font:400 12px/1.6 'Inter','Noto Sans Lao',sans-serif;color:#bbb;margin:8px 0}
+.artist-track-heading{font:600 12px 'Inter','Noto Sans Lao',sans-serif!important;color:#ff6258;margin:22px 0 10px}
+.artist-track-row{padding:12px 0;border-top:1px solid #ffffff25}
+.artist-track-play{display:block;background:transparent;border:0;color:#fff;text-decoration:none;text-align:left;font:600 14px/1.5 'Inter','Noto Sans Lao',sans-serif;padding:0;cursor:pointer}
+.artist-track-play.playing{color:#ff6258}
+.artist-track-row small{display:block;color:#999;font-size:11px;margin:4px 0 0 20px}
+.artist-inline-player:empty{display:none}
+.artist-inline-player{margin-top:16px;aspect-ratio:16/9;background:#000}
+.artist-inline-player iframe{width:100%;height:100%;border:0}
+@keyframes artist-open{from{transform:scale(.72) rotateY(-70deg);opacity:.3}to{transform:scale(1) rotateY(0);opacity:1}}
+@keyframes artist-front{0%,45%{opacity:1}65%,100%{opacity:0;visibility:hidden}}
+@keyframes artist-back{0%,45%{opacity:0}75%,100%{opacity:1}}
+@media(max-width:600px){.kinetic-card{width:215px;height:280px}.kinetic-stage{height:310px}.artist-flip-back{padding:22px}.artist-flip-back h2{font-size:28px!important}}
+@media(prefers-reduced-motion:reduce){.kinetic-card{transition:none}.artist-flip-panel,.artist-flip-back{animation:none}.artist-flip-front{display:none}}
+.artist-youtube-link{display:inline-block;font:500 10px 'Inter',sans-serif;color:#ff827a;margin-top:6px;text-decoration:none}
+.artist-youtube-link:hover{text-decoration:underline}
+/* Edge-filling cards and a spring-like iOS card expansion. */
+.kinetic-card{width:var(--artist-card-width,260px);height:350px}
+.kinetic-stage{height:385px}
+.artist-flip-dialog{width:min(850px,94vw);border-radius:30px;background:#19191d;box-shadow:0 24px 100px #0007;overflow-x:hidden}
+.artist-flip-panel{animation:ios-artist-expand .72s cubic-bezier(.2,.8,.2,1) both;transform-origin:center;will-change:transform,opacity}
+.artist-flip-front{animation:ios-artist-cover .72s ease both;z-index:2;backface-visibility:hidden}
+.artist-flip-front img{object-fit:contain;background:#19191d}
+.artist-flip-back{padding:28px;animation:ios-artist-content .72s ease both;backface-visibility:hidden}
+.artist-album-header{display:grid;grid-template-columns:170px minmax(0,1fr);gap:24px;align-items:center;margin:4px 0 22px;padding-right:20px}
+.artist-album{width:170px;height:170px;object-fit:cover;border-radius:18px;box-shadow:0 12px 24px #0005}
+.artist-identity{min-width:0}
+.artist-identity h2{margin:10px 0!important;font-size:clamp(24px,3vw,38px)!important;letter-spacing:-.04em}
+.artist-dialog-close{z-index:4}
+@keyframes ios-artist-expand{0%{opacity:.5;transform:translate(var(--artist-origin-x,0px),var(--artist-origin-y,30px)) scale(.48) rotateY(-22deg);border-radius:38px}65%{opacity:1;transform:translate(0,0) scale(1.015) rotateY(3deg)}100%{opacity:1;transform:translate(0,0) scale(1) rotateY(0)}}
+@keyframes ios-artist-cover{0%,25%{opacity:1;transform:rotateY(0)}60%,100%{opacity:0;transform:rotateY(80deg);visibility:hidden}}
+@keyframes ios-artist-content{0%,22%{opacity:0;transform:rotateY(-30deg)}75%,100%{opacity:1;transform:rotateY(0)}}
+@media(max-width:600px){.kinetic-card{height:280px}.kinetic-stage{height:310px}.artist-album-header{grid-template-columns:100px minmax(0,1fr);gap:14px;padding-right:12px}.artist-album{width:100px;height:100px;border-radius:12px}.artist-identity h2{font-size:24px!important}.artist-members{font-size:10px}.artist-flip-back{padding:22px}}
+@media(prefers-reduced-motion:reduce){.artist-flip-panel,.artist-flip-back{animation:none!important}.artist-flip-front{display:none!important}}
+/* Music-player track controls, with YouTube's real playback controls below. */
+button.artist-track-play{display:flex;align-items:center;gap:12px;width:100%;min-height:42px}
+.artist-play-circle{display:flex;align-items:center;justify-content:center;flex:0 0 38px;width:38px;height:38px;border:1px solid #ffffff45;border-radius:50%;background:#ffffff12;font-size:13px;color:#fff;padding-left:2px;transition:background .2s,transform .2s}
+button.artist-track-play:hover .artist-play-circle,button.artist-track-play.playing .artist-play-circle{background:#cc0000;border-color:#e33;transform:scale(1.05)}
+.artist-song-title{flex:1;min-width:0}
+.artist-track-row small,.artist-youtube-link{margin-left:50px}
+.artist-inline-player{overflow:hidden;border-radius:14px;border:1px solid #39393f}
+.artist-player-message{color:#ddd;font:400 13px/1.7 'Inter','Noto Sans Lao',sans-serif;padding:20px}
+/* Album-driven background, crossfading independently from the cards. */
+#lao-artists{position:relative!important;isolation:isolate;background:#101014!important}
+.artist-adaptive-backdrop{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#101014}
+.artist-backdrop-layer{position:absolute;inset:-70px;background-size:cover;background-position:center;filter:blur(50px) saturate(1.4);transform:scale(1.13);opacity:0;transition:opacity 1.1s ease}
+.artist-backdrop-layer.is-current{opacity:.7}
+.artist-adaptive-backdrop::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,12,.78),rgba(8,8,12,.3) 50%,rgba(8,8,12,.7))}
+#lao-artists .lao-artists-header,.kinetic-gallery{position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){.artist-backdrop-layer{transition:none}}

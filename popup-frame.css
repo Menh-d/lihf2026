@@ -1,0 +1,45 @@
+/* Shared sculpted frame: LIHF red, ivory and charcoal. */
+:is(.activity-modal-overlay,.guest-bio-modal,.benefits-matrix-modal-overlay,.d1-modal){background:rgba(15,8,8,.78)!important;backdrop-filter:blur(14px)!important;padding:24px!important}
+:is(.activity-modal-container,.guest-bio-card,.benefits-matrix-modal-container,.artist-flip-dialog,.fullscreen-tv-modal-content,#kv-modal>div){border:7px solid #f8f6f3!important;border-radius:34px!important;background:#111114!important;box-shadow:0 24px 80px #0007,0 0 0 1px #ffffff35!important;overflow:hidden;position:relative}
+.artist-flip-dialog{overflow:auto!important}
+.artist-flip-dialog::backdrop{background:#150808ba;backdrop-filter:blur(14px)}
+.act-modal-header{margin:7px 7px 0!important;border-radius:23px 23px 30px 30px!important;min-height:210px!important}
+.act-modal-header-overlay{background:linear-gradient(100deg,#190606c9,#12080844),linear-gradient(0deg,#111114,transparent 90%)!important}
+.act-modal-title{font-family:Inter,sans-serif!important;font-weight:700!important;letter-spacing:-.045em!important}
+:is(.act-modal-close,.guest-bio-close,.bmm-close-btn,.artist-dialog-close,.fp-modal-close-btn,#kv-modal .d1-modal-close,#retro-tv-modal .d1-modal-close){top:12px!important;right:12px!important;width:44px!important;height:44px!important;border:5px solid #f8f6f3!important;border-radius:50%!important;background:#cc0000!important;color:white!important;display:grid!important;place-items:center!important;font:26px/1 Inter,sans-serif!important;box-shadow:none!important;z-index:20!important;cursor:pointer}
+.act-modal-tabs{background:#f8f6f3!important;padding:7px!important;gap:6px!important;border:0!important}
+.act-tab-btn{border:0!important;border-radius:22px!important;background:#222226!important;color:#ddd!important;padding:13px 12px!important;transition:background .2s}
+.act-tab-btn.active{background:#cc0000!important;color:#fff!important;box-shadow:none!important}
+.act-modal-body{background:#111114!important;padding:24px 30px!important}
+.act-modal-footer{background:#f8f6f3!important;border:0!important;padding:12px 18px!important;gap:12px!important;flex-wrap:wrap}
+.act-modal-nav-btn{background:#222226!important;color:#fff!important;border:0!important;border-radius:24px!important;padding:11px 18px!important}
+.act-modal-cta{background:#cc0000!important;color:white!important;border-radius:24px!important;padding:12px 22px!important}
+.act-modal-badge,.act-modal-prize{border-color:#ef443b!important;border-radius:18px!important;color:#fff!important;background:#b90000b8!important}
+.guest-bio-inner{padding:7px;gap:0!important}
+.guest-bio-photo{border-radius:24px!important;object-fit:cover!important}
+.guest-bio-body{background:#111114!important;padding:30px!important;border-radius:24px!important}
+.guest-bio-name{color:#fff!important;font-family:Inter,sans-serif!important}
+.guest-bio-role,.guest-bio-country{color:#ef443b!important}
+.guest-bio-text-en,.guest-bio-text-lao{color:#ccc!important}
+.bmm-header{background:#111114!important;border-radius:24px!important;padding-right:72px!important}
+.bmm-title{color:#fff!important}
+.bmm-close-btn:hover,.act-modal-close:hover,.guest-bio-close:hover{background:#ef443b!important}
+#floorplan-fullscreen-modal{inset:18px!important;width:calc(100% - 36px)!important;height:calc(100% - 36px)!important;border:7px solid #f8f6f3!important;border-radius:34px!important;overflow:hidden!important;background:#111114!important;box-sizing:border-box!important}
+.fp-modal-header{background:#f8f6f3!important;color:#111!important;padding-right:72px!important}
+.fp-modal-title{color:#111!important}
+.fp-modal-tab-btn{border-radius:24px!important}
+.fp-modal-tab-btn.active{background:#cc0000!important;color:white!important}
+.fp-modal-stage,.fp-modal-img-wrap{border-radius:24px!important;overflow:hidden!important}
+.artist-flip-back{background:#111114!important;border-radius:26px!important}
+.artist-dialog-header{padding-right:44px}
+#kv-modal>div{padding:7px 7px 14px!important}
+#kv-modal img{border:0!important;box-shadow:none!important;border-radius:24px!important}
+@media(max-width:640px){
+:is(.activity-modal-overlay,.guest-bio-modal,.benefits-matrix-modal-overlay,.d1-modal){padding:8px!important}
+:is(.activity-modal-container,.guest-bio-card,.benefits-matrix-modal-container,.artist-flip-dialog,.fullscreen-tv-modal-content,#kv-modal>div){border-width:4px!important;border-radius:24px!important;max-width:calc(100vw - 16px)!important}
+.act-modal-body{padding:18px!important}.act-modal-header{padding:60px 18px 20px!important;height:auto!important}.act-modal-title{font-size:28px!important}.act-modal-tabs{flex-wrap:wrap!important}.act-tab-btn{flex:1 1 40%!important;font-size:11px!important}.guest-bio-body{padding:20px!important}
+#floorplan-fullscreen-modal{inset:8px!important;width:calc(100% - 16px)!important;height:calc(100% - 16px)!important;border-width:4px!important;border-radius:24px!important}
+}
+
+/* Native artist dialogs must stay in the viewport, outside document flow. */
+.artist-flip-dialog{position:fixed!important;inset:0!important;margin:auto!important;overscroll-behavior:contain}

@@ -1,0 +1,44 @@
+/* Keep the finished composition while removing decorative rendering work. */
+/* Match component-level !important animation rules as well as the base styles. */
+html.lihf-lightweight :is(body,#hero,#about,#battles,#marketing,#venue,#packages,#overview,#organizer,#contact,#page-intro,#lao-artists,#floating-tv-launcher,#retro-tv-modal) *,
+html.lihf-lightweight :is(body,#hero,#about,#battles,#marketing,#venue,#packages,#overview,#organizer,#contact,#page-intro,#lao-artists,#floating-tv-launcher,#retro-tv-modal) *::before,
+html.lihf-lightweight :is(body,#hero,#about,#battles,#marketing,#venue,#packages,#overview,#organizer,#contact,#page-intro,#lao-artists,#floating-tv-launcher,#retro-tv-modal) *::after{
+ animation:none!important;
+ transition:none!important;
+ will-change:auto!important;
+ backdrop-filter:none!important;
+ -webkit-backdrop-filter:none!important;
+}
+html.lihf-lightweight{scroll-behavior:auto!important}
+html.lihf-lightweight :is(.ambient-glow,.mascot-stage-ambient-glow,.noise-overlay,.artist-adaptive-backdrop,.tilt-card-glow,#intro-cursor,#curtains-canvas){display:none!important}
+/* The animated front cover normally disappears at the end of its animation. */
+html.lihf-lightweight .artist-flip-front{display:none!important}
+html.lihf-lightweight :is(.artist-flip-panel,.artist-flip-back){opacity:1!important}
+html.lihf-lightweight :is(.ru,.rl,.rr){opacity:1!important;transform:none!important}
+html.lihf-lightweight :is(.notched-card,.aud-glow-card):hover{transform:none!important;translate:none!important}
+html.lihf-lightweight .aud-card-visual img{transform:none!important}
+html.lihf-lightweight #hero .hiphop-hero-bg-container{filter:none!important}
+html.lihf-lightweight dialog::backdrop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+
+/* Short, user-triggered feedback only. No looping or frame-by-frame scripts. */
+html.lihf-lightweight :is(body,#hero,#about,#battles,#marketing,#venue,#packages,#overview,#organizer,#contact,#lao-artists,#main-nav,#floating-tv-launcher) :is(button,a,.acc-banner){
+ transition:background-color .16s ease,color .16s ease,border-color .16s ease!important;
+}
+html.lihf-lightweight :is(#about,#battles,#guests) :is(.notched-card,.guest-sphere-card,.aud-glow-card){
+ transition:translate .18s ease,border-color .18s ease!important;
+}
+@media(hover:hover){
+ html.lihf-lightweight :is(#about,#battles,#guests) :is(.notched-card,.guest-sphere-card,.aud-glow-card):hover{translate:0 -2px!important}
+}
+html.lihf-lightweight #lao-artists .kinetic-card{transition:transform .22s ease,border-color .16s ease!important}
+html.lihf-lightweight :is(#activity-detail-modal.active,#guest-bio-modal.is-active,#kv-modal.open,.artist-flip-dialog[open]) :is(.activity-modal-container,.guest-bio-card,.artist-flip-panel){
+ animation:lihf-popup-enter .18s ease-out both!important;
+}
+@keyframes lihf-popup-enter{from{translate:0 5px}to{translate:0 0}}
+@media(prefers-reduced-motion:reduce){
+ html.lihf-lightweight :is(body,#hero,#about,#battles,#marketing,#venue,#packages,#overview,#organizer,#contact,#lao-artists,#main-nav,#floating-tv-launcher,#activity-detail-modal,#guest-bio-modal,#kv-modal) :is(button,a,.acc-banner,.notched-card,.guest-sphere-card,.aud-glow-card,.kinetic-card,.activity-modal-container,.guest-bio-card,.artist-flip-panel){animation:none!important;transition:none!important;translate:none!important}
+ html.lihf-lightweight .artist-flip-dialog[open] .artist-flip-panel{animation:none!important;translate:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html.lihf-lightweight :is(#activity-detail-modal.active,#guest-bio-modal.is-active,#kv-modal.open,.artist-flip-dialog[open]) :is(.activity-modal-container,.guest-bio-card,.artist-flip-panel){animation:none!important;translate:none!important}
+}

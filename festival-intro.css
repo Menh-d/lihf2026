@@ -1,0 +1,90 @@
+@font-face {font-family:"Rajdhani";src:url("assets/fonts/Rajdhani-Bold.ttf") format("truetype");font-style:normal;font-weight:700;font-display:swap;}
+/* A red / black industrial poster, revealed once in short graphic sections. */
+#page-intro {--fi-red:#e53224;--fi-black:#121411;position:fixed!important;inset:0!important;z-index:99999!important;display:block;overflow:auto!important;background:var(--fi-red)!important;color:var(--fi-black)!important;padding:22px!important;box-sizing:border-box;cursor:auto!important;font-family:Inter,'Noto Sans Lao',sans-serif!important;isolation:isolate}
+#page-intro * {box-sizing:border-box}
+#page-intro .fi-backdrop {position:fixed;inset:0;z-index:-1;background:var(--fi-red);pointer-events:none}
+#page-intro.fi-leaving {background:transparent!important;pointer-events:none;overflow:hidden!important}
+#page-intro .fi-shell {display:flex;flex-direction:column;min-height:calc(100svh - 44px);max-width:1880px;margin:auto;gap:0}
+#page-intro .fi-panel {position:relative;background:var(--fi-red)}
+#page-intro button,#page-intro a {font-family:Inter,sans-serif!important;cursor:pointer;touch-action:manipulation}
+#page-intro :is(button,a):focus-visible {outline:3px solid #fff2bc!important;outline-offset:4px}
+#page-intro .fi-header {display:grid;grid-template-columns:130px 1fr 100px;align-items:center;gap:20px;padding:14px 18px;background:var(--fi-black);color:var(--fi-red);flex-shrink:0}
+#page-intro .fi-logo {display:flex;align-items:center;justify-content:center;padding:7px 10px;background:transparent;height:60px;text-decoration:none}
+#page-intro .fi-logo img {width:100%;height:100%;object-fit:contain;filter:none;mix-blend-mode:normal}
+#page-intro h1 {margin:0;font:900 clamp(32px,4.2vw,74px)/.97 Inter,sans-serif!important;letter-spacing:-.065em;text-transform:uppercase;color:var(--fi-red)!important}
+#page-intro .fi-word {display:inline-block}
+#page-intro #intro-skip-btn {display:flex;align-items:center;justify-content:center;gap:10px;color:var(--fi-red);background:transparent;border:1px solid currentColor;padding:12px 10px;font-weight:800;font-size:11px;border-radius:0;white-space:nowrap}
+#page-intro #intro-skip-btn span {font-size:25px;line-height:1}
+#page-intro #intro-skip-btn:hover {background:var(--fi-red);color:var(--fi-black)}
+#page-intro .fi-belt {display:grid;grid-template-columns:1fr 1.35fr .65fr;align-items:center;gap:28px;padding:18px 0;flex-shrink:0}
+#page-intro .fi-belt p {margin:0;font:850 clamp(23px,2.5vw,43px)/.98 Inter,sans-serif;letter-spacing:-.055em}
+#page-intro .fi-dot-arrows {display:flex;gap:clamp(10px,2vw,36px);padding-left:4px}
+#page-intro .fi-dot-arrows i {display:block;width:31px;height:50px;background:radial-gradient(circle at 4px 4px,var(--fi-black) 0 3px,transparent 3.4px),radial-gradient(circle at 15px 15px,var(--fi-black) 0 3px,transparent 3.4px),radial-gradient(circle at 26px 25px,var(--fi-black) 0 3px,transparent 3.4px),radial-gradient(circle at 15px 35px,var(--fi-black) 0 3px,transparent 3.4px),radial-gradient(circle at 4px 46px,var(--fi-black) 0 3px,transparent 3.4px)}
+#page-intro .fi-belt-code {display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px;font:800 9px/1.2 Inter,sans-serif;letter-spacing:.06em}
+#page-intro .fi-belt-code b {grid-column:2;grid-row:1/3;font-size:46px;line-height:1}
+#page-intro .fi-rule {display:block;position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--fi-black);transform-origin:left;pointer-events:none}
+#page-intro .fi-details {display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;padding:13px 0;flex-shrink:0}
+#page-intro .fi-details div {display:flex;flex-direction:column;gap:3px;font:700 8px/1.25 Inter,sans-serif}
+#page-intro .fi-details b {font-weight:850;font-size:10px}
+#page-intro .fi-main {display:grid;grid-template-columns:40% 60%;flex:1;min-height:300px}
+#page-intro .fi-edition {display:flex;flex-direction:column;justify-content:center;padding:24px 26px 17px 0!important;min-width:0}
+#page-intro .fi-eyebrow {font:800 11px/1.2 Inter,sans-serif;letter-spacing:.16em;margin-bottom:8px}
+#page-intro h2 {margin:0;font:900 clamp(29px,3.5vw,62px)/.92 Inter,sans-serif!important;letter-spacing:-.055em;color:var(--fi-black)!important}
+#page-intro .fi-year {margin:16px 0 12px;font:800 clamp(85.5px,10.8vw,198px)/.82 'Akira Expanded',Inter,sans-serif;letter-spacing:-.07em;white-space:nowrap}
+#page-intro .fi-edition-bottom {display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--fi-black);padding-top:10px;font:800 9px/1 Inter,sans-serif;letter-spacing:.04em}
+#page-intro .fi-edition-bottom b {font-size:19px;margin-left:6px}
+#page-intro .fi-crew {border-left:1px solid var(--fi-black);padding:17px 0 17px 22px!important;display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+#page-intro .fi-crew-heading,#page-intro .fi-crew-footer {display:flex;justify-content:space-between;align-items:center;gap:10px;font:800 8px/1.3 Inter,sans-serif;letter-spacing:.08em}
+#page-intro .fi-crew-heading {padding-bottom:12px;border-bottom:1px solid var(--fi-black)}
+#page-intro .fi-crew-heading>span:last-child {font-size:16px;letter-spacing:.18em}
+#page-intro .fi-mascots {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;align-items:end;margin:15px 0;flex:1}
+#page-intro .fi-mascots figure {background:var(--fi-red);position:relative;margin:0;min-width:0;display:flex;flex-direction:column;align-self:stretch;justify-content:flex-end;overflow:hidden}
+#page-intro .fi-mascot-index {font:800 7px/1.2 Inter,sans-serif;letter-spacing:.04em;align-self:flex-start;margin-bottom:9px;border-left:2px solid currentColor;padding-left:5px}
+#page-intro .fi-mascots img {display:block;width:100%;height:clamp(180px,28svh,360px);object-fit:contain;object-position:center bottom;filter:grayscale(1) contrast(1.35);mix-blend-mode:multiply}
+#page-intro .fi-mascots figcaption {font:850 8px/1.2 Inter,sans-serif;text-align:center;margin-top:10px;padding:8px 0;border-top:1px solid currentColor}
+#page-intro .fi-crew-footer {font-size:7px;letter-spacing:.06em}
+#page-intro .fi-crew-footer>span:last-child {white-space:nowrap;font-size:10px;letter-spacing:.18em}
+#page-intro .fi-routes {flex-shrink:0;border-top:2px solid var(--fi-black);padding:12px 0 0}
+#page-intro .fi-route-heading {display:flex;justify-content:space-between;gap:10px;margin-bottom:10px;font:850 9px/1.3 Inter,sans-serif;letter-spacing:.08em}
+#page-intro .fi-route-heading [lang="lo"] {font:750 10px/1.2 'Noto Sans Lao',sans-serif;letter-spacing:0}
+#page-intro .fi-choices {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#page-intro .fi-choice {display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:7px;border:2px solid var(--fi-black);border-radius:0;padding:13px 18px;background:var(--fi-red);color:var(--fi-black)}
+#page-intro .fi-choice-home {background:var(--fi-black);color:var(--fi-red)}
+#page-intro .fi-choice-meta,#page-intro .fi-choice-note {font-size:8px;font-weight:800;line-height:1.2;letter-spacing:.08em}
+#page-intro .fi-choice-title {display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:clamp(20px,2.5vw,40px);font-weight:900;line-height:1;letter-spacing:-.04em}
+#page-intro .fi-choice-title>span {font-size:1.2em;line-height:.8}
+#page-intro .fi-choice:hover {background:#f5e1c8;color:var(--fi-black)}
+#page-intro .fi-choice:active {background:#f4b47b;color:var(--fi-black)}
+#page-intro .fi-footer {background:var(--fi-red)!important;color:var(--fi-black)!important;display:flex;justify-content:space-between;align-items:center;gap:15px;padding:12px 0 0!important;font:750 7px/1.2 Inter,sans-serif;letter-spacing:.06em;flex-shrink:0}
+#page-intro .fi-footer button {background:none;border:0;border-bottom:1px solid currentColor;border-radius:0;color:var(--fi-black);padding:2px 0;font-size:8px;font-weight:850;letter-spacing:.04em}
+#page-intro .fi-footer button:hover {color:#fff2bc}
+@media(min-width:1700px) {#page-intro {padding:30px!important}#page-intro .fi-shell {min-height:calc(100svh - 60px)}#page-intro .fi-main {grid-template-columns:38% 62%}#page-intro .fi-mascots img {height:clamp(250px,34svh,440px)}}
+@media(max-width:1100px) {#page-intro .fi-header {grid-template-columns:100px 1fr 74px;gap:12px;padding:13px}#page-intro .fi-logo {height:49px}#page-intro h1 {font-size:clamp(27px,4.8vw,46px)!important}#page-intro #intro-skip-btn {font-size:9px;padding:10px 7px}#page-intro .fi-main {grid-template-columns:36% 64%}#page-intro .fi-year {font-size:9.45vw}#page-intro .fi-crew {padding-left:15px!important}#page-intro .fi-mascots img {height:190px}#page-intro .fi-crew-footer>span:last-child {display:none}#page-intro .fi-edition {padding-right:18px!important}#page-intro .fi-edition-bottom {font-size:7px}}
+@media(max-width:650px) {
+ #page-intro {padding:12px!important}#page-intro .fi-shell {min-height:calc(100svh - 24px)}
+ #page-intro .fi-header {grid-template-columns:66px 1fr 45px;gap:9px;padding:10px}#page-intro .fi-logo {height:38px;padding:5px}#page-intro h1 {font-size:clamp(22px,6vw,36px)!important;letter-spacing:-.06em}#page-intro #intro-skip-btn {font-size:7px;border:0;padding:6px 0;gap:3px}#page-intro #intro-skip-btn span {font-size:18px}
+ #page-intro .fi-belt {grid-template-columns:66px 1fr auto;gap:12px;padding:15px 0}#page-intro .fi-dot-arrows {gap:0;padding:0}#page-intro .fi-dot-arrows i {width:26px;transform:scale(.75);transform-origin:left}#page-intro .fi-dot-arrows i:last-child {display:none}#page-intro .fi-belt p {font-size:clamp(20px,5.2vw,31px)}#page-intro .fi-belt-code {display:block}#page-intro .fi-belt-code span {display:none}#page-intro .fi-belt-code b {font-size:34px}
+ #page-intro .fi-details {gap:8px;padding:10px 0}#page-intro .fi-details div {font-size:6px}#page-intro .fi-details b {font-size:7px}#page-intro .fi-details div:last-of-type {text-align:right}
+ #page-intro .fi-main {display:flex;flex-direction:column;min-height:0;flex:1}#page-intro .fi-edition {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:17px 0 12px!important;align-items:center}#page-intro .fi-eyebrow {grid-column:1;align-self:end;margin:0;font-size:7px;letter-spacing:.08em}#page-intro h2 {grid-column:1;align-self:start;font-size:clamp(25px,7vw,41px)!important}#page-intro .fi-year {grid-column:2;grid-row:1/3;font-size:clamp(45px,12.6vw,76.5px);margin:0;justify-self:end}#page-intro .fi-edition-bottom {grid-column:1/-1;padding-top:7px;font-size:7px}#page-intro .fi-edition-bottom b {font-size:13px}
+ #page-intro .fi-crew {border-left:0;border-top:1px solid var(--fi-black);padding:10px 0 12px!important;flex:1}#page-intro .fi-crew-heading {font-size:6px;padding-bottom:7px}#page-intro .fi-crew-heading>span:last-child {font-size:12px}#page-intro .fi-mascots {margin:9px 0 3px;gap:3px}#page-intro .fi-mascot-index {font-size:5px;padding-left:3px;margin-bottom:5px}#page-intro .fi-mascots img {height:clamp(112px,19svh,185px)}#page-intro .fi-mascots figcaption {font-size:6px;margin-top:5px;padding:6px 0}#page-intro .fi-crew-footer {display:none}
+ #page-intro .fi-routes {padding-top:9px}#page-intro .fi-route-heading {font-size:7px;margin-bottom:8px;letter-spacing:.04em}#page-intro .fi-route-heading [lang="lo"] {font-size:8px}#page-intro .fi-choices {gap:7px}#page-intro .fi-choice {padding:10px 9px;gap:7px}#page-intro .fi-choice-meta,#page-intro .fi-choice-note {font-size:5.5px;letter-spacing:.04em}#page-intro .fi-choice-title {font-size:clamp(15px,4.3vw,24px)}#page-intro .fi-footer {font-size:6px;gap:8px;padding:9px 0 0!important}#page-intro .fi-footer>span:last-child {display:none}#page-intro .fi-footer button {font-size:6px}
+}
+@media(max-height:800px) and (min-width:1001px) {#page-intro {padding:14px!important}#page-intro .fi-shell {min-height:calc(100svh - 28px)}#page-intro .fi-header {padding:10px 15px}#page-intro .fi-logo {height:45px}#page-intro h1 {font-size:42px!important}#page-intro .fi-belt {padding:12px 0}#page-intro .fi-belt p {font-size:27px}#page-intro .fi-details {padding:10px 0}#page-intro .fi-main {min-height:250px}#page-intro .fi-mascots img {height:175px}#page-intro .fi-year {font-size:126px}#page-intro h2 {font-size:36px!important}#page-intro .fi-choice {padding:10px 16px}#page-intro .fi-choice-title {font-size:25px}}
+
+@media(max-width:650px) {#page-intro .fi-mascots figure {justify-content:center}}
+@media(max-width:650px) and (max-height:700px) {
+ #page-intro {padding:10px!important}#page-intro .fi-shell {min-height:calc(100svh - 20px)}
+ #page-intro .fi-belt {padding:10px 0}#page-intro .fi-belt p {font-size:20px}#page-intro .fi-details {padding:8px 0}
+ #page-intro .fi-edition {padding:12px 0 10px!important}#page-intro h2 {font-size:25px!important}
+ #page-intro .fi-crew {padding:8px 0!important}#page-intro .fi-mascots img {height:102px}#page-intro .fi-mascots {margin:6px 0 2px}
+ #page-intro .fi-choice {padding:8px;gap:5px}#page-intro .fi-footer {padding:8px 0 0!important}
+}
+
+/* Supplied festival title font; keep the year in its original display face. */
+#page-intro .fi-edition :is(.fi-eyebrow,h2) {font-family:"Rajdhani",sans-serif!important;font-weight:700!important;}
+
+/* All three lines of the festival name share one Rajdhani Bold size. */
+#page-intro .fi-festival-title>span {display:block;font:inherit;letter-spacing:inherit;}
+@media(max-width:650px) {
+ #page-intro .fi-edition .fi-festival-title {grid-column:1;grid-row:1/3;align-self:center;font-size:clamp(18px,5vw,30px)!important;line-height:1;letter-spacing:-.025em;}
+}

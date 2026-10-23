@@ -1,0 +1,72 @@
+#hero .hero-hanging-sign{position:relative;isolation:isolate;width:100%;box-sizing:border-box;padding:28px;background:linear-gradient(130deg,#fff,#f2f2ef);border:7px solid #b90000;border-radius:30px;box-shadow:-7px 7px 0 #730000,-14px 14px 0 #490000,0 22px 34px #0002;display:grid;gap:18px;margin:36px 0 16px;transform:perspective(1600px) rotateY(3deg);transform-origin:center;}
+#hero .hero-hanging-sign:before,#hero .hero-hanging-sign:after{content:'';position:absolute;top:-50px;height:44px;width:3px;background:linear-gradient(90deg,#aaa,#eee,#777);z-index:-1}
+#hero .hero-hanging-sign:before{left:15%}#hero .hero-hanging-sign:after{right:15%}
+#hero .hero-hanging-sign .d1-headline{display:grid!important;grid-template-columns:1fr auto!important;column-gap:16px!important;align-items:center!important;text-align:left!important}
+#hero .hero-hanging-sign .d1-hl-line:not(.d1-hl-year){font-size:clamp(20px,2.2vw,34px)!important;line-height:1.12!important;grid-column:1!important;letter-spacing:-.045em!important}
+#hero .hero-hanging-sign .d1-hl-year{grid-column:2!important;grid-row:1/span 2!important;font-size:clamp(44px,5.2vw,80px)!important;line-height:1!important;padding-left:16px!important;border-left:1px solid #ccc}
+#hero .hero-hanging-sign .hero-date-countdown-card{border:0!important;border-top:1px solid #ccc!important;border-radius:0!important;background:transparent!important;padding:16px 0 0!important;margin:0!important}
+#hero .hero-hanging-sign .hero-date-top{flex-wrap:wrap!important;gap:10px!important}
+#hero .hero-hanging-sign .hero-event-date-large{font-size:clamp(17px,1.6vw,24px)!important}
+#hero .hero-hanging-sign .hero-sub-blurb{font-size:13px!important;line-height:1.65!important;margin:0!important;border-top:1px solid #ddd;padding-top:14px!important}
+@media(max-width:600px){#hero .hero-hanging-sign{transform:none;padding:18px;border-width:5px;border-radius:24px;gap:12px;box-shadow:-4px 4px 0 #730000,-8px 8px 0 #490000,0 16px 24px #0002}#hero .hero-hanging-sign .d1-headline{column-gap:8px!important}#hero .hero-hanging-sign .d1-hl-year{font-size:40px!important;padding-left:8px!important}#hero .hero-hanging-sign .d1-hl-line:not(.d1-hl-year){font-size:18px!important}}
+#hero .hero-hanging-sign .d1-headline,#hero .hero-hanging-sign .d1-hl-line{opacity:1!important;visibility:visible!important;transform:none!important;animation:none!important;clip-path:none!important;-webkit-text-fill-color:currentColor!important}
+#hero .hero-hanging-sign .d1-hl-line{color:#191919!important}#hero .hero-hanging-sign .d1-hl-year{color:#cc0000!important}
+/* Compact sign interior with a visible, stable title. */
+#hero .hero-hanging-sign{padding:20px 24px!important;gap:12px!important;margin:24px 0 10px!important;border-width:6px!important;border-radius:26px!important}
+#hero .hero-hanging-sign:before,#hero .hero-hanging-sign:after{height:32px!important;top:-38px!important}
+#hero .hero-hanging-sign .d1-headline{width:100%!important;min-height:0!important;padding:0!important;margin:0!important;row-gap:3px!important;filter:none!important}
+#hero .hero-hanging-sign .d1-hl-line{filter:none!important;text-shadow:none!important;min-height:0!important;margin:0!important;padding-top:0!important;padding-bottom:0!important}
+#hero .hero-hanging-sign .glitch:before,#hero .hero-hanging-sign .glitch:after{display:none!important}
+#hero .hero-hanging-sign .hero-date-countdown-card{padding-top:12px!important}
+#hero .hero-hanging-sign .hero-countdown-wrapper{margin-top:14px!important;padding:0!important;gap:10px!important}
+#hero .hero-hanging-sign .countdown-status-indicator{margin:0 0 8px!important}
+#hero .hero-hanging-sign .hero-sub-blurb{padding-top:10px!important;font-size:12px!important;line-height:1.6!important}
+#hero .hero-hanging-sign .hero-date-top{align-items:center!important;justify-content:space-between!important}
+#hero .hero-hanging-sign .hero-venue-tag{font-size:10px!important;padding:7px 10px!important}
+#hero .hero-left-col{gap:16px!important}
+@media(max-width:600px){#hero .hero-hanging-sign{padding:16px!important;gap:10px!important}#hero .hero-hanging-sign .d1-headline{grid-template-columns:1fr!important}#hero .hero-hanging-sign .d1-hl-year{grid-column:1!important;grid-row:3!important;border-left:0!important;padding-left:0!important;font-size:44px!important}#hero .hero-hanging-sign .hero-date-top{flex-direction:column!important;align-items:flex-start!important}}
+#hero .hero-hanging-sign .d1-hl-line{mix-blend-mode:normal!important}
+/* Reveal the event photography behind the opening sign. */
+#hero .hiphop-hero-bg-container{opacity:.85!important;filter:contrast(1.04) saturate(1.08)!important}
+#hero .hero-dark-scrim{background:linear-gradient(90deg,rgba(255,255,255,.52),rgba(255,255,255,.2) 55%,rgba(255,255,255,.12)),linear-gradient(0deg,rgba(255,255,255,.95),rgba(255,255,255,.1) 38%,rgba(255,255,255,.12))!important}
+#hero .hero-hanging-sign{background:linear-gradient(130deg,#fff,#f5f5f2)!important}
+#hero .hero-sub-blurb{color:#444!important}
+#hero .hiphop-circle-item .hiphop-label{background:rgba(255,255,255,.92);border-radius:6px;padding:3px 6px}
+#hero .d1-award-chip{background:rgba(255,255,255,.94)!important}
+#hero .hiphop-hero-bg-container{opacity:1!important;z-index:1!important}
+#hero .hiphop-bg-slide{filter:brightness(.92) contrast(1.04) saturate(1.05)!important}
+#hero .hero-dark-scrim{background:linear-gradient(90deg,#ffffff60,#ffffff20),linear-gradient(0deg,#fffffff0,transparent 45%)!important}
+#hero .d1-awards-row.hero-impact-ticker{display:block!important;overflow:hidden!important;border-radius:14px!important;background:#cc0000!important;padding:0!important;border:1px solid #e63333!important;max-width:100%!important}
+#hero .hero-impact-track{display:flex;width:max-content;animation:hero-impact-loop 22s linear infinite;will-change:transform}
+#hero .hero-impact-group{display:flex;flex-shrink:0;align-items:center}
+#hero .hero-impact-ticker .d1-award-chip{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:12px!important;min-width:235px!important;padding:18px 24px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:white!important;opacity:1!important;transform:none!important}
+#hero .hero-impact-ticker .d1-award-name{font:700 26px/1 Inter,sans-serif!important;color:white!important;white-space:nowrap}
+#hero .hero-impact-ticker .d1-award-count{font:600 10px/1.3 Inter,sans-serif!important;color:white!important;letter-spacing:.08em!important;white-space:nowrap}
+#hero .hero-impact-ticker .chip-mono-icon{color:#fff!important;opacity:.8!important}
+#hero .hero-impact-ticker .d1-award-chip:after{content:'✦';color:#ffb3b3;margin-left:14px;font-size:14px}
+#hero .hero-impact-ticker:hover .hero-impact-track{animation-play-state:paused}
+@keyframes hero-impact-loop{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){#hero .hero-impact-track{animation:none}#hero .d1-awards-row.hero-impact-ticker{overflow-x:auto!important}}
+/* Physical sign housing: satin enamel rim, continuous depth and inset face. */
+#hero .hero-hanging-sign{
+ border:7px solid transparent!important;
+ border-radius:30px!important;
+ background:linear-gradient(145deg,#fff 0%,#fafaf7 48%,#eaeae7 100%) padding-box,linear-gradient(140deg,#fa5148 0%,#db1710 18%,#a20b06 62%,#750600 100%) border-box!important;
+ transform:perspective(1600px) rotateY(-5deg) rotateX(1deg) rotateZ(.35deg);
+ box-shadow:inset 0 2px 1px #fff,inset 0 -2px 3px #00000016,-1px 1px 0 #9b100a,-2px 2px 0 #97100a,-3px 3px 0 #921009,-4px 4px 0 #8d0f08,-5px 5px 0 #880e08,-6px 6px 0 #820d07,-7px 7px 0 #7c0c06,-8px 8px 0 #740b05,-9px 9px 0 #6b0a05,-10px 10px 0 #610904,-11px 11px 0 #540803,0 24px 28px -12px #0006,0 50px 60px -28px #0004!important;
+ overflow:visible!important;
+}
+#hero .hero-hanging-sign::before,#hero .hero-hanging-sign::after{
+ width:4px!important;top:-65px!important;height:60px!important;
+ background:linear-gradient(90deg,#595a58 0%,#aaa 22%,#f4f4ef 48%,#a3a49f 68%,#666 100%)!important;
+ border-radius:2px 2px 0 0;box-shadow:1px 0 2px #0003;
+}
+#hero .hero-sign-hardware{position:absolute;inset:0;pointer-events:none}
+#hero .hero-sign-hardware span{position:absolute;top:-9px;width:16px;height:7px;border-radius:4px 4px 0 0;background:linear-gradient(#c2c3bd,#71736e);box-shadow:inset 0 1px 1px #fff8,0 1px 2px #0004}
+#hero .hero-sign-hardware span:first-child{left:calc(15% - 6px)}
+#hero .hero-sign-hardware span:last-child{right:calc(15% - 6px)}
+#hero .hero-hanging-sign .hero-date-countdown-card{border-top-color:#d6d6d1!important}
+#hero .hero-hanging-sign .hero-sub-blurb{border-top-color:#d6d6d1!important;color:#62625e!important}
+#hero .hero-hanging-sign .hero-venue-tag{background:#f5eeeb!important;border:1px solid #e8ded8!important;border-radius:5px!important}
+#hero .hero-hanging-sign .flip{filter:none!important;text-shadow:none!important}
+@media(max-width:600px){#hero .hero-hanging-sign{transform:none;border-width:5px!important;border-radius:24px!important;box-shadow:inset 0 2px 1px #fff,-1px 1px 0 #950e08,-2px 2px 0 #890d07,-3px 3px 0 #7c0c06,-4px 4px 0 #6b0a05,-5px 5px 0 #540803,0 18px 24px -10px #0005!important}#hero .hero-hanging-sign::before,#hero .hero-hanging-sign::after{height:38px!important;top:-43px!important}}

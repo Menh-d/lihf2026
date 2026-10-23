@@ -1,0 +1,54 @@
+/* Packaging-led campaign layer. Palette is interpreted from LBC's product image. */
+body.beer-lihf{--bg-green:#006b35;--bg-forest:#004c2b;--bg-silver:#e7ece7;--bg-gold:#c4a65e;--green-brand:var(--bg-green);--green-neon:var(--bg-green);--green-dark:var(--bg-forest)}
+.beer-lihf .top-nav{border-bottom-color:var(--bg-gold)}
+.beer-lihf .nav-brand .tag{background:var(--bg-green);color:#fff;border-bottom:2px solid var(--bg-gold)}
+.beer-lihf .beer-lanyard-yellow{background:var(--bg-silver);color:var(--bg-forest);border-block:2px solid var(--bg-gold)}
+.beer-lihf .beer-lanyard-green{background:var(--bg-green);border-block:2px solid var(--bg-gold)}
+.beer-lihf .hero-banner{background:#f8faf7}
+.beer-lihf .hero-photo-bg{opacity:.19}
+.beer-lihf .beer-hero-line,.beer-lihf .beer-date-notice>strong{color:var(--bg-green)}
+.beer-lihf .beer-sign-heading{border-bottom-color:var(--bg-gold)}
+.beer-lihf .beer-hero-art{isolation:isolate}
+.beer-lihf .beer-hero-art::before{content:'';position:absolute;inset:11% 0 6%;z-index:-1;background:linear-gradient(135deg,transparent 47%,#006b350a 48%,#006b350a 50%,transparent 51%),linear-gradient(45deg,transparent 47%,#006b350a 48%,#006b350a 50%,transparent 51%);background-size:38px 38px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.beer-lihf .beer-hero-product{position:absolute;left:0;bottom:8%;height:82%;width:34%;object-fit:contain;z-index:2}
+.beer-lihf .beer-hero-mascot{width:79%;margin-left:21%;}
+.beer-lihf .beer-art-lockup{right:0;top:-4px}
+.beer-lihf .path-step.final{background:var(--bg-silver);border-top:3px solid var(--bg-gold)}
+.beer-lihf .path-step.final b{color:var(--bg-green)}
+.beer-lihf .beer-section-toggle{background:var(--bg-silver);border-bottom-color:var(--bg-green);border-top:2px solid var(--bg-gold)}
+.beer-lihf .beer-section-toggle:hover{background:#d9e5db}
+.beer-lihf .beer-toggle-num{color:var(--bg-green)}
+.beer-lihf .beer-section-toggle .neon-text{color:var(--bg-green)}
+.beer-lihf .beer-brand-story{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.4fr);margin:8px 0 36px;background:var(--bg-forest);color:#fff;overflow:hidden;border-block:2px solid var(--bg-gold)}
+.beer-lihf .beer-brand-product{min-height:490px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:38px 22px 26px;background:linear-gradient(135deg,transparent 46%,#ffffff0a 47%,#ffffff0a 49%,transparent 50%),linear-gradient(45deg,transparent 46%,#ffffff0a 47%,#ffffff0a 49%,transparent 50%),linear-gradient(110deg,#006b35,#003d23);background-size:52px 52px,52px 52px,100% 100%;border-right:1px solid #c4a65e70}
+.beer-lihf .beer-brand-product>img{height:390px;width:auto;max-width:100%;object-fit:contain;margin:12px 0}
+.beer-lihf .beer-brand-edition,.beer-lihf .beer-brand-origin{font:700 10px/1.5 Inter,sans-serif;letter-spacing:.14em;color:#eff3ec;text-align:center}
+.beer-lihf .beer-brand-origin{color:#deca90}
+.beer-lihf .beer-brand-copy{padding:clamp(26px,4vw,68px);align-self:center;min-width:0}
+.beer-lihf .beer-brand-kicker{font:700 11px/1.5 Inter,sans-serif;letter-spacing:.16em;color:#deca90;margin:0 0 18px}
+.beer-lihf .beer-brand-copy h3{font:700 clamp(35px,4vw,65px)/.95 Rajdhani,sans-serif;color:#fff;margin:0 0 24px;letter-spacing:-.025em}
+.beer-lihf .beer-brand-copy h3 span{color:#dbe8dc}
+.beer-lihf .beer-brand-copy>p[lang]{color:#fff;font:500 15px/1.95 'Noto Sans Lao',sans-serif;margin:0 0 12px;max-width:680px}
+.beer-lihf .beer-brand-context{color:#d1dfd3;font:400 12px/1.8 Inter,sans-serif;max-width:620px}
+.beer-lihf .beer-brand-facts{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid #c4a65e80;padding:18px 0;margin:24px 0 20px;gap:16px}
+.beer-lihf .beer-brand-facts dt{font:700 9px/1.5 Inter,sans-serif;letter-spacing:.12em;color:#cddbcc}
+.beer-lihf .beer-brand-facts dd{font:700 30px/1.1 Rajdhani,sans-serif;color:#fff;margin:6px 0 0}
+.beer-lihf .beer-brand-signature{display:flex;gap:5px;align-items:center;margin-bottom:16px}
+.beer-lihf .beer-brand-signature i{width:19px;height:19px;border:1px solid #ffffff70;background:#009b49}
+.beer-lihf .beer-brand-signature i:nth-child(2){background:var(--bg-silver)}
+.beer-lihf .beer-brand-signature i:nth-child(3){background:#fff}
+.beer-lihf .beer-brand-signature i:nth-child(4){background:var(--bg-gold)}
+.beer-lihf .beer-brand-signature span{font:600 8px/1.5 Inter,sans-serif;letter-spacing:.07em;margin-left:8px;color:#dce6da}
+.beer-lihf .beer-brand-source{display:inline-block;font:500 10px/1.8 Inter,sans-serif;color:#dfca91;text-underline-offset:4px;text-decoration:underline}
+.beer-lihf .beer-brand-source:focus-visible{outline:2px solid #fff;outline-offset:5px}
+.beer-lihf .beer-crew-strip{border-block-color:var(--bg-gold)}
+.beer-lihf .beer-green,.beer-lihf .why-box.beer-green,.beer-lihf .target-box.beer-green,.beer-lihf .final-destination.beer-green{background:var(--bg-green)}
+.beer-lihf #contact{background:var(--bg-silver);border-top:4px solid var(--bg-gold)}
+.beer-lihf .cta-slogans .neon-text{color:var(--bg-green)}
+@media(min-width:1800px){.beer-lihf .beer-brand-product>img{height:480px}.beer-lihf .beer-brand-product{min-height:570px}}
+@media(max-width:850px){.beer-lihf .beer-brand-story{grid-template-columns:minmax(200px,.7fr) minmax(0,1fr)}.beer-lihf .beer-brand-product>img{height:330px}.beer-lihf .beer-brand-copy{padding:28px 24px}.beer-lihf .beer-brand-copy h3{font-size:38px}}
+@media(max-width:600px){.beer-lihf .beer-brand-story{grid-template-columns:1fr;margin-bottom:24px}.beer-lihf .beer-brand-product{min-height:0;padding:25px 18px 22px;border-right:0;border-bottom:1px solid #c4a65e70}.beer-lihf .beer-brand-product>img{height:300px}.beer-lihf .beer-brand-copy{padding:28px 22px}.beer-lihf .beer-brand-copy h3{font-size:39px}.beer-lihf .beer-brand-copy>p[lang]{font-size:13px}.beer-lihf .beer-brand-facts dd{font-size:26px}.beer-lihf .beer-hero-product{height:78%;left:4%;width:28%}.beer-lihf .beer-hero-mascot{width:76%;margin-left:24%}}
+
+/* Full posters retain their headlines and date blocks in both category cards. */
+.beer-lihf #competition .comp-item-card .comp-photo-wrap{aspect-ratio:4/5;height:auto;background:#004c2b}
+.beer-lihf #competition .comp-item-card .comp-photo-wrap img{display:block;width:100%;height:100%;object-fit:contain;background:#004c2b;object-position:center}

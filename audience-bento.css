@@ -1,0 +1,44 @@
+/* Audience bento: photo, editorial demographic, two stacked market tiles. */
+#about .aud-poster-section{width:100%!important;max-width:none!important;padding:20px 20px 24px!important;box-sizing:border-box!important;background:#fff!important}
+#about .aud-poster-header{max-width:850px!important;margin:0 auto 24px!important;text-align:center!important}
+#about .aud-poster-title{font:700 clamp(27px,3.3vw,46px)/1.08 Inter,sans-serif!important;letter-spacing:-.045em!important;margin:12px 0!important;color:#191919!important}
+#about .aud-poster-lao-sub{font-size:14px!important;line-height:1.7!important;color:#666!important}
+#about .aud-glow-grid{display:grid!important;grid-template-columns:1fr 1fr 1fr!important;grid-template-rows:1fr 1fr!important;gap:16px!important;max-width:none!important;width:100%!important;margin:0!important}
+#about .aud-glow-card{position:relative!important;min-height:0!important;height:auto!important;border:0!important;border-radius:24px!important;box-shadow:none!important;overflow:hidden!important;transform:none!important;padding:0!important;background:#f1f1ef!important}
+#about .aud-glow-card:before,#about .aud-glow-card:after,#about .aud-card-fog{display:none!important}
+#about .aud-glow-card:nth-child(-n+2){grid-row:span 2!important;min-height:400px!important}
+#about .aud-card-visual{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;border-radius:0!important;overflow:hidden!important}
+#about .aud-card-visual img{width:100%!important;height:100%!important;object-fit:cover!important;filter:none!important;opacity:1!important;transform:none!important}
+#about .aud-card-content{position:relative!important;inset:auto!important;transform:none!important;margin:0!important;padding:24px!important;width:auto!important;text-align:left!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:10px!important;height:auto!important;background:none!important}
+#about .aud-card-stat{font:600 clamp(40px,4vw,64px)/1 Inter,sans-serif!important;letter-spacing:-.06em!important;color:inherit!important;margin:0!important;text-shadow:none!important;transform:none!important}
+#about .aud-card-title{font:700 clamp(17px,1.5vw,22px)/1.2 Inter,sans-serif!important;letter-spacing:-.03em!important;color:inherit!important;margin:0!important;text-transform:none!important}
+#about .aud-card-desc{font:400 13px/1.7 Inter,'Noto Sans Lao',sans-serif!important;color:inherit!important;margin:0!important;opacity:.85!important}
+#about .aud-card-pill{margin:4px 0 0!important;padding:0!important;background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;color:inherit!important;font:600 10px/1.4 Inter,sans-serif!important;letter-spacing:.08em!important;opacity:.8!important}
+#about .aud-glow-card:nth-child(1){display:flex!important;align-items:flex-end!important;background:#cc0000!important;padding:14px!important;box-sizing:border-box!important}
+#about .aud-glow-card:nth-child(1) .aud-card-content{background:#fff!important;border-radius:17px!important;padding:22px!important;color:#111!important;width:100%!important;box-sizing:border-box!important}
+#about .aud-glow-card:nth-child(2){color:#171717!important}
+#about .aud-glow-card:nth-child(2) .aud-card-content{padding-bottom:100px!important}
+#about .aud-glow-card:nth-child(2) .aud-card-visual{inset:auto 24px 24px auto!important;width:96px!important;height:64px!important;border-radius:32px!important;border:3px solid white!important}
+#about .aud-glow-card:nth-child(3){background:#cc0000!important;color:#fff!important}
+#about .aud-glow-card:nth-child(4){background:#1b1b1e!important;color:#fff!important}
+#about .aud-glow-card:nth-child(n+3) .aud-card-visual{display:none!important}
+#about .aud-glow-card:nth-child(n+3) .aud-card-content{padding:22px 24px!important;gap:8px!important}
+#about .aud-glow-card:nth-child(n+3) .aud-card-stat{font-size:46px!important}
+@media(max-width:850px){#about .aud-glow-grid{grid-template-columns:1fr 1fr!important;grid-template-rows:auto auto!important}#about .aud-glow-card:nth-child(-n+2){grid-row:auto!important;min-height:360px!important}}
+@media(max-width:520px){#about .aud-poster-section{padding:16px 10px!important}#about .aud-glow-grid{grid-template-columns:1fr!important;gap:12px!important}#about .aud-glow-card:nth-child(1){min-height:400px!important}#about .aud-glow-card:nth-child(2){min-height:280px!important}#about .aud-card-stat{font-size:52px!important}}
+/* Real event photography on all four tiles. */
+#about .aud-glow-card:nth-child(2) .aud-card-visual{inset:0 0 auto!important;width:100%!important;height:46%!important;border:0!important;border-radius:0!important}
+#about .aud-glow-card:nth-child(2) .aud-card-content{padding:205px 24px 24px!important}
+#about .aud-glow-card:nth-child(n+3) .aud-card-visual{display:block!important;inset:0 0 0 auto!important;width:36%!important;height:100%!important;border-radius:0!important}
+#about .aud-glow-card:nth-child(n+3) .aud-card-content{padding-right:calc(36% + 16px)!important;min-height:200px!important;box-sizing:border-box!important}
+#about .aud-glow-card:nth-child(n+3) .aud-card-visual:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#cc0000,transparent 45%)}
+#about .aud-glow-card:nth-child(4) .aud-card-visual:after{background:linear-gradient(90deg,#1b1b1e,transparent 45%)}
+#about .aud-glow-card .aud-card-visual img{transition:transform .8s cubic-bezier(.2,.7,.2,1)!important}
+#about .aud-glow-card:hover .aud-card-visual img{transform:scale(1.055)!important}
+#about .aud-glow-card{transition:translate .35s ease!important}
+#about .aud-glow-card:hover{translate:0 -4px!important}
+#about .aud-glow-card.audience-enter{animation:audience-enter .75s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--aud-delay,0ms)}
+@keyframes audience-enter{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:850px){#about .aud-glow-card:nth-child(2) .aud-card-content{padding-top:190px!important}#about .aud-glow-card:nth-child(n+3) .aud-card-content{min-height:240px!important}}
+@media(max-width:520px){#about .aud-glow-card:nth-child(2){min-height:400px!important}#about .aud-glow-card:nth-child(2) .aud-card-content{padding-top:205px!important}#about .aud-glow-card:nth-child(n+3) .aud-card-content{min-height:220px!important}}
+@media(prefers-reduced-motion:reduce){#about .aud-glow-card.audience-enter{animation:none!important}#about .aud-glow-card,#about .aud-glow-card .aud-card-visual img{transition:none!important}#about .aud-glow-card:hover{translate:none!important}}

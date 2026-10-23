@@ -1,0 +1,53 @@
+/* Stable viewport width when overlays lock scrolling. */
+html{scrollbar-gutter:stable}
+#floating-tv-launcher{max-width:calc(100vw - 16px);right:16px;bottom:16px}
+.tv-size-controls{display:flex;gap:5px;position:absolute;top:0;right:30px;z-index:8}
+.tv-size-controls button{width:28px;height:28px;border:1px solid #ffffff40;border-radius:50%;background:#202023;color:#fff;font:600 18px/1 Inter,sans-serif;display:grid;place-items:center;cursor:pointer}
+.tv-size-controls button:hover{background:#cc0000}
+.tv-size-controls button:focus-visible{outline:2px solid #cc0000;outline-offset:3px}
+#floating-tv-launcher.tv-minimized .mini-tv-interactive-wrap{width:142px;height:140px}
+#floating-tv-launcher.tv-minimized .mini-tv-scale-container{width:142px;height:140px}
+#floating-tv-launcher.tv-minimized #mini-retro-tv{transform:translateZ(0) scale(.33)!important}
+#floating-tv-launcher.tv-minimized .mini-tv-floating-tag{display:none}
+#floating-tv-launcher .floating-tv-toggle-close{position:relative;z-index:9}
+.tv-play-retry{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:7;border:1px solid #ffffff70;background:#cc0000;color:#fff;padding:12px 20px;border-radius:24px;cursor:pointer;font:700 16px/1.2 Inter,sans-serif}
+.tv-play-retry[hidden]{display:none}
+#mini-floating-video{background:#141414}
+#floating-present-btn{display:none!important}
+@media(max-width:767px){#floating-tv-launcher{transform:none!important;right:8px!important;bottom:8px!important}#floating-tv-launcher .mini-tv-interactive-wrap{width:164px;height:162px}#floating-tv-launcher .mini-tv-scale-container{width:164px;height:162px}#mini-retro-tv{transform:translateZ(0) scale(.38)!important}#floating-tv-launcher .mini-tv-floating-tag{font-size:8px;padding:4px 7px}#floating-tv-launcher.tv-minimized .mini-tv-interactive-wrap,#floating-tv-launcher.tv-minimized .mini-tv-scale-container{width:112px;height:110px}#floating-tv-launcher.tv-minimized #mini-retro-tv{transform:translateZ(0) scale(.26)!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{scroll-behavior:auto!important}.tv-size-controls button{transition:none}}
+/* Keep contact actions legible against their light panel. */
+#contact .ct-btns-row a{transform:none!important;filter:none!important;text-shadow:none!important;box-shadow:none!important;line-height:1.4!important;max-width:100%;font-size:11px!important;letter-spacing:.3px!important}
+#contact .ct-btns-row .ct-btn-dark{background:#191919!important;color:#fff!important;border-color:#191919!important;backdrop-filter:none!important}
+#contact .ct-btns-row .ct-btn-glow{background:#cc0000!important;color:#fff!important}
+#contact .ct-btns-row a span{color:inherit!important}
+@media(max-width:600px){
+ #hero .hero-left-col,#hero .hero-hanging-sign,#hero .hero-date-countdown-card,#hero .hero-countdown-wrapper{min-width:0!important;max-width:100%!important}
+ #hero #lihf-countdown-board{width:max-content!important;max-width:100%!important;gap:.35ch!important;overflow:visible!important}
+ #hero #lihf-countdown-board .flip{font-size:clamp(20px,5.6vw,28px)!important;width:1.35ch!important}
+ #hero #lihf-countdown-board .flip-line{gap:.25ch!important}
+ #hero #lihf-countdown-board>span[data-key]{width:.45ch!important;margin:0!important}
+ #hero .flip-unit-label{font-size:7px!important;letter-spacing:1px!important}
+ #contact .ct-btns-row{display:grid!important;grid-template-columns:1fr!important;width:100%}
+ #contact .ct-btns-row a{justify-content:center!important;padding:12px 16px!important;width:100%!important}
+ #contact .ct-btns-row a svg{flex-shrink:0}
+}
+@media(max-width:767px){
+ #main-nav .nav__options{left:0!important;right:0!important;width:100%!important;max-height:calc(100svh - 60px);overflow-y:auto;overflow-x:hidden}
+ #main-nav .nav__options a{width:100%;box-sizing:border-box}
+ #overview .lihf-bento-flags-grid{display:flex!important;flex-wrap:wrap!important;gap:8px!important;min-width:0}
+ #overview .lihf-bento-flag-item{min-width:0!important;padding:8px!important;font-size:11px!important}
+ .acc-inner .section-title{overflow-wrap:anywhere}
+}
+
+/* Long addresses and TV controls remain readable on narrow screens. */
+#contact a[href^="mailto:"]{overflow-wrap:anywhere}
+@media(max-width:600px){
+ #retro-tv-modal .cinema-tv-header-bar{flex-direction:column;align-items:stretch;gap:10px;padding:4px 6px 10px}
+ #retro-tv-modal .ctv-header-left{min-width:0;padding-right:42px}
+ #retro-tv-modal .ctv-title{font-size:10px;letter-spacing:.04em}
+ #retro-tv-modal .ctv-antenna-badge,#retro-tv-modal .ctv-live-dot{flex-shrink:0}
+ #retro-tv-modal .ctv-feed-badge,#retro-tv-modal .ctv-quality-pill{display:none}
+ #retro-tv-modal .ctv-header-right,#retro-tv-modal .ctv-channel-switcher{width:100%;min-width:0}
+ #retro-tv-modal .ctv-ch-btn{flex:1;padding:9px 6px;white-space:nowrap;font-size:9px;letter-spacing:0}
+}

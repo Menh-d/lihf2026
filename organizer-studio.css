@@ -1,0 +1,46 @@
+/* Fanglao editorial studio panel, using the festival's red/black/white palette. */
+#organizer{padding:48px 24px!important;background:#f2f2f2!important;border:0!important}
+#organizer>.noise-overlay{display:none}
+#organizer>.container{max-width:1400px!important;padding:28px!important;background:#fff;border:1px solid #e7e7e7;border-radius:28px;display:grid;grid-template-columns:1fr 1.08fr;gap:28px 36px;box-shadow:0 18px 45px #00000008}
+#organizer .fl-studio-topbar{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:6px}
+#organizer .fl-studio-badge,#organizer .fl-studio-topbar a{font:600 10px/1.2 Inter,sans-serif;padding:10px 16px;border:1px solid #ddd;border-radius:30px;color:#191919;text-decoration:none}
+#organizer .fl-studio-wordmark{width:140px;height:42px;object-fit:contain}
+#organizer .fl-top-lockup{display:block;margin:0;align-self:center}
+#organizer .fl-header-text{gap:12px}
+#organizer .section-label{font-size:9px!important;line-height:1.6!important;letter-spacing:1.1px!important;color:#cc0000!important;margin:0!important}
+#organizer .fl-title{font-size:clamp(28px,3vw,44px)!important;line-height:1.08!important;text-transform:none!important;color:#191919!important;margin:0!important;letter-spacing:-1.5px!important}
+#organizer .fl-title .hl{color:#cc0000!important}
+#organizer .fl-title-lao{font-size:13px!important;line-height:1.6!important;color:#555!important;margin:0!important}
+#organizer :is(.fl-desc,.fl-desc-lao){font-size:12px!important;line-height:1.7!important;color:#656565!important;margin:0!important}
+#organizer .fl-studio-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+#organizer .fl-studio-actions a{padding:12px 20px;border-radius:30px;background:#cc0000;color:#fff;font:600 11px/1.2 Inter,sans-serif;text-decoration:none}
+#organizer .fl-studio-actions a+a{background:#191919}
+#organizer .fl-studio-photo{margin:0;position:relative;overflow:hidden;border-radius:30px;min-height:380px;align-self:stretch;background:#202020}
+#organizer .fl-studio-photo>img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center;transition:transform .6s}
+#organizer .fl-studio-photo:hover>img{transform:scale(1.025)}
+#organizer .fl-studio-photo figcaption{position:absolute;bottom:0;left:0;right:0;padding:48px 20px 20px;background:linear-gradient(transparent,#000a);color:#fff;display:flex;justify-content:space-between;gap:10px;font:600 9px/1.4 Inter,sans-serif;letter-spacing:1px}
+#organizer .fl-creds-strip{grid-column:1;grid-row:3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0!important;border:0;padding:0!important}
+#organizer .fl-cred-item{padding:16px!important;background:#f1f1ef;border:0!important;border-radius:18px;min-width:0}
+#organizer .fl-cred-item:nth-child(2){background:#191919}
+#organizer .fl-cred-item:nth-child(3){background:#cc0000}
+#organizer .fl-cred-icon{font-size:18px;margin-bottom:22px}
+#organizer .fl-cred-title{font-size:13px!important;line-height:1.3!important;color:#191919!important;margin-bottom:8px}
+#organizer .fl-cred-title-lao{font-size:10px!important;line-height:1.5!important;color:#555!important}
+#organizer :is(.fl-cred-desc,.fl-cred-desc-lao){font-size:10px!important;line-height:1.6!important;color:#666!important}
+#organizer .fl-cred-item:nth-child(n+2) :is(.fl-cred-title,.fl-cred-title-lao,.fl-cred-desc,.fl-cred-desc-lao){color:#fff!important}
+#organizer .fl-stats-strip{grid-column:2;grid-row:3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:0!important;padding:16px 0!important;background:transparent!important;border:0;border-radius:0!important;align-content:center}
+#organizer .fl-stat-item{padding:0 12px!important;border:0!important;text-align:left;align-items:flex-start}
+#organizer .fl-stat-val{font:500 clamp(28px,3vw,42px)/1.1 Inter,sans-serif!important;letter-spacing:-1.5px!important;color:#191919!important}
+#organizer .fl-stat-lbl{font-size:10px!important;letter-spacing:.3px!important;margin-top:8px}
+#organizer .fl-stat-lbl-lao{font-size:10px!important;font-weight:400!important;color:#777!important}
+#organizer .fl-stat-sub{font-size:9px!important;color:#999!important}
+@media(max-width:1000px){#organizer>.container{gap:24px;grid-template-columns:1fr 1fr}#organizer .fl-creds-strip{grid-column:1/-1}#organizer .fl-stats-strip{grid-column:1/-1;grid-row:4;grid-template-columns:repeat(4,minmax(0,1fr))}#organizer .fl-studio-photo{min-height:420px}}
+@media(max-width:650px){#organizer{padding:24px 12px!important}#organizer>.container{padding:20px!important;grid-template-columns:1fr;gap:24px;border-radius:22px}#organizer .fl-studio-topbar{flex-wrap:wrap}#organizer .fl-studio-wordmark{width:100px}#organizer .fl-studio-badge,#organizer .fl-studio-topbar a{padding:8px;font-size:8px}#organizer .fl-studio-photo{min-height:280px;grid-row:3}#organizer .fl-creds-strip{grid-row:5;grid-template-columns:1fr}#organizer .fl-cred-icon{margin-bottom:10px}#organizer .fl-stats-strip{grid-template-columns:repeat(2,minmax(0,1fr))}#organizer .fl-title{font-size:32px!important}}
+@media(prefers-reduced-motion:reduce){#organizer .fl-studio-photo>img{transition:none}#organizer .fl-studio-photo:hover>img{transform:none}}
+#organizer .fl-cred-item{background:#f1f1ef!important;border-radius:18px!important;display:block!important}
+#organizer .fl-cred-item:nth-child(2){background:#191919!important}
+#organizer .fl-cred-item:nth-child(3){background:#cc0000!important}
+#organizer .fl-cred-icon{margin:0 0 20px!important}
+#organizer>.container>*{min-width:0}
+#organizer .fl-stat-val{overflow-wrap:anywhere}
+@media(max-width:650px){#organizer .fl-cred-icon{margin-bottom:10px!important}#organizer .fl-studio-actions{position:relative;z-index:1}}

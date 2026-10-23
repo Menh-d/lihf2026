@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Beerlao Green Nightlife × LIHF 2026 | ເອກະສານສະເໜີໂຄງການ ແລະ ການຮ່ວມມື</title>
-  <meta name="description" content="ການເດີນທາງຄັດເລືອກສິລະປິນຮິບຮອບ ແລະ ໄນທ໌ໄລຟ໌ທົ່ວວຽງຈັນ — ຈາກ 4 ຮ້ານດັງ ສູ່ເວທີໃຫຍ່ LIHF 2026. 4 ສັບປະດາ, 4 ຮ້ານ, 16 ຕົວແທນສູ່ຮອບຊີງຊະນະເລີດ.">
+  <meta name="description" content="ການເດີນທາງຄັດເລືອກສິລະປິນຮິບຮອບ ແລະ ໄນທ໌ໄລຟ໌ທົ່ວວຽງຈັນ — ຈາກ 4 ຮ້ານດັງ ສູ່ເວທີໃຫຍ່ LIHF 2026. 4 ສັບປະດາ, 4 ຮ້ານ, 16 ຕົວແທນສູ່ຮອບຊີງຊະນະເລີດ. ງານຫຼັກ: ມັງກອນ 2027 · ວັນທີລໍຖ້າຢືນຢັນ.">
   <link rel="icon" type="image/png" href="assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+Lao:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Anton&family=Noto+Sans+Lao:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -1408,19 +1408,30 @@
       transform: translateY(0);
     }
   </style>
+  <link rel="stylesheet" href="beerlao-home.css">
+  <script src="beerlao-home.js" defer></script>
+  <link rel="stylesheet" href="beerlao-route-map.css">
+  <script src="beerlao-route-map.js" defer></script>
+  <link rel="stylesheet" href="beerlao-lihf.css">
+  <link rel="stylesheet" href="beerlao-brand.css">
+  <link rel="stylesheet" href="beerlao-map-3d.css">
+  <script src="beerlao-lanyards.js" defer></script>
 </head>
 
-<body>
+<body class="beer-lihf">
 
   <!-- Navigation Bar -->
   <nav class="top-nav">
     <div class="wrap">
       <a href="beerlao.html" class="nav-brand">
+        <img src="assets/logo-nav-final.png" alt="LIHF" width="52" height="46">
+        <span class="nav-wordmark">LIHF<span>2026</span></span>
         <span class="tag">BEERLAO GREEN</span>
-        <span>LIHF 2026</span>
       </a>
 
-      <div class="nav-links">
+      <button class="beer-menu-toggle" type="button" aria-expanded="false" aria-controls="beer-nav-links" aria-label="Open menu"><span></span><span></span></button>
+      <div class="nav-links" id="beer-nav-links">
+        <a href="#visuals">DJ / MASCOT</a>
         <a href="#why">ຄຸນຄ່າແຄມເປນ</a>
         <a href="#route">ເສັ້ນທາງ 4 ຮ້ານ</a>
         <a href="#competition">ການແຂ່ງຂັນ</a>
@@ -1437,29 +1448,32 @@
     </div>
   </nav>
 
+  <div class="beer-lanyards" role="img" aria-label="Beerlao Green × LIHF. Four venues, sixteen finalists. January 2027, exact festival dates to be announced."><div class="beer-lanyard beer-lanyard-yellow" aria-hidden="true"><div class="beer-lanyard-unit"><img src="assets/lihf-ribbon-logo-final.png" alt=""><span><b>BEERLAO GREEN × LIHF</b><small>ROOTED IN LAOS / CONNECTED BY CULTURE</small></span><span><b>4 VENUES / 16 FINALISTS</b><small>ONE FINAL STAGE / VIENTIANE</small></span></div><div class="beer-lanyard-unit"><img src="assets/lihf-ribbon-logo-final.png" alt=""><span><b>BEERLAO GREEN × LIHF</b><small>ROOTED IN LAOS / CONNECTED BY CULTURE</small></span><span><b>4 VENUES / 16 FINALISTS</b><small>ONE FINAL STAGE / VIENTIANE</small></span></div><div class="beer-lanyard-unit"><img src="assets/lihf-ribbon-logo-final.png" alt=""><span><b>BEERLAO GREEN × LIHF</b><small>ROOTED IN LAOS / CONNECTED BY CULTURE</small></span><span><b>4 VENUES / 16 FINALISTS</b><small>ONE FINAL STAGE / VIENTIANE</small></span></div></div><div class="beer-lanyard beer-lanyard-green" aria-hidden="true"><div class="beer-lanyard-unit"><img src="assets/lihf-ribbon-logo-final.png" alt=""><span><b>JANUARY 2027 · DATES TBC</b><small>LAO-ITECC EXHIBITION HALL</small></span><span><b>DISCOVER / QUALIFY / PERFORM</b><small>BEERLAO GREEN NIGHTLIFE</small></span></div><div class="beer-lanyard-unit"><img src="assets/lihf-ribbon-logo-final.png" alt=""><span><b>JANUARY 2027 · DATES TBC</b><small>LAO-ITECC EXHIBITION HALL</small></span><span><b>DISCOVER / QUALIFY / PERFORM</b><small>BEERLAO GREEN NIGHTLIFE</small></span></div><div class="beer-lanyard-unit"><img src="assets/lihf-ribbon-logo-final.png" alt=""><span><b>JANUARY 2027 · DATES TBC</b><small>LAO-ITECC EXHIBITION HALL</small></span><span><b>DISCOVER / QUALIFY / PERFORM</b><small>BEERLAO GREEN NIGHTLIFE</small></span></div></div></div>
+
+
   <!-- 01 · Hero Header (Slides 01 + 02) -->
   <header class="hero-banner" id="top">
-    <div class="hero-photo-bg"></div>
+    <div class="hero-photo-bg" aria-hidden="true"></div>
     <div class="wrap">
       <div class="hero-eyebrow-pill fade-reveal">
-        <span>SPONSORSHIP &amp; ACTIVATION PROPOSAL · LIHF 2026</span>
+        <span>BEERLAO GREEN × LIHF / CAMPAIGN PROPOSAL</span>
       </div>
-
-      <h1 class="hero-title fade-reveal">
-        BEERLAO GREEN<br>
-        NIGHTLIFE <span class="glow-x">×</span> LIHF
+      <div class="beer-hero-grid">
+        <div class="beer-hero-sign">
+          <div class="beer-sign-heading">
+            <h1 class="hero-title fade-reveal">
+        <span class="beer-hero-brand">BEERLAO GREEN</span>
+        <span class="beer-hero-line">NIGHTLIFE <span class="glow-x">×</span> LIHF</span>
       </h1>
-
-      <div class="hero-accent-line fade-reveal"></div>
-
-      <p class="hero-lao-main fade-reveal">
+            <span class="beer-sign-year">2027</span>
+          </div>
+          <p class="hero-lao-main fade-reveal">
         ການເດີນທາງຄັດເລືອກສິລະປິນຮິບຮອບ ແລະ ໄນທ໌ໄລຟ໌ທົ່ວວຽງຈັນ — ຈາກຮ້ານບາສູ່ເວທີໃຫຍ່ສຸດຂອງເທສະການ.
       </p>
-      <p class="hero-en-sub fade-reveal">
-        A city-wide nightlife and hip-hop qualifier journey — from Vientiane bars to the LIHF 2026 Final Stage at Lao-ITECC. Bringing LIHF into Vientiane nightlife before the main festival to discover talent, build community, and give Beerlao Green a leading role at every stop.
+          <p class="hero-en-sub fade-reveal">
+        A city-wide nightlife and hip-hop qualifier journey — four venues, one final stage. Discover talent, build the community and bring Beerlao Green into the heart of the movement.
       </p>
-
-      <div class="pathway-flow fade-reveal">
+          <div class="pathway-flow fade-reveal">
         <div class="path-step">
           <b>DISCOVER</b>
           <small>ຄົ້ນຫາພອນສະຫວັນ</small>
@@ -1480,7 +1494,19 @@
           <small>ຂຶ້ນເວທີໃຫຍ່ LIHF</small>
         </div>
       </div>
-
+          <div class="beer-hero-actions">
+            <a class="btn-main-action" href="#route">ເບິ່ງເສັ້ນທາງ 4 ຮ້ານ <span aria-hidden="true">↗</span></a>
+            <a class="btn-sec-action" href="#contact">ຕິດຕໍ່ຮ່ວມມື <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <figure class="beer-hero-art">
+          <img class="beer-hero-product" src="assets/beerlao/brand/beerlao-green-330ml.png" alt="Official Beerlao Green 330 ml bottle with green, silver and gold label" width="304" height="1123" fetchpriority="high">
+          <img class="beer-hero-mascot" src="assets/beerlao/dj/mascot-dj.png" alt="Beerlao Green DJ mascot from the supplied artwork" width="1024" height="1536" fetchpriority="high">
+          <div class="beer-art-lockup"><img src="assets/beerlao_lbc_logo.png" alt="Lao Brewery Company" width="110" height="55"><span>×</span><img src="assets/logo.png" alt="LIHF 2026" width="54" height="54"></div>
+          <figcaption><span>THE SOUND / THE MOVEMENT</span><span>VIENTIANE, LAOS</span></figcaption>
+        </figure>
+      </div>
+      <div class="beer-date-notice"><strong>JANUARY 2027</strong><span>EXACT FESTIVAL DATES TO BE ANNOUNCED</span><span lang="lo">ມັງກອນ 2027 · ລໍຖ້າຢືນຢັນວັນທີ</span></div>
       <div class="hero-meta-bar fade-reveal">
         <div class="meta-item">
           <span class="dot"></span>
@@ -1495,12 +1521,34 @@
         <div class="meta-item">
           <span class="dot"></span>
           <span>ໄລຍະເວລາ:</span>
-          <b>4 ສັບປະດາ (ຕຸລາ – ພະຈິກ 2026)</b>
+          <b>4 ສັບປະດາ · ລໍຖ້າຢືນຢັນກຳນົດການ</b>
         </div>
       </div>
     </div>
   </header>
-
+<section id="visuals" class="beer-visual-section">
+ <div class="wrap">
+  <div class="head-center"><div class="section-tag"><span class="num">01</span> THE VISUAL IDENTITY</div><h2>THE SOUND. <span class="neon-text">THE CREW.</span></h2><div class="section-subtitle-lao">ຮູບແບບພາບ ແລະ mascot ສຳລັບແຄມເປນ DJ</div><p class="section-desc-lead">Official supplied artwork / ກົດຮູບເພື່ອຂະຫຍາຍເບິ່ງລາຍລະອຽດ</p></div>
+  <div class="beer-brand-story" aria-labelledby="beer-brand-title">
+   <div class="beer-brand-product">
+    <span class="beer-brand-edition">BEERLAO GREEN / PREMIUM CRAFT EDITION</span>
+    <img src="assets/beerlao/brand/beerlao-green-330ml.png" alt="Beerlao Green — official product packaging" width="304" height="1123" loading="lazy" decoding="async">
+    <span class="beer-brand-origin">LAOS · EST. 2023</span>
+   </div>
+   <div class="beer-brand-copy">
+    <p class="beer-brand-kicker">LAO ROOTS. A NEW GENERATION.</p>
+    <h3 id="beer-brand-title">ROOTED IN LAOS.<br><span>CONNECTED BY CULTURE.</span></h3>
+    <p lang="lo">ຈາກເຂົ້າເຂດເຊບັ້ງໄຟ ສູ່ເອກະລັກຂອງ Beerlao Green — ເຊື່ອມຕໍ່ກັບພະລັງດົນຕີ ແລະ ວັດທະນະທຳລາວໃນແຄມເປນ LIHF.</p>
+    <p class="beer-brand-context">Beerlao Green uses single origin rice from the Xebangfai region. This campaign brings that Lao identity into the stage, the sound and the community.</p>
+    <dl class="beer-brand-facts"><div><dt>ORIGIN</dt><dd>LAOS</dd></div><div><dt>BEER STYLE</dt><dd>LAGER</dd></div><div><dt>ABV</dt><dd>4.6%</dd></div></dl>
+    <div class="beer-brand-signature" aria-label="Packaging inspired colours: green, silver, white and gold"><i></i><i></i><i></i><i></i><span>GREEN / SILVER / WHITE / GOLD</span></div>
+    <a class="beer-brand-source" href="https://www.beerlao.la/products/beerlao/beerlao-green/" target="_blank" rel="noopener noreferrer">Beerlao Green · Lao Brewery Company ↗</a>
+   </div>
+  </div>
+  <div class="beer-poster-wall"><figure class="beer-poster-card"><div class="comp-photo-wrap"><img src="assets/beerlao/dj/poster-01.png" alt="LIHF DJ campaign poster — visual concept 01" width="1122" height="1402" loading="lazy" decoding="async"></div><figcaption><span>01 / DJ VISUAL CONCEPT</span><span>BEERLAO GREEN × LIHF</span></figcaption></figure><figure class="beer-poster-card"><div class="comp-photo-wrap"><img src="assets/beerlao/dj/poster-02.png" alt="LIHF DJ campaign poster — visual concept 02" width="1122" height="1402" loading="lazy" decoding="async"></div><figcaption><span>02 / DJ VISUAL CONCEPT</span><span>BEERLAO GREEN × LIHF</span></figcaption></figure><figure class="beer-poster-card"><div class="comp-photo-wrap"><img src="assets/beerlao/dj/poster-03.png" alt="LIHF DJ campaign poster — visual concept 03" width="1122" height="1402" loading="lazy" decoding="async"></div><figcaption><span>03 / DJ VISUAL CONCEPT</span><span>BEERLAO GREEN × LIHF</span></figcaption></figure><figure class="beer-poster-card"><div class="comp-photo-wrap"><img src="assets/beerlao/dj/poster-04.png" alt="LIHF DJ campaign poster — visual concept 04" width="1122" height="1402" loading="lazy" decoding="async"></div><figcaption><span>04 / DJ VISUAL CONCEPT</span><span>BEERLAO GREEN × LIHF</span></figcaption></figure></div>
+  <div class="beer-crew-strip"><div><span>THE GREEN CREW / 01–04</span><h3>ONE SOUND.<br>ONE MOVEMENT.</h3><p lang="lo">ຮ່ວມສ້າງພະລັງດົນຕີ ແລະວັດທະນະທຳຮິບຮອບ</p></div><img src="assets/beerlao/dj/mascot-trio.png" alt="Three green MC mascot poses" width="2172" height="724" loading="lazy" decoding="async"></div>
+ </div>
+</section>
   <!-- 02 · Why This Platform? (Slide 03) -->
   <section id="why">
     <div class="wrap">
@@ -1515,7 +1563,7 @@
 
       <div class="why-cards-grid">
         <div class="ui-card why-box fade-reveal">
-          <div class="badge-num">01</div>
+          <div class="badge-num">01</div><img class="beer-value-mascot" src="assets/beerlao/dj/mascot-confident.png" alt="Confident green mascot" width="1024" height="1536" loading="lazy" decoding="async">
           <h3>Extend</h3>
           <div class="lao-headline">ຂະຫຍາຍການຮັບຮູ້ ແລະ ຄອບຄອງພື້ນທີ່ສື່</div>
           <p>
@@ -1524,7 +1572,7 @@
         </div>
 
         <div class="ui-card why-box fade-reveal">
-          <div class="badge-num">02</div>
+          <div class="badge-num">02</div><img class="beer-value-mascot" src="assets/beerlao/dj/mascot-step.png" alt="Green mascot stepping forward" width="1024" height="1536" loading="lazy" decoding="async">
           <h3>Connect</h3>
           <div class="lao-headline">ເຊື່ອມໂຍງສິລະປິນ ແລະ ຊຸມຊົນຄົນຮຸ່ນໃໝ່</div>
           <p>
@@ -1533,7 +1581,7 @@
         </div>
 
         <div class="ui-card why-box fade-reveal">
-          <div class="badge-num">03</div>
+          <div class="badge-num">03</div><img class="beer-value-mascot" src="assets/beerlao/dj/mascot-crouch.png" alt="Green MC mascot" width="1024" height="1536" loading="lazy" decoding="async">
           <h3>Convert</h3>
           <div class="lao-headline">ປ່ຽນການມີສ່ວນຮ່ວມ ເປັນຍອດຂາຍຕົວຈິງ</div>
           <p>
@@ -1583,7 +1631,7 @@
         <div class="stop-col fade-reveal">
           <div class="stop-indicator">01</div>
           <div class="ui-card stop-card-inner">
-            <div class="stop-date-pill">Week 1 · 16 / 17 ຕຸລາ 2026</div>
+            <div class="stop-date-pill">Week 1 · ລໍຖ້າຢືນຢັນວັນທີ</div>
             <div class="stop-venue-name">The Block</div>
             <div class="stop-venue-lao">ຮ້ານ ເດິ ບລັອກ ວຽງຈັນ</div>
             <div class="stop-detail-row">
@@ -1601,7 +1649,7 @@
         <div class="stop-col fade-reveal">
           <div class="stop-indicator">02</div>
           <div class="ui-card stop-card-inner">
-            <div class="stop-date-pill">Week 2 · 23 / 24 ຕຸລາ 2026</div>
+            <div class="stop-date-pill">Week 2 · ລໍຖ້າຢືນຢັນວັນທີ</div>
             <div class="stop-venue-name">Status / Go Dunk</div>
             <div class="stop-venue-lao">ຮ້ານ ສະເຕຕັດ / ໂກດັງ</div>
             <div class="stop-detail-row">
@@ -1619,7 +1667,7 @@
         <div class="stop-col fade-reveal">
           <div class="stop-indicator">03</div>
           <div class="ui-card stop-card-inner">
-            <div class="stop-date-pill">Week 3 · 30 / 31 ຕຸລາ 2026</div>
+            <div class="stop-date-pill">Week 3 · ລໍຖ້າຢືນຢັນວັນທີ</div>
             <div class="stop-venue-name">Baron Vientiane</div>
             <div class="stop-venue-lao">ຮ້ານ ບາຣອນ ວຽງຈັນ</div>
             <div class="stop-detail-row">
@@ -1637,7 +1685,7 @@
         <div class="stop-col fade-reveal">
           <div class="stop-indicator">04</div>
           <div class="ui-card stop-card-inner">
-            <div class="stop-date-pill">Week 4 · 6 / 7 ພະຈິກ 2026</div>
+            <div class="stop-date-pill">Week 4 · ລໍຖ້າຢືນຢັນວັນທີ</div>
             <div class="stop-venue-name">Mahasan Music</div>
             <div class="stop-venue-lao">ຮ້ານ ມະຫາສານ ມິວສິກ ແອນ ບາ</div>
             <div class="stop-detail-row">
@@ -1655,7 +1703,7 @@
         <div class="stop-col final-destination fade-reveal">
           <div class="stop-indicator">★</div>
           <div class="ui-card stop-card-inner">
-            <div class="stop-date-pill">13–15 ພະຈິກ 2026 · Lao-ITECC</div>
+            <div class="stop-date-pill">ມັງກອນ 2027 · ວັນທີລໍຖ້າຢືນຢັນ · Lao-ITECC</div>
             <div class="big-stat">16</div>
             <div class="stop-venue-name">Finalists Stage</div>
             <p class="stat-desc">
@@ -1701,7 +1749,7 @@
         <!-- Category 1: Rap Battle -->
         <article class="ui-card comp-item-card fade-reveal">
           <div class="comp-photo-wrap">
-            <img src="assets/beerlao/lineup.jpg" alt="Rap Battle 1 vs 1 on stage" loading="lazy">
+            <img src="assets/beerlao/posters/rap-battle-2027.png" alt="Rap Battle poster — 1 vs 1, Vientiane, January 2027, dates to be confirmed" width="1122" height="1402" loading="lazy">
           </div>
           <div class="comp-content-area">
             <span class="comp-badge-pill">1 VS 1 BATTLE</span>
@@ -1722,7 +1770,7 @@
         <!-- Category 2: DJ + MC Crowd Control -->
         <article class="ui-card comp-item-card fade-reveal">
           <div class="comp-photo-wrap">
-            <img src="assets/beerlao/dj_mc.jpg" alt="DJ and MC crowd control performance" loading="lazy" style="object-position: center 30%;">
+            <img src="assets/beerlao/posters/dj-mc-team-2027.png" alt="DJ and MC Team poster — 10-minute club performance, January 2027, dates to be confirmed" width="1122" height="1402" loading="lazy">
           </div>
           <div class="comp-content-area">
             <span class="comp-badge-pill">10-MIN CLUB PERFORMANCE</span>
@@ -1820,7 +1868,7 @@
         <!-- Lineup Architecture Column -->
         <div class="ui-card lineup-feature-box fade-reveal">
           <div class="lineup-banner-img">
-            <img src="assets/beerlao/bg_stage.jpg" alt="Concert lasers and lights" loading="lazy">
+            <img src="assets/beerlao/dj/stage-concept.png" alt="Green DJ main stage visual concept" loading="lazy">
           </div>
           <div class="lineup-content-body">
             <h3>Local Energy × <span class="neon-text">Global Connection</span></h3>
@@ -2246,7 +2294,7 @@
       <div class="contacts-two-grid fade-reveal">
         <div class="ui-card contact-card-box">
           <div class="entity-label">Fanglao Dance Studio (ຜູ້ຈັດງານຫຼັກ)</div>
-          <div class="person-name">Ounla Phaoudom (Khen)</div>
+          <div class="person-name">Ounla Phaoudom (Kaka)</div>
           <div class="person-role">ຜູ້ກໍ່ຕັ້ງ Fanglao &amp; ຜູ້ອຳນວຍການເທສະການ LIHF 2026</div>
         </div>
         <div class="ui-card contact-card-box">
@@ -2270,8 +2318,8 @@
   <!-- Footer -->
   <footer>
     <div class="wrap">
-      <div class="copy-text">
-        © 2026 Lao International HipHop Festival (LIHF 2026). ສະຫງວນລິຂະສິດໂດຍ Fanglao Dance Studio × Indee Records.<br>
+      <div class="copy-text"><img class="beer-footer-mark" src="assets/lihf-footer-2027-monochrome.svg" alt="LIHF 2027 monochrome badge" width="60" height="70">
+        © 2027 Lao International HipHop Festival (LIHF 2026). ສະຫງວນລິຂະສິດໂດຍ Fanglao Dance Studio × Indee Records.<br>
         Beerlao® ເປັນເຄື່ອງໝາຍການຄ້າຈົດທະບຽນຂອງ ບໍລິສັດ ເບຍລາວ ຈຳກັດ (Lao Brewery Co., Ltd.).
       </div>
       <div>

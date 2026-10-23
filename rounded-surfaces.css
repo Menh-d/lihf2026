@@ -1,0 +1,11 @@
+/* Consistent rounded surfaces across the remaining panels and cards. */
+#about .about-line-col,#about .regional-editorial,#about .hud-radar-card,#about .dash-matrix-card{border-radius:24px!important;overflow:hidden!important}
+#about .alc-tag,#about .dash-badge-pill{border-radius:10px!important;clip-path:none!important}
+.audience-metrics{border-radius:20px!important;overflow:hidden!important}
+#marketing .timeline-events{border-radius:22px!important}
+#marketing .timeline-events>li:first-child .timeline-event-header{border-top-left-radius:22px!important}
+#marketing .timeline-events>li:last-child .timeline-event-header{border-top-right-radius:22px!important}
+#marketing .timeline-events>li:first-child .phase-details-collapse{border-bottom-left-radius:22px!important;overflow:hidden!important}
+#marketing .timeline-events>li:last-child .phase-details-collapse{border-bottom-right-radius:22px!important;overflow:hidden!important}
+:is(#marketing,#venue,#packages,#overview,#organizer,#contact) :is(.mkt-phase-card,.ad-card,.timeline-card,.sp-tier-card,.package-card,.contact-card,.organizer-card){border-radius:22px!important;overflow:hidden!important}
+@media(max-width:700px){#marketing .timeline-events>li .timeline-event-header{border-radius:18px 18px 0 0!important}#marketing .timeline-events>li .phase-details-collapse{border-radius:0 0 18px 18px!important;overflow:hidden!important}}

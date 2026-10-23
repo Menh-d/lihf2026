@@ -1,0 +1,112 @@
+/* Editorial campaign bento, preserving all original artwork and controls. */
+#marketing .mkt-kv-master-showcase{display:grid!important;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)!important;gap:28px!important;padding:28px!important;background:#171719!important;border:0!important;border-radius:28px!important;box-shadow:none!important;align-items:start!important;margin-top:24px!important}
+#marketing .mkt-kv-master-showcase>div:first-child{position:sticky;top:90px;align-items:flex-start!important;text-align:left!important;max-width:none!important;margin:0!important;gap:18px!important;padding:20px 12px!important}
+#marketing .mkt-kv-master-showcase>div:first-child .section-label{color:#ff635b!important;justify-content:flex-start!important;font-size:10px!important;line-height:1.6!important}
+#marketing .mkt-kv-master-showcase>div:first-child h3{font:700 clamp(30px,3.5vw,52px)/1.05 Inter,sans-serif!important;letter-spacing:-.05em!important;color:#fff!important;text-transform:none!important}
+#marketing .mkt-kv-master-showcase>div:first-child p{color:#ccc!important;font-size:13px!important;line-height:1.75!important}
+#marketing .mkt-kv-master-showcase .hl{color:#ff443b!important}
+#marketing .mkt-kv-hero-grid{display:flex!important;flex-direction:column!important;gap:14px!important;min-width:0!important}
+#marketing .mkt-kv-poster-wrap{width:100%!important;max-width:none!important}
+#marketing .mkt-kv-poster-frame{height:300px!important;min-height:0!important;border-radius:22px!important;border:0!important;background:#f1f1ef!important;box-shadow:none!important;overflow:hidden!important}
+#marketing .mkt-kv-poster-frame>img{width:100%!important;height:100%!important;object-fit:contain!important;max-height:none!important}
+#marketing .mkt-kv-actions-bar{padding:10px 0!important;background:transparent!important;border:0!important;flex-wrap:wrap!important}
+#marketing .mkt-kv-actions-bar>span{color:#bbb!important}
+#marketing .mkt-kv-identity-col{gap:14px!important}
+#marketing .mkt-kv-assets-pair-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;margin-top:0!important;margin-bottom:14px!important}
+#marketing .mkt-kv-pic-card{border-radius:22px!important;background:#cc0000!important;border:0!important;padding:16px!important;box-shadow:none!important;overflow:hidden!important;min-width:0!important}
+#marketing .mkt-kv-pic-card:nth-child(2){background:#f0f0ed!important}
+#marketing .mkt-kv-pic-title{font:700 20px/1.15 Inter,sans-serif!important;letter-spacing:-.03em!important;color:#fff!important}
+#marketing .mkt-kv-pic-tag{color:#ffdbd8!important;font-size:9px!important}
+#marketing .mkt-kv-pic-card:nth-child(2) .mkt-kv-pic-title{color:#191919!important}
+#marketing .mkt-kv-pic-card:nth-child(2) .mkt-kv-pic-tag{color:#b90000!important}
+#marketing .mkt-kv-pic-frame,#marketing .mkt-kv-slider-frame{height:170px!important;min-height:0!important;border-radius:16px!important;background:#ffffff12!important;border:0!important;box-shadow:none!important}
+#marketing .mkt-kv-pic-frame img,#marketing .mkt-slide-img-wrap img{height:100%!important;max-height:170px!important;width:100%!important;object-fit:contain!important}
+#marketing .mkt-explain-btn{background:#fff!important;color:#a00000!important;border:0!important;border-radius:20px!important;font-size:10px!important;padding:10px 12px!important}
+#marketing .mkt-kv-pic-card:nth-child(2) .mkt-explain-btn{background:#191919!important;color:#fff!important}
+#marketing .mkt-explain-drawer{background:#fff!important;border-radius:14px!important}
+#marketing .mkt-explain-content :is(p,span,div){color:#333!important}
+#marketing .mkt-slide-pill{border-radius:12px!important}
+@media(max-width:800px){#marketing .mkt-kv-master-showcase{grid-template-columns:1fr!important;padding:18px!important;gap:16px!important}#marketing .mkt-kv-master-showcase>div:first-child{position:static!important;padding:0!important}#marketing .mkt-kv-poster-frame{height:340px!important}}
+@media(max-width:480px){#marketing .mkt-kv-assets-pair-grid{grid-template-columns:1fr!important}#marketing .mkt-kv-pic-frame,#marketing .mkt-kv-slider-frame{height:210px!important}#marketing .mkt-kv-master-showcase{padding:14px!important}}
+#marketing .mkt-kv-actions-bar .btn-launch-secondary{background:#fff!important;color:#191919!important;border:0!important;border-radius:22px!important}
+#marketing .mkt-kv-actions-bar .btn-launch-secondary:first-child{background:#cc0000!important;color:#fff!important}
+/* Balanced composition: introduction above portrait poster, four assets beside it. */
+#marketing .mkt-kv-master-showcase{grid-template-columns:minmax(280px,.72fr) minmax(0,1.28fr)!important;grid-template-rows:auto 1fr!important;gap:20px 24px!important;align-items:start!important;padding:24px!important}
+#marketing .mkt-kv-master-showcase>div:first-child{grid-column:1!important;grid-row:1!important;position:static!important;padding:4px 0 0!important;gap:12px!important}
+#marketing .mkt-kv-master-showcase>div:first-child h3{font-size:clamp(28px,2.6vw,40px)!important;line-height:1.08!important}
+#marketing .mkt-kv-master-showcase>div:first-child p{font-size:12px!important;line-height:1.65!important}
+#marketing .mkt-kv-hero-grid{display:contents!important}
+#marketing .mkt-kv-poster-wrap{grid-column:1!important;grid-row:2!important;min-width:0!important}
+#marketing .mkt-kv-poster-frame{height:auto!important;aspect-ratio:1575/1969!important;max-width:420px!important;margin:0 auto!important;background:#250000!important}
+#marketing .mkt-kv-poster-frame>img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important}
+#marketing .mkt-kv-identity-col{grid-column:2!important;grid-row:1/span 2!important;display:flex!important;flex-direction:column!important;gap:16px!important;min-width:0!important}
+#marketing .mkt-kv-assets-pair-grid{margin:0!important;gap:16px!important;align-items:stretch!important}
+#marketing .mkt-kv-pic-card{display:flex!important;flex-direction:column!important;padding:18px!important;gap:10px!important}
+#marketing .mkt-kv-pic-badge{margin:0!important;min-height:52px!important}
+#marketing .mkt-kv-pic-title{font-size:clamp(16px,1.4vw,22px)!important;margin:7px 0 0!important}
+#marketing .mkt-kv-pic-frame,#marketing .mkt-kv-slider-frame{height:clamp(190px,18vw,270px)!important;flex-shrink:0!important;margin:0!important}
+#marketing .mkt-kv-pic-frame img,#marketing .mkt-slide-img-wrap img{max-height:100%!important}
+#marketing .mkt-explain-btn{margin-top:auto!important}
+#marketing .mkt-kv-actions-bar{gap:8px!important;justify-content:flex-start!important;padding:12px 0 0!important}
+#marketing .mkt-kv-actions-bar .btn-launch-secondary{font-size:10px!important;padding:9px 12px!important}
+#marketing .mkt-kv-actions-bar>span{font-size:10px!important}
+@media(max-width:1000px){#marketing .mkt-kv-master-showcase{grid-template-columns:minmax(240px,.8fr) minmax(0,1.2fr)!important}#marketing .mkt-kv-pic-card{padding:12px!important}#marketing .mkt-kv-pic-frame,#marketing .mkt-kv-slider-frame{height:180px!important}}
+@media(max-width:800px){#marketing .mkt-kv-master-showcase{display:flex!important;flex-direction:column!important;padding:18px!important}#marketing .mkt-kv-poster-wrap,#marketing .mkt-kv-identity-col{width:100%!important}#marketing .mkt-kv-poster-frame{max-width:340px!important}#marketing .mkt-kv-pic-frame,#marketing .mkt-kv-slider-frame{height:210px!important}}
+#marketing .mkt-slide-img-wrap{height:100%!important;min-height:0!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}
+#marketing .mkt-slide-img-wrap img{height:100%!important;width:100%!important;max-height:100%!important;object-fit:contain!important;transform:none!important}
+/* Simplified single-frame campaign presentation. */
+#marketing .mkt-kv-master-showcase{grid-template-columns:minmax(0,1fr) minmax(0,.85fr)!important;grid-template-rows:auto auto!important;align-items:center!important;gap:18px 36px!important;padding:26px!important}
+#marketing .mkt-kv-master-showcase>div:first-child{grid-column:1!important;grid-row:1!important}
+#marketing .mkt-kv-poster-wrap{grid-column:2!important;grid-row:1/span 2!important;align-self:center!important}
+#marketing .mkt-kv-poster-frame{height:min(58svh,540px)!important;width:auto!important;aspect-ratio:1575/1969!important;max-width:100%!important}
+#marketing .mkt-kv-identity-col{grid-column:1!important;grid-row:2!important;gap:10px!important}
+#marketing .mkt-kv-identity-col>.mkt-kv-assets-pair-grid{display:none!important}
+#marketing .mkt-kv-master-showcase>div:first-child h3{font-size:clamp(28px,3.2vw,46px)!important}
+#marketing .mkt-kv-actions-bar{justify-content:center!important}
+@media(max-width:800px){#marketing .mkt-kv-master-showcase{display:flex!important;padding:18px!important;gap:16px!important}#marketing .mkt-kv-poster-frame{height:auto!important;max-width:300px!important;width:100%!important}#marketing .mkt-kv-identity-col{order:3!important}}
+/* Restore all assets, removing only the colored rectangular surfaces. */
+#marketing .mkt-kv-master-showcase{grid-template-columns:minmax(260px,.72fr) minmax(0,1.28fr)!important;grid-template-rows:auto 1fr!important;gap:14px 24px!important;padding:22px!important;align-items:start!important}
+#marketing .mkt-kv-master-showcase>div:first-child{grid-column:1!important;grid-row:1!important;gap:10px!important}
+#marketing .mkt-kv-master-showcase>div:first-child h3{font-size:clamp(25px,2.3vw,36px)!important}
+#marketing .mkt-kv-master-showcase>div:first-child p{font-size:11px!important;line-height:1.55!important}
+#marketing .mkt-kv-poster-wrap{grid-column:1!important;grid-row:2!important}
+#marketing .mkt-kv-poster-frame{height:min(39svh,360px)!important;max-width:100%!important}
+#marketing .mkt-kv-identity-col{grid-column:2!important;grid-row:1/span 2!important;gap:8px!important}
+#marketing .mkt-kv-identity-col>.mkt-kv-assets-pair-grid{display:grid!important;gap:18px!important;margin:0!important}
+#marketing .mkt-kv-pic-card,#marketing .mkt-kv-pic-card:nth-child(2){background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;gap:7px!important;overflow:visible!important}
+#marketing .mkt-kv-pic-card .mkt-kv-pic-title,#marketing .mkt-kv-pic-card:nth-child(2) .mkt-kv-pic-title{color:#fff!important;font-size:17px!important}
+#marketing .mkt-kv-pic-card .mkt-kv-pic-tag,#marketing .mkt-kv-pic-card:nth-child(2) .mkt-kv-pic-tag{color:#ff635b!important}
+#marketing .mkt-kv-pic-badge{min-height:40px!important}
+#marketing .mkt-kv-pic-frame,#marketing .mkt-kv-slider-frame{background:transparent!important;height:clamp(120px,19svh,190px)!important;border:0!important;box-shadow:none!important}
+#marketing .mkt-kv-pic-card:nth-child(2) .mkt-explain-btn{background:#fff!important;color:#a00000!important}
+#marketing .mkt-explain-btn{padding:8px 12px!important}
+#marketing .mkt-kv-pic-card .mkt-slide-pill{color:#fff!important;border:1px solid #ffffff50!important;background:transparent!important}
+#marketing .mkt-kv-pic-card .mkt-slide-pill.active{background:#cc0000!important}
+@media(max-width:800px){#marketing .mkt-kv-master-showcase{display:flex!important}#marketing .mkt-kv-identity-col{order:3!important}#marketing .mkt-kv-poster-frame{height:auto!important;max-width:280px!important}#marketing .mkt-kv-pic-frame,#marketing .mkt-kv-slider-frame{height:190px!important}}
+/* Artwork-first composition with quiet typography and controls. */
+#marketing .mkt-kv-master-showcase{grid-template-columns:minmax(240px,.66fr) minmax(0,1.34fr)!important;gap:18px 32px!important;padding:28px!important}
+#marketing .mkt-kv-master-showcase>div:first-child{gap:8px!important}
+#marketing .mkt-kv-master-showcase>div:first-child h3{font-size:clamp(20px,1.65vw,27px)!important;line-height:1.15!important;margin:0!important}
+#marketing .mkt-kv-master-showcase>div:first-child p{font-size:11px!important;line-height:1.6!important;color:#a9a9ad!important;max-width:52ch}
+#marketing .mkt-kv-master-showcase>div:first-child .sec-label{font-size:9px!important;letter-spacing:1.5px!important;margin-bottom:4px!important}
+#marketing .mkt-kv-poster-frame{height:min(52svh,510px)!important;border-radius:12px!important;box-shadow:none!important}
+#marketing .mkt-kv-badge-top{display:none!important}
+#marketing .mkt-kv-identity-col{gap:18px!important}
+#marketing .mkt-kv-identity-col>.mkt-kv-assets-pair-grid{gap:24px!important}
+#marketing .mkt-kv-pic-card .mkt-kv-pic-title{font-size:14px!important;line-height:1.25!important;margin:5px 0 0!important}
+#marketing .mkt-kv-pic-tag{font-size:8px!important;letter-spacing:1px!important}
+#marketing .mkt-kv-pic-badge{min-height:30px!important}
+#marketing .mkt-kv-pic-frame,#marketing .mkt-kv-slider-frame{height:clamp(180px,23svh,260px)!important;border-radius:12px!important}
+#marketing .mkt-kv-pic-frame img,#marketing .mkt-slide-img-wrap img{filter:none!important;opacity:1!important}
+#marketing .mkt-explain-btn,#marketing .mkt-kv-pic-card:nth-child(2) .mkt-explain-btn{background:transparent!important;color:#aaa!important;border:0!important;border-top:1px solid #ffffff18!important;border-radius:0!important;box-shadow:none!important;padding:8px 0!important;font-size:10px!important}
+#marketing .mkt-slide-pills-row{gap:6px!important;margin:0!important}
+#marketing .mkt-kv-pic-card .mkt-slide-pill{font-size:9px!important;padding:5px 7px!important;border-color:#ffffff20!important;box-shadow:none!important}
+#marketing .mkt-slide-nav-btn{width:26px!important;height:26px!important;font-size:18px!important;background:#ffffff0a!important;border:1px solid #ffffff20!important;box-shadow:none!important}
+#marketing .mkt-kv-pic-zoom-hint{opacity:0!important;transition:opacity .2s;font-size:9px!important}
+#marketing :is(.mkt-kv-pic-frame,.mkt-slide-img-wrap):is(:hover,:focus-within) .mkt-kv-pic-zoom-hint{opacity:1!important}
+#marketing .mkt-poster-expand-btn{background:transparent!important;border:1px solid #ffffff20!important;box-shadow:none!important;padding:10px 14px!important;border-radius:10px!important}
+#marketing .mkt-poster-expand-btn div{font-size:11px!important}
+#marketing .mkt-kv-actions-bar>span{display:none!important}
+#marketing .mkt-kv-actions-bar .btn-launch-secondary{font-size:10px!important;padding:8px 11px!important}
+@media(max-width:800px){#marketing .mkt-kv-master-showcase{padding:20px!important;gap:20px!important}#marketing .mkt-kv-poster-frame{height:auto!important;max-width:340px!important}#marketing .mkt-kv-identity-col{width:100%!important}#marketing .mkt-kv-pic-frame,#marketing .mkt-kv-slider-frame{height:210px!important}}
+@media(max-width:480px){#marketing .mkt-kv-identity-col>.mkt-kv-assets-pair-grid{grid-template-columns:1fr!important}#marketing .mkt-kv-pic-frame,#marketing .mkt-kv-slider-frame{height:260px!important}}

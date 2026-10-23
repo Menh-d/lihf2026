@@ -1,0 +1,150 @@
+/* Design-only layer. Source content, document order, and interaction scripts remain intact. */
+:root{--red:#cc0000;--red-b:#ed2828;--red-d:#990000;--brand:#cc0000;--gold:#cc0000;--gold-l:#f7b6b6;--blk:#ffffff;--d1:#fafafa;--d2:#f5f5f5;--d3:#eeeeee;--wh:#191919;--gr:#686868;--gr-l:#444444;--nav:#ffffff;--border:rgba(255,250,241,.15)}
+body{background:#ffffff!important;-webkit-font-smoothing:antialiased}
+#main-nav,.nav__content{background:#ffffff!important;box-shadow:none!important}
+.nav__brand-img{filter:none!important}
+.nav__options a{font-family:'DM Sans',sans-serif!important;font-size:11px!important;letter-spacing:.02em!important}
+.ticker-wrap{background:#cc0000!important;box-shadow:none!important;border-bottom:1px solid #ffffff}
+.ticker-item{color:#151515!important;font-size:1rem!important;letter-spacing:.06em!important}
+#hero{height:auto!important;min-height:calc(100svh - 108px);background:#ffffff!important;border-radius:0 0 44px 44px}
+#hero .hero-dark-scrim{background:linear-gradient(90deg,rgba(18,12,9,.95),rgba(28,14,5,.65) 55%,rgba(255,103,25,.16)),linear-gradient(0deg,#111,transparent 60%)!important}
+#hero .hiphop-hero-bg-container{opacity:.5!important;filter:grayscale(.65)!important}
+#hero .ambient-glow{opacity:.18!important;filter:blur(110px)!important}
+.hero-fullwidth-container{max-width:1440px!important;padding-left:clamp(22px,5vw,80px)!important;padding-right:clamp(22px,5vw,80px)!important;margin:auto}
+.d1-headline .d1-hl-line{font-family:'Inter',sans-serif!important;font-weight:900!important;letter-spacing:-.035em!important;line-height:1!important;text-shadow:none!important;filter:none!important}
+.d1-headline .d1-hl-year{color:#cc0000!important}
+.glitch::before,.glitch::after{display:none!important}
+.hero-top-badges{gap:8px!important}
+.badge-launch{border:1px solid rgba(255,250,241,.22)!important;background:rgba(255,250,241,.04)!important;color:#191919!important;border-radius:30px!important;box-shadow:none!important;font-size:9px!important}
+.hero-date-countdown-card{background:rgba(20,20,20,.7)!important;border:1px solid rgba(255,250,241,.16)!important;box-shadow:none!important;border-radius:16px!important}
+.hero-event-date-large{color:#191919!important;text-shadow:none!important}
+.hero-sub-blurb{color:#c9c2b8!important;line-height:1.75!important}
+.section-title,.acc-h2{font-family:'Inter',sans-serif!important;font-weight:850!important;letter-spacing:-.025em!important;line-height:1.08!important;text-shadow:none!important}
+.section-title .hl{text-shadow:none!important}
+.acc-section{margin:32px auto!important;max-width:1440px;border:0!important;padding:0 clamp(14px,3vw,48px)!important}
+.acc-banner,.acc-banner.is-open{background:#f3f3f3!important;color:#191919!important;border:0!important;border-radius:20px!important;padding:30px 32px!important;gap:24px!important;box-shadow:none!important}
+.acc-banner:hover{background:#ffe7e7!important;border-left:0!important}
+.acc-banner .acc-h2,.acc-banner.is-open .acc-h2{color:#191919!important;font-size:clamp(1.4rem,3.5vw,3.1rem)!important}
+.acc-banner .acc-label,.acc-banner.is-open .acc-label{color:#666666!important;font-size:10px!important;letter-spacing:.12em!important}
+.acc-banner .acc-num,.acc-banner.is-open .acc-num{color:#cc0000!important;font-size:1.05rem!important}
+.acc-banner .acc-arrow,.acc-banner.is-open .acc-arrow{color:#191919!important}
+.acc-body{border:0!important}
+.acc-inner{padding-top:64px!important;padding-bottom:64px!important;background:#ffffff!important}
+.container{max-width:1320px!important;padding-left:clamp(20px,4vw,56px)!important;padding-right:clamp(20px,4vw,56px)!important}
+.noise-overlay{opacity:.1!important}
+.poster-wall-gradient{background:linear-gradient(0deg,#ffffff,transparent)!important}
+.about-line-col,.srv-card,.cf-bm-card,.aud-glow-card,.timeline-event-box,.fp-card-inner,.sp-card,.lihf-bento-card{border:1px solid rgba(255,250,241,.15)!important;border-radius:18px!important;box-shadow:none!important}
+.about-line-col::before,.about-line-col::after{display:none!important}
+.alc-title,.notched-card-title{font-family:'Inter',sans-serif!important;letter-spacing:-.03em!important;font-weight:800!important}
+.about-line-grid{gap:20px!important}
+.notched-activities-grid{gap:24px!important}
+.notched-card{background:#ffffff!important;border:1px solid #dedede!important;border-radius:20px!important;overflow:hidden;box-shadow:none!important;transition:transform .3s,border-color .3s!important}
+.notched-card:hover{transform:translateY(-6px)!important;border-color:#cc0000!important}
+.notched-cover{clip-path:none!important;border-radius:0!important}
+.notched-card-info{padding:24px!important}
+.notched-card-title{color:#191919!important}
+.notched-card-desc{color:#666666!important;line-height:1.7!important}
+.notched-card-tag{background:#fff0f0!important;color:#cc0000!important;border-color:#f1c6c6!important;border-radius:20px!important}
+.battles-dynamic-bg{opacity:.18!important}
+.timeline-event-box{background:#f5f5f5!important}
+.timeline-phase-tag{background:#cc0000!important;color:#191919!important;border-radius:20px!important}
+.sp-card{background:linear-gradient(180deg,#ffffff,#f4f4f4)!important}
+.sp-stage-glow{opacity:.25!important}
+.lihf-bento-section,.fanglao-standalone-section,.contact-standalone-section{background:#ffffff!important;padding:80px 0!important;border-top:1px solid #dedede!important}
+.fl-title,.ct-hl{font-family:'Inter',sans-serif!important;letter-spacing:-.025em!important;text-shadow:none!important;line-height:1.1!important}
+.fl-stats-strip{background:#f3f3f3!important;border-radius:20px!important;padding:28px!important}
+.fl-stat-item{color:#191919!important}
+.fl-stat-item *{color:#191919!important;text-shadow:none!important}
+.fl-stat-item strong,.fl-stat-item .fl-stat-num{color:#cc0000!important}
+footer{background:#f4f4f4!important;border-top:1px solid #dedede!important}
+@media(max-width:767px){
+ #hero{border-radius:0 0 24px 24px}
+ .acc-section{margin:18px auto!important}
+ .acc-banner,.acc-banner.is-open{padding:22px 16px!important;gap:12px!important;border-radius:14px!important}
+ .acc-h2{overflow-wrap:anywhere}
+ .acc-label{line-height:1.5!important}
+ .acc-inner{padding:40px 0!important}
+ .notched-card-info{padding:18px!important}
+ .lihf-bento-section,.fanglao-standalone-section,.contact-standalone-section{padding:48px 0!important}
+}
+@media(prefers-reduced-motion:reduce){.notched-card{transition:none!important}}
+/* Unify section typography while retaining every original heading. */
+#about .section-title,#battles .section-title,#marketing .section-title,#venue .section-title,#packages .section-title,#overview .section-title{font-family:'Inter',sans-serif!important;font-weight:850!important;letter-spacing:-.035em!important;line-height:1.15!important}
+@media(min-width:1000px){#hero .d1-headline .d1-hl-line{font-size:clamp(2.2rem,3.7vw,4rem)!important}#hero .d1-headline .d1-hl-year{font-size:clamp(4rem,7vw,7rem)!important}}
+@media(max-width:767px){#floating-tv-launcher{transform:scale(.65)!important;transform-origin:bottom right!important;right:8px!important;bottom:12px!important}}
+/* White / festival red theme. */
+:root{--background:#fff;--foreground:#191919;--card:#fff;--card-foreground:#191919;--popover:#fff;--popover-foreground:#191919;--primary:#cc0000;--primary-foreground:#fff;--secondary:#f4f4f4;--secondary-foreground:#191919;--muted:#f1f1f1;--muted-foreground:#656565;--accent:#fff0f0;--accent-foreground:#191919;--border:#dedede;--border-highlight:#ccc;--ring:#cc0000;--brand-glow:rgba(204,0,0,.12);--gold-glow:rgba(204,0,0,.08);--font-display:'Inter',sans-serif;--ff-d:'Inter',sans-serif;--bg:#fff;--nav:#fff;--wh:#191919}
+body{color:#191919!important}
+#main-nav{border-bottom:1px solid #ddd!important}
+.nav__brand-text,.nav__options a,.nav__control{color:#191919!important}
+.nav__options a:hover{color:#cc0000!important;background:#fff0f0!important}
+.ticker-item{color:#fff!important}
+#hero .hero-dark-scrim{background:linear-gradient(90deg,rgba(255,255,255,.97),rgba(255,255,255,.88) 50%,rgba(255,255,255,.6)),linear-gradient(0deg,#fff,transparent 65%)!important}
+#hero .hiphop-hero-bg-container{opacity:.28!important}
+#hero .ambient-glow{opacity:.05!important}
+#hero .d1-headline .d1-hl-line{color:#191919!important}
+#hero .d1-headline .d1-hl-year{color:#cc0000!important}
+.badge-launch{background:#fff!important;border-color:#ddd!important;color:#363636!important}
+.hero-date-countdown-card{background:rgba(255,255,255,.92)!important;border-color:#ddd!important}
+.hero-sub-blurb{color:#555!important}
+.hero-venue-tag,.hero-date-icon-box{background:#fff0f0!important;color:#cc0000!important}
+.countdown-status-text,.flip-unit-label{color:#666!important}
+.acc-banner .acc-h2,.acc-banner.is-open .acc-h2{font-size:clamp(1.2rem,2.55vw,2.35rem)!important}
+.acc-inner,.lihf-bento-section,.fanglao-standalone-section,.contact-standalone-section{color:#191919!important}
+:is(#about,#battles,#marketing,#venue,#packages,#overview,#organizer,#contact) :is(h1,h2,h3,h4,h5,h6){font-family:'Inter',sans-serif!important;text-shadow:none!important;letter-spacing:-.025em!important}
+:is(#about,#battles,#marketing,#venue,#packages,#overview,#organizer,#contact) :is(p,li,label){color:#555!important;text-shadow:none!important}
+:is(#about,#battles,#marketing,#venue,#packages,#overview,#organizer,#contact) :is(h2,h3,h4){color:#191919!important}
+:is(#about,#battles,#marketing,#venue,#packages,#overview,#organizer,#contact) .hl{color:#cc0000!important}
+.srv-card,.cf-bm-card,.aud-glow-card,.timeline-event-box,.fp-card-inner,.lihf-bento-card{background:#fff!important;border-color:#ddd!important;color:#191919!important}
+.meet-youth-backdrop-section,.aud-poster-section,.guest-invitation-section,.lao-artists-section,.mkt-kv-master-showcase,.floorplan-cards-container,.floorplan-blueprint-card{background:#fafafa!important;color:#191919!important}
+.battles-dynamic-bg,.poster-wall-wrapper,.poster-wall-gradient{opacity:.05!important}
+.alc-title,.alc-desc,.alc-lao-box,.alc-pill{color:#fff!important}
+#about .about-line-col :is(p,h3,h4){color:#fff!important}
+.about-line-col{background:#191919!important}
+.notched-card-tag{color:#cc0000!important}
+.timeline-phase-tag{color:#fff!important}
+.sp-card :is(h2,h3,h4,p,li){color:#191919!important}
+.fl-stats-strip{background:#f4f4f4!important}
+.fl-stats-strip .fl-stat-item{border-color:#ddd!important}
+.cta-bg{background:#fff!important}
+@media(min-width:1000px){#hero .d1-headline .d1-hl-line{font-size:clamp(1.8rem,2.7vw,2.8rem)!important}#hero .d1-headline .d1-hl-year{font-size:clamp(4rem,7vw,7rem)!important}}
+@media(max-width:767px){#hero .d1-headline .d1-hl-line{font-size:clamp(1.05rem,4.6vw,1.8rem)!important;line-height:1.3!important}#hero .d1-headline .d1-hl-year{font-size:3.8rem!important}.acc-banner .acc-h2{font-size:1.05rem!important}}
+/* Contrast corrections for components with original inline dark styling. */
+#battles,#marketing,#venue,#packages,#about{background:#fff!important}
+#battles .battles-dynamic-bg{opacity:.025!important}
+#battles .notched-card{opacity:1!important}
+.sp-card :is(strong,span,.sp-tier-name-lao,.sp-tier-role-lao,.sp-tier-role,.sp-perk-lao){color:#555!important}
+.sp-card .sp-price-val{color:#cc0000!important}
+.sp-card .sp-price-curr{color:#666!important}
+.sp-card .sp-badge{color:#cc0000!important;background:#fff0f0!important;border-color:#f0caca!important}
+.sp-card .sp-speaker-wrap span{color:#fff!important}
+#contact .ct-lay,#contact .ct-chip,#contact .ct-t-card{background:#fff!important;border:1px solid #ddd!important;box-shadow:none!important;color:#191919!important}
+#contact .ct-lay{background:linear-gradient(135deg,#fff,#fff7f7)!important}
+#contact .ct-hl{background:none!important;-webkit-text-fill-color:#191919!important;color:#191919!important}
+#contact :is(.ct-chip-val,.ct-chip-val a,.ct-t-desc,.ct-chip-sub){color:#444!important}
+#contact .ct-t-node{background:#cc0000!important;color:#fff!important;box-shadow:0 0 0 7px #fff0f0!important}
+#contact :is(.ct-btn-primary,.ct-btn-secondary){color:#fff!important}
+#overview .lihf-bento-card :is(span,strong,div){color:#444}
+#overview .lihf-bento-stat-hero,#overview .lihf-bento-highlight-num{color:#cc0000!important}
+#overview .lihf-bento-card-title{color:#191919!important}
+.hiphop-circle-item :is(span,.hiphop-circle-label){color:#444!important}
+.timeline-phase-date{background:#fff0f0!important;color:#b00000!important;border-color:#eac6c6!important}
+.timeline-events :is(.timeline-event-date,.timeline-event-desc,.phase-title-la){color:#555!important}
+.nav__options a[href*="replay"],.nav__options a[onclick*="replay"]{background:#cc0000!important;color:#fff!important}
+#organizer .fl-creds-strip,#organizer .fl-cred-item{background:#fafafa!important;border-color:#ddd!important}
+#organizer :is(.fl-desc,.fl-desc-la,.fl-cred-title,.fl-cred-desc){color:#555!important}
+footer,footer :is(p,a,span){color:#555!important}
+/* Retain clear light labels on photographic cards and red actions. */
+#about .about-line-col :is(.alc-title,.alc-desc,.alc-lao-box,.alc-pill){color:#fff!important}
+#activity-detail-modal :is(.modal-content,.activity-modal-content,.act-modal-content){background:#fff!important;color:#191919!important}
+#battles .notched-card-info{background:#fff!important}
+#battles .act-header-lao-single span,#marketing .act-header-lao-single span{color:#b00000!important}
+#contact .ct-btn-secondary{color:#b00000!important;background:#fff!important;border-color:#cc0000!important}
+#hero .hero-event-date-large{font-family:'Inter',sans-serif!important;font-size:clamp(.85rem,1.6vw,1.35rem)!important}
+/* Full-width opening composition. */
+#hero .hero-fullwidth-container{width:100%!important;max-width:none!important;padding-left:clamp(16px,1.5vw,32px)!important;padding-right:clamp(16px,1.5vw,32px)!important;box-sizing:border-box!important}
+#hero .hero-main-grid{width:100%!important;max-width:none!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important;gap:clamp(24px,4vw,72px)!important}
+#hero .hero-left-col{width:100%!important;max-width:none!important;min-width:0!important}
+#hero .hero-date-countdown-card,#hero .hero-sub-blurb,#hero .d1-awards-row{width:100%!important;max-width:none!important;box-sizing:border-box!important}
+#hero .hero-right-col{width:100%!important;max-width:none!important;min-width:0!important;display:flex;justify-content:center!important}
+@media(max-width:960px){#hero .hero-main-grid{grid-template-columns:minmax(0,1fr)!important;gap:20px!important}#hero .hero-right-col{display:none!important}}

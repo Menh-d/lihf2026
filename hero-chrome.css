@@ -1,0 +1,84 @@
+/* Static chrome reflections: no animated shaders, textures or blur layers. */
+#hero .hero-hanging-sign{
+ background:linear-gradient(165deg,#fff 0%,#edf0f2 18%,#fafbfc 35%,#e0e3e6 59%,#f3f5f7 73%,#fff 100%) padding-box,
+ linear-gradient(155deg,#fff 0%,#aab0b6 12%,#f9fbff 20%,#727980 37%,#e9edf1 49%,#fff 52%,#939ba3 72%,#454c53 100%) border-box!important;
+ border:8px solid transparent!important;
+ box-shadow:inset 0 2px 1px #fff,inset 0 -2px 3px #72798035,-1px 1px 0 #b8bec4,-2px 2px 0 #939aa1,-3px 3px 0 #7f878f,-4px 4px 0 #727981,-5px 5px 0 #60676f,-6px 6px 0 #4e555d,-7px 7px 0 #363d44,0 18px 28px -12px #0005!important;
+ margin:48px 0 10px!important;
+ transform:none!important;
+ gap:16px!important;
+}
+#hero .hero-hanging-sign .hero-top-badges{
+ width:100%;display:grid!important;grid-template-columns:1.35fr 1.1fr .9fr;gap:8px!important;
+ margin:0!important;padding:0 0 14px!important;border-bottom:1px solid #a4acb35c;
+}
+#hero .hero-hanging-sign .badge-launch{
+ min-width:0!important;justify-content:center!important;padding:9px 7px!important;
+ background:linear-gradient(180deg,#fff,#e2e6e9 52%,#f8fafb)!important;
+ border:1px solid #bcc3ca!important;border-radius:9px!important;
+ box-shadow:inset 0 1px 0 #fff,0 1px 1px #60687018!important;
+ font-size:clamp(7px,.64vw,10px)!important;letter-spacing:.025em!important;line-height:1.4!important;gap:6px!important;white-space:nowrap!important;
+}
+#hero .hero-hanging-sign .badge-launch .mono-icon{display:none!important}
+#hero .hero-hanging-sign .badge-pulse-dot{width:5px;height:5px;flex-shrink:0;box-shadow:none!important}
+#hero .hero-hanging-sign::before,#hero .hero-hanging-sign::after{
+ height:38px!important;top:-45px!important;
+ background:linear-gradient(90deg,#515b65,#e7edf3 38%,#fff 48%,#a1aab4 70%,#5f6a75)!important;
+}
+#hero .hero-hanging-sign .hero-sign-hardware span{background:linear-gradient(#f7fbff,#9ca6b0 55%,#65717d)!important}
+#hero .hero-hanging-sign .hero-sub-blurb{color:#444b52!important;border-top-color:#adb5bd70!important}
+#hero .hero-hanging-sign .hero-date-countdown-card{border-top-color:#adb5bd70!important}
+#hero .hero-hanging-sign .hero-venue-tag{background:#ffffff80!important;border-color:#bdc5cd!important}
+@media(max-width:600px){
+ #hero .hero-hanging-sign{border-width:6px!important;gap:12px!important;margin-top:32px!important;box-shadow:inset 0 1px 1px #fff,-1px 1px 0 #a4adb6,-2px 2px 0 #838d97,-3px 3px 0 #616d79,-4px 4px 0 #454f5a,0 14px 20px -10px #0005!important}
+ #hero .hero-hanging-sign::before,#hero .hero-hanging-sign::after{height:23px!important;top:-29px!important}
+ #hero .hero-hanging-sign .hero-top-badges{grid-template-columns:1.15fr 1fr;gap:6px!important;padding-bottom:12px!important}
+ #hero .hero-hanging-sign .badge-launch{font-size:8px!important;padding:7px 5px!important}
+ #hero .hero-hanging-sign .badge-launch:first-child{grid-column:1/-1}
+}
+/* Anchor the suspension rods directly below the marquee. */
+#hero{justify-content:flex-start!important;padding-top:0!important}
+#hero .hero-fullwidth-container{padding-top:0!important;margin:0 auto!important}
+#hero .hero-main-grid{align-items:start!important}
+#hero .hero-right-col{align-self:center}
+#hero .hero-hanging-sign{margin-top:37px!important}
+@media(max-width:600px){#hero .hero-hanging-sign{margin-top:23px!important}}
+/* Hero type pairing: expanded display lettering and compact Inter details. */
+#hero .hero-hanging-sign{font-family:'Inter',sans-serif!important}
+#hero .hero-hanging-sign .d1-headline .d1-hl-line{
+ font-family:'Akira Expanded','Akira',sans-serif!important;
+ font-weight:800!important;
+ font-size:clamp(16px,1.7vw,30px)!important;
+ line-height:1.3!important;
+ letter-spacing:-.035em!important;
+}
+#hero .hero-hanging-sign .d1-headline .d1-hl-year{
+ font-size:clamp(42px,4.5vw,76px)!important;
+ line-height:1!important;
+ letter-spacing:-.055em!important;
+}
+#hero .hero-hanging-sign :is(.badge-launch,.hero-event-date-large,.hero-venue-tag,.countdown-status-text,.flip-unit-label,.hero-sub-blurb){font-family:'Inter',sans-serif!important}
+@media(max-width:600px){
+ #hero .hero-hanging-sign .d1-headline .d1-hl-line{font-size:clamp(13px,4.1vw,20px)!important;line-height:1.4!important}
+ #hero .hero-hanging-sign .d1-headline .d1-hl-year{font-size:44px!important;line-height:1.1!important}
+}
+
+/* Keep the impact strip inside the sign, directly below the date and venue. */
+#hero .hero-hanging-sign .d1-awards-row.hero-impact-ticker{width:100%!important;margin:14px 0 0!important;border-radius:10px!important;min-width:0!important}
+#hero .hero-hanging-sign .hero-impact-track{display:block!important;width:100%!important;transform:none!important;animation:none!important}
+#hero .hero-hanging-sign .hero-impact-group{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}
+#hero .hero-hanging-sign .hero-impact-group[aria-hidden="true"]{display:none!important}
+#hero .hero-hanging-sign .hero-impact-ticker .d1-award-chip{min-width:0!important;padding:12px 5px!important;gap:5px!important;flex-direction:column!important;border-right:1px solid #ffffff30!important}
+#hero .hero-hanging-sign .hero-impact-ticker .d1-award-chip:last-child{border-right:0!important}
+#hero .hero-hanging-sign .hero-impact-ticker .d1-award-chip:after{display:none!important}
+#hero .hero-hanging-sign .hero-impact-ticker .d1-award-name{font-size:clamp(15px,1.65vw,24px)!important}
+#hero .hero-hanging-sign .hero-impact-ticker .d1-award-count{font-size:clamp(6px,.6vw,9px)!important;letter-spacing:.04em!important}
+#hero .hero-hanging-sign .hero-impact-ticker .d1-award-top{display:flex;align-items:center;gap:4px}
+#hero .hero-hanging-sign .hero-impact-ticker .chip-mono-icon{width:12px;height:12px}
+@media(max-width:600px){
+ #hero .hero-hanging-sign .hero-impact-group{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #hero .hero-hanging-sign .hero-impact-ticker .d1-award-chip:nth-child(2){border-right:0!important}
+ #hero .hero-hanging-sign .hero-impact-ticker .d1-award-chip:nth-child(-n+2){border-bottom:1px solid #ffffff30!important}
+ #hero .hero-hanging-sign .hero-impact-ticker .d1-award-name{font-size:20px!important}
+ #hero .hero-hanging-sign .hero-impact-ticker .d1-award-count{font-size:8px!important}
+}

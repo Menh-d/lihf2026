@@ -1,0 +1,47 @@
+/* Scoped adaptation of the supplied Speaker click buttton.css navigation.
+   The hovered key pulls its neighbours down with the original 1/.5/.342/.174 falloff. */
+#main-nav { --wave-divider:#e6e6e6; overflow:visible!important; }
+#main-nav .nav__options { background:#fff!important; padding:0!important; gap:0; }
+#main-nav .nav__options a.link { --wave-key:#fff; background:var(--wave-key)!important; color:#303030!important; }
+#main-nav .nav__options a.nav__present-link { --wave-key:#e53224; color:#fff!important; }
+#main-nav .nav__options a.link[href="beerlao.html"] { --wave-key:#087f46; color:#fff!important; }
+#main-nav .nav__key-label { font-family:"Rajdhani",sans-serif!important; font-weight:700!important; }
+#main-nav .nav__options a.link:is(:hover,:focus-visible) { background:var(--wave-key)!important; color:#171813!important; }
+#main-nav .nav__options a:is(.nav__present-link,[href="beerlao.html"]):is(:hover,:focus-visible) { color:#fff!important; }
+#main-nav .nav__options a.link:focus-visible { outline:2px solid #e53224!important; outline-offset:-3px!important; }
+#main-nav .nav__options a.link>.nav__wave-arrow { display:none!important; }
+@media(min-width:768px) {
+ #main-nav .nav__options { height:60px; align-items:stretch; }
+ #main-nav .nav__options a.link { --lerp:0; height:60px!important; gap:4px; padding:0 5px!important; overflow:visible!important; isolation:isolate; transform:none!important; translate:0 calc(var(--lerp) * 80%)!important; z-index:1; }
+ #main-nav .nav__options a.link::before { display:block!important; content:''; position:absolute; top:auto; bottom:0; left:0; right:0; height:300%; background:var(--wave-key)!important; border:0; border-right:2px solid var(--wave-divider); border-radius:0; box-shadow:none; z-index:-1; pointer-events:auto; }
+ #main-nav .nav__options a.link:first-child::before { border-left:2px solid var(--wave-divider); }
+ #main-nav .nav__options a.link:is(:hover,:focus-visible) { --lerp:1; z-index:5; }
+ #main-nav .nav__options a.link:has(+ a.link:is(:hover,:focus-visible)),
+ #main-nav .nav__options a.link:is(:hover,:focus-visible)+a.link { --lerp:.5; z-index:4; }
+ #main-nav .nav__options a.link:has(+ a.link + a.link:is(:hover,:focus-visible)),
+ #main-nav .nav__options a.link:is(:hover,:focus-visible)+a.link+a.link { --lerp:.342; z-index:3; }
+ #main-nav .nav__options a.link:has(+ a.link + a.link + a.link:is(:hover,:focus-visible)),
+ #main-nav .nav__options a.link:is(:hover,:focus-visible)+a.link+a.link+a.link { --lerp:.1736; z-index:2; }
+ #main-nav .nav__options a.link>.nav__wave-arrow { display:block!important; width:10px; height:10px; flex:0 0 10px; margin:0; opacity:var(--active,0); rotate:calc(var(--active,0) * -45deg); scale:calc(1 + var(--active,0) * .1); }
+ /* Restore only this requested interaction over the site's lightweight defaults. */
+ html.lihf-lightweight #main-nav .nav__options a.link { transition:translate .25s ease,color .2s ease!important; }
+ html.lihf-lightweight #main-nav .nav__options a.link>.nav__wave-arrow { transition:opacity .375s ease,rotate .25s ease,scale .25s ease!important; }
+}
+@media(min-width:768px) and (max-width:1100px) {
+ #main-nav .nav__options a.link { gap:2px; padding:0 2px!important; }
+ #main-nav .nav__options a.link>.nav__wave-arrow { display:none!important; }
+}
+@media(max-width:767.98px) {
+ #main-nav .nav__options { padding:12px!important; gap:4px; background:#fff!important; }
+ #main-nav .nav__options a.link { border:1px solid var(--wave-divider)!important; }
+ #main-nav .nav__options a.link:is(:hover,:focus-visible) { --wave-key:#f4d52d; }
+ #main-nav .nav__options a.nav__present-link:is(:hover,:focus-visible) { --wave-key:#e53224; }
+ #main-nav .nav__options a.link[href="beerlao.html"]:is(:hover,:focus-visible) { --wave-key:#087f46; }
+}
+@media(prefers-reduced-motion:reduce) {
+ html.lihf-lightweight #main-nav .nav__options a.link { translate:none!important; transition:none!important; }
+ html.lihf-lightweight #main-nav .nav__options a.link>.nav__wave-arrow { transition:none!important; rotate:0deg; scale:1; }
+ #main-nav .nav__options a.link:is(:hover,:focus-visible) { --wave-key:#f4d52d; }
+ #main-nav .nav__options a.nav__present-link:is(:hover,:focus-visible) { --wave-key:#e53224; }
+ #main-nav .nav__options a.link[href="beerlao.html"]:is(:hover,:focus-visible) { --wave-key:#087f46; }
+}
