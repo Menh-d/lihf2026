@@ -75,7 +75,7 @@
    button.onpointercancel=()=>{dragging=false;};
   });
   insert.onclick=null;
-  play.onclick=()=>{if(state!=='loaded')return;state='playing';if(window.lihfBoombox3D)window.lihfBoombox3D.spin();intro.classList.add('bb-playing');play.disabled=true;setStatus('LIHF 2026\nLET’S GO','ມ່ວນໄປ\nນຳກັນ');
+  play.onclick=()=>{if(state!=='loaded')return;state='playing';if(window.lihfBoombox3D)window.lihfBoombox3D.spin();intro.classList.add('bb-playing');play.disabled=true;setStatus('LIHF 2027\nLET’S GO','ມ່ວນໄປ\nນຳກັນ');
    intro.querySelectorAll('.bb-cone img').forEach(el=>animate(el,[{transform:'rotate(0)'},{transform:'rotate(720deg)'}],{duration:2200,easing:'cubic-bezier(.3,0,.2,1)'}));
    later(()=>{crew.setAttribute('aria-hidden','false');crew.querySelectorAll('img').forEach((el,i)=>animate(el,[{opacity:0,transform:'translateY(100px) scale(.6)'},{opacity:1,transform:'translateY(-12px) scale(1.03)'},{opacity:1,transform:'translateY(0) scale(1)'}],{duration:700,delay:i*130,fill:'both',easing:'ease-out'}));},reduced?0:600);
    later(()=>{animate(intro,[{opacity:1},{opacity:0}],{duration:350,fill:'forwards'});later(()=>{finish();if(selected==='beerlao')location.href='beerlao.html';else if(selected==='highlight'&&typeof window.openTvPopup==='function')window.openTvPopup();},reduced?0:360);},reduced?1200:3100);

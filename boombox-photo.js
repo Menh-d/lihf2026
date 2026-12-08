@@ -10,8 +10,8 @@
     const photo=document.createElement('img');photo.className='bb-photo';photo.src='assets/boombox/boombox-photo.png';photo.alt='Silver vintage boombox with black speaker grilles';photo.draggable=false;
     stage.append(photo);
     const radio=intro.querySelector('.bb-radio');radio.before(stage);stage.append(radio.querySelector('.bb-center'));radio.style.display='none';
-    ['left','right'].forEach(side=>{const disc=document.createElement('span');disc.className='bb-photo-emblem bb-photo-emblem-'+side;const logo=document.createElement('img');logo.src='assets/logo.png';logo.alt='LIHF 2026';logo.draggable=false;disc.append(logo);stage.append(disc);});
-    const tuner=document.createElement('div');tuner.className='bb-photo-date';tuner.innerHTML='<strong>13–15 NOVEMBER 2026</strong><span>LAO-ITECC · VIENTIANE</span>';stage.append(tuner);
+    ['left','right'].forEach(side=>{const disc=document.createElement('span');disc.className='bb-photo-emblem bb-photo-emblem-'+side;const logo=document.createElement('img');logo.src='assets/logo.png?v=2027';logo.alt='LIHF 2027';logo.draggable=false;disc.append(logo);stage.append(disc);});
+    const tuner=document.createElement('div');tuner.className='bb-photo-date';tuner.innerHTML='<strong>JANUARY 2027 · DATES TBC</strong><span>KHUA DIN MARKET · VIENTIANE</span>';stage.append(tuner);
     const prompt=document.createElement('div');prompt.className='bb-photo-prompt';prompt.append(document.getElementById('bb-status'));stage.append(prompt);
    }
    intro.classList.add('bb-has-model','bb-has-photo');

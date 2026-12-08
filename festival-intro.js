@@ -28,7 +28,7 @@
   function choose(route){
    if(state!=='ready')return;state='leaving';cancel();
    routes.forEach(el=>{if(el.tagName==='BUTTON')el.disabled=true;el.setAttribute('aria-disabled','true');});
-   status.textContent=route==='beerlao'?'ENTERING BEERLAO × LIHF':route==='highlight'?'OPENING THE HIGHLIGHT':'ENTERING LIHF 2026';
+   status.textContent=route==='beerlao'?'ENTERING BEERLAO × LIHF':route==='highlight'?'OPENING THE HIGHLIGHT':'ENTERING LIHF 2027';
    intro.focus({preventScroll:true});
    if(reduced){finish(route);return;}
    intro.classList.add('fi-leaving');
