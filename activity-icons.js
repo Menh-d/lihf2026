@@ -1,5 +1,5 @@
 (() => {
- const section=document.querySelector('.acc-section[data-acc="battles"]');
+ const section=document.querySelector('#battles, .acc-section[data-acc="battles"]');
  if(!section)return;
  const cards=[...section.querySelectorAll('.notched-activities-grid .notched-card')];
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -9,7 +9,8 @@
   const img=document.createElement('img');img.src=`assets/activity-icons/activity-${card.dataset.actId||i}.png`;img.alt='';img.decoding='async';
   cover.append(img);card.append(cover);card.classList.add('has-activity-icon');
  });
- const opened=()=>section.querySelector('.acc-banner').classList.contains('is-open');
+ const banner=section.querySelector('.acc-banner');
+ const opened=()=>!banner || banner.classList.contains('is-open');
  const reveal=card=>{
   if(!opened()||timers.has(card)||card.classList.contains('activity-revealed'))return;
   const icon=card.querySelector('.activity-icon-intro img');
@@ -28,7 +29,7 @@
   }
   cards.forEach(card=>{const r=card.getBoundingClientRect();if(r.top<innerHeight-35&&r.bottom>65)reveal(card);});
  };
- new MutationObserver(check).observe(section.querySelector('.acc-banner'),{attributes:true,attributeFilter:['class']});
+ if(banner) new MutationObserver(check).observe(banner,{attributes:true,attributeFilter:['class']});
  const observer=new IntersectionObserver(()=>check(),{threshold:0});cards.forEach(card=>observer.observe(card));
  cards.forEach(card=>{
   /* A direct click skips the intro so existing detail interactions stay immediate. */

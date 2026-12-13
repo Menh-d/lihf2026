@@ -1,7 +1,7 @@
 /* Render the existing audience figures as editorial metric blocks. */
 (() => {
- const source = document.querySelector('#about .hud-radar-svg');
- const host = document.querySelector('#about .hud-radar-svg-wrap');
+ const source = document.querySelector('#regional .hud-radar-svg, #about .hud-radar-svg');
+ const host = document.querySelector('#regional .hud-radar-svg-wrap, #about .hud-radar-svg-wrap');
  if (!source || !host || host.querySelector('.audience-metrics')) return;
  const grid = document.createElement('div');
  grid.className = 'audience-metrics';
@@ -31,7 +31,7 @@
   '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3V9Z"/><path d="M7 2v3m10-3v3M7 19v3m10-3v3"/>',
   '<path d="M8 3h8v5a4 4 0 0 1-8 0V3Z"/><path d="M8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 12v5m-4 4v-2a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2H8Z"/>'
  ];
- document.querySelectorAll('#about .srv-card-visual-wrap').forEach((host, i) => {
+ document.querySelectorAll('#regional .srv-card-visual-wrap, #about .srv-card-visual-wrap').forEach((host, i) => {
   if (!shapes[i]) return;
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('viewBox', '0 0 24 24');

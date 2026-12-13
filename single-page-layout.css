@@ -1,0 +1,1931 @@
+/* ==========================================================================
+   LIHF 2027 — ALIGNED SINGLE-SCREEN PAGE ARCHITECTURE
+   - 1-to-1 matching between Top Navigation, Chapter Headers, and Page IDs
+   - Every chapter fits completely within one desktop viewport (~700–760px)
+   - Removes redundant visual clutter while keeping full LIHF brand identity
+   ========================================================================== */
+
+:root {
+  --nav-h: 64px;
+  --page-red: #e53224;
+  --page-yellow: #ffdc28;
+  --page-ink: #171813;
+  --page-muted: #55574f;
+  --page-rule: #deded8;
+}
+
+html {
+  scroll-padding-top: var(--nav-h) !important;
+  overflow-x: hidden;
+}
+body {
+  overflow-x: hidden;
+  background: #ffffff !important;
+}
+
+/* ── 1. TOP NAVIGATION BAR (Aligned 13 Keys + Compact Replay + Active State) ── */
+#main-nav {
+  height: var(--nav-h) !important;
+  z-index: 9999 !important;
+}
+#main-nav .nav__content {
+  padding: 0 18px !important;
+  gap: 12px !important;
+}
+#main-nav .nav__brand-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  height: 100%;
+}
+#main-nav .nav__brand {
+  flex: 0 0 80px !important;
+  width: 80px !important;
+}
+#main-nav .nav__brand-img {
+  width: 80px !important;
+  height: 40px !important;
+}
+#main-nav .nav__replay-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #d6d6ce;
+  background: #f7f7f2;
+  color: var(--page-ink);
+  font: 800 14px/1 Inter, sans-serif;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+#main-nav .nav__replay-icon:hover {
+  background: var(--page-yellow);
+  border-color: var(--page-ink);
+}
+@media (min-width: 768px) {
+  #main-nav .nav__options {
+    height: 54px !important;
+    grid-template-columns: repeat(13, minmax(0, 1fr)) !important;
+  }
+  #main-nav .nav__options a.link {
+    height: 54px !important;
+    padding: 0 4px !important;
+  }
+  #main-nav .nav__key-label {
+    font: 700 clamp(9px, 0.72vw, 11.5px)/1 "Rajdhani", Inter, sans-serif !important;
+    letter-spacing: 0.02em !important;
+  }
+  #main-nav .nav__options a.link > .nav__wave-arrow {
+    width: 8px !important;
+    height: 8px !important;
+    flex-basis: 8px !important;
+  }
+}
+#main-nav .nav__options a.nav__pdf-link {
+  --wave-key: #171813;
+  background: #171813 !important;
+  color: var(--page-yellow) !important;
+}
+#main-nav .nav__options a.nav__pdf-link:is(:hover, :focus-visible) {
+  --wave-key: #ffdc28;
+  background: #ffdc28 !important;
+  color: #171813 !important;
+}
+#main-nav .nav__options a.link.is-current:not(.nav__present-link):not(.nav__pdf-link):not([href="beerlao.html"]) {
+  --wave-key: #ffdc28;
+  background: #ffdc28 !important;
+  color: #171813 !important;
+  box-shadow: inset 0 -3px 0 #e53224 !important;
+}
+#main-nav .nav__options a.link.is-current .nav__key-label {
+  font-weight: 800 !important;
+}
+
+/* ── 2. HERO FIXES (Zero right-edge clipping + Zero Retro TV overlap) ── */
+#hero.lanyard-hero {
+  margin-top: var(--nav-h) !important;
+  min-height: calc(100svh - var(--nav-h)) !important;
+  padding: 18px 0 16px !important;
+  box-sizing: border-box !important;
+}
+#hero .lh-shell {
+  min-height: calc(100svh - var(--nav-h) - 34px) !important;
+  gap: 14px !important;
+  padding: 0 clamp(18px, 2.8vw, 40px) !important;
+  box-sizing: border-box;
+}
+#hero .lh-masthead {
+  padding: 6px 0 !important;
+  gap: clamp(14px, 2vw, 28px) !important;
+}
+#hero .lh-masthead h1 {
+  font-size: clamp(22px, 3vw, 54px) !important;
+  line-height: 1.06 !important;
+}
+#hero .lh-master-emblem {
+  width: clamp(88px, 7.6vw, 136px) !important;
+}
+#hero .lh-edition {
+  padding-left: clamp(14px, 1.8vw, 24px) !important;
+}
+#hero .lh-edition > b {
+  font-size: clamp(46px, 6.2vw, 124px) !important;
+  line-height: 0.88 !important;
+  white-space: nowrap;
+}
+#hero .lh-ribbons {
+  height: clamp(145px, 14vw, 215px) !important;
+  min-height: 145px !important;
+  margin: 0 calc(-1 * clamp(18px, 2.8vw, 40px)) !important;
+}
+#hero .lh-ribbon {
+  height: clamp(54px, 5vw, 82px) !important;
+}
+#hero .lh-details {
+  padding-top: 4px !important;
+  gap: 24px !important;
+}
+#hero .lh-impact {
+  padding: 12px 0 !important;
+}
+#hero .lh-impact b {
+  font-size: clamp(22px, 2vw, 36px) !important;
+}
+/* Keep minimized Retro TV tucked cleanly below CTA buttons without touching MEET THE GUESTS */
+@media (min-width: 768px) {
+  #hero .lh-impact,
+  #hero .lh-bottomline {
+    margin-right: 148px !important;
+  }
+  #hero .lh-actions {
+    margin-right: 0 !important;
+  }
+  #floating-tv-launcher.tv-minimized {
+    right: 14px !important;
+    bottom: 10px !important;
+    transform: scale(0.84) !important;
+    transform-origin: bottom right !important;
+  }
+}
+
+/* ── 3. UNIFIED SINGLE-SCREEN PAGE FRAMEWORK (.lihf-page) ── */
+.lihf-page.festival-section {
+  position: relative;
+  min-height: calc(100svh - var(--nav-h)) !important;
+  padding: 18px 0 20px !important;
+  scroll-margin-top: var(--nav-h) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  border-top: 1px solid var(--page-rule) !important;
+  box-sizing: border-box !important;
+}
+.lihf-page-shell {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 2.4vw, 36px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-sizing: border-box;
+}
+.lihf-page-body {
+  width: 100%;
+  min-width: 0;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.sr-anchor {
+  position: relative;
+  top: -70px;
+  height: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Unified Compact Chapter Header (~54px) */
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--page-ink);
+  position: relative;
+  flex-wrap: wrap;
+}
+.page-head::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 84px;
+  height: 2px;
+  background: var(--page-red);
+}
+.page-head-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.page-head-num {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  background: var(--page-yellow);
+  color: var(--page-ink);
+  font: 800 19px/1 "Rajdhani", Inter, sans-serif;
+  letter-spacing: -0.02em;
+}
+.page-head-titles {
+  min-width: 0;
+}
+.festival-section .page-head-title {
+  margin: 0 !important;
+  font: 800 clamp(18px, 1.85vw, 25px)/1.05 "Rajdhani", Inter, sans-serif !important;
+  letter-spacing: -0.01em !important;
+  text-transform: uppercase !important;
+  color: var(--page-ink) !important;
+}
+.festival-section .page-head-title .hl {
+  color: var(--page-red) !important;
+}
+.festival-section .page-head-sub {
+  margin: 2px 0 0 !important;
+  font: 500 12px/1.35 "Noto Sans Lao", Inter, sans-serif !important;
+  color: var(--page-muted) !important;
+}
+.page-head-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.page-head-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  background: #f5f5ef;
+  border: 1px solid var(--page-rule);
+  color: var(--page-ink);
+  font: 800 10px/1 Inter, sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.page-head-chip-red {
+  background: var(--page-red);
+  border-color: var(--page-red);
+  color: #ffffff;
+}
+.page-head-chip-dark {
+  background: var(--page-ink);
+  border-color: var(--page-ink);
+  color: var(--page-yellow);
+}
+.page-head-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  background: #ffffff;
+  color: var(--page-ink);
+  border: 1px solid var(--page-ink);
+  font: 800 10.5px/1 Inter, sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.page-head-btn:hover {
+  background: var(--page-ink);
+  color: #ffffff;
+}
+.page-head-btn-yellow {
+  background: var(--page-yellow);
+  border-color: var(--page-ink);
+  color: var(--page-ink);
+}
+.page-head-btn-yellow:hover {
+  background: var(--page-red);
+  border-color: var(--page-red);
+  color: #ffffff;
+}
+.page-head-btn-dark {
+  background: #10110e;
+  border-color: #10110e;
+  color: var(--page-yellow);
+}
+.page-head-btn-dark:hover {
+  background: #ffffff;
+  color: #10110e;
+}
+
+/* Segmented Tabs inside Page Header */
+.page-tabs {
+  display: inline-flex;
+  border: 1px solid var(--page-ink);
+  background: #ffffff;
+}
+.page-tab {
+  border: 0;
+  border-right: 1px solid var(--page-rule);
+  background: #ffffff;
+  color: var(--page-ink);
+  padding: 8px 13px;
+  font: 800 10.5px/1 Inter, "Noto Sans Lao", sans-serif;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.page-tab:last-child {
+  border-right: 0;
+}
+.page-tab:hover {
+  background: #fff6c2;
+}
+.page-tab.is-active {
+  background: var(--page-ink);
+  color: var(--page-yellow);
+}
+.page-tab-panel[hidden] {
+  display: none !important;
+}
+
+/* Sub-panel mini heading */
+.sub-panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.festival-section .sub-panel-head h3 {
+  margin: 0 !important;
+  font: 800 16px/1.15 "Rajdhani", Inter, sans-serif !important;
+  letter-spacing: 0.01em !important;
+  text-transform: uppercase !important;
+  color: var(--page-ink) !important;
+}
+.sub-panel-head > span {
+  font: 500 11.5px/1.35 "Noto Sans Lao", Inter, sans-serif;
+  color: var(--page-muted);
+}
+
+/* Header themes on Yellow (#overview) & Red (#organizer) */
+.page-head-on-yellow .page-head-num {
+  background: var(--page-ink);
+  color: var(--page-yellow);
+}
+.page-head-on-yellow .page-head-sub {
+  color: #2f3028 !important;
+}
+.page-head-on-red {
+  border-bottom-color: #10110e;
+}
+.page-head-on-red::after {
+  background: var(--page-yellow);
+}
+.page-head-on-red .page-head-num {
+  background: #10110e;
+  color: var(--page-yellow);
+}
+.page-head-on-red .page-head-title,
+.page-head-on-red .page-head-sub {
+  color: #10110e !important;
+}
+
+/* ── 4. PAGE 01: ABOUT (#about) — 4 Pillars + Fact Strip in 1 Screen ── */
+#about.lihf-page .about-4grid-container {
+  max-width: none !important;
+  padding: 0 !important;
+}
+#about.lihf-page .about-line-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  margin: 0 !important;
+}
+#about.lihf-page .about-line-col {
+  min-height: 0 !important;
+  height: clamp(420px, calc(100svh - 240px), 515px) !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  overflow: hidden !important;
+  position: relative !important;
+}
+#about.lihf-page .alc-slideshow {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  height: clamp(165px, 23vh, 210px) !important;
+  flex: 0 0 auto !important;
+  overflow: hidden !important;
+}
+#about.lihf-page .alc-scrim-overlay {
+  display: none !important;
+}
+#about.lihf-page .alc-corner,
+#about.lihf-page .alc-num,
+#about.lihf-page .alc-lao-header,
+#about.lihf-page .alc-pill,
+#about.lihf-page .alc-icon-box {
+  display: none !important;
+}
+#about.lihf-page .alc-content-top {
+  position: static !important;
+  padding: 12px 14px 6px !important;
+  gap: 5px !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+#about.lihf-page .alc-top {
+  position: absolute !important;
+  top: 10px !important;
+  left: 10px !important;
+  z-index: 4 !important;
+  margin: 0 !important;
+}
+#about.lihf-page .alc-tag {
+  font-size: 9px !important;
+  padding: 4px 8px !important;
+}
+#about.lihf-page .alc-title {
+  font-size: 17px !important;
+  line-height: 1.15 !important;
+  margin: 0 0 4px !important;
+  color: var(--page-ink) !important;
+}
+#about.lihf-page .alc-desc {
+  font-size: 11.5px !important;
+  line-height: 1.45 !important;
+  margin: 0 !important;
+  color: #464840 !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+#about.lihf-page .alc-content-bottom {
+  margin-top: auto !important;
+  padding: 0 14px 10px !important;
+}
+#about.lihf-page .alc-lao-box {
+  padding: 8px 10px !important;
+  margin-bottom: 6px !important;
+  background: #f8f8f3 !important;
+}
+#about.lihf-page .alc-lao-desc {
+  font-size: 10.5px !important;
+  line-height: 1.45 !important;
+  margin: 0 !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+#about.lihf-page .alc-bottom-row {
+  justify-content: flex-end !important;
+  margin: 0 !important;
+}
+.about-summary-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 12px;
+  background: var(--page-rule);
+  border: 1px solid var(--page-rule);
+  border-top: 3px solid var(--page-ink);
+}
+.about-summary-strip > div {
+  background: #ffffff;
+  padding: 10px 14px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.about-summary-strip strong {
+  font: 800 15px/1 "Rajdhani", Inter, sans-serif;
+  color: var(--page-red);
+  white-space: nowrap;
+}
+.about-summary-strip span {
+  font: 600 11px/1.2 Inter, sans-serif;
+  color: var(--page-ink);
+  text-align: right;
+}
+
+/* ── 5. PAGE 02: REGIONAL (#regional) — 3 Clean Single-Screen Views ── */
+#regional.lihf-page .regional-editorial {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+#regional.lihf-page .cf-benchmarks-grid {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  margin: 0 !important;
+}
+#regional.lihf-page .cf-bm-card {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 0 !important;
+  height: clamp(390px, calc(100svh - 295px), 470px) !important;
+  background: #ffffff !important;
+  border: 1px solid var(--page-rule) !important;
+  border-top: 4px solid var(--page-yellow) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+#regional.lihf-page .cf-bm-card.featured-laos {
+  border-top-color: var(--page-red) !important;
+  background: #fffdf4 !important;
+}
+#regional.lihf-page .cf-bm-card::after {
+  display: none !important;
+}
+#regional.lihf-page .cf-bm-img-wrap {
+  position: relative !important;
+  inset: auto !important;
+  height: clamp(135px, 19vh, 175px) !important;
+  flex: 0 0 auto !important;
+  overflow: hidden !important;
+}
+#regional.lihf-page .cf-bm-img-wrap img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  filter: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+#regional.lihf-page .cf-bm-badge {
+  position: absolute !important;
+  top: 8px !important;
+  left: 8px !important;
+  background: var(--page-yellow) !important;
+  color: var(--page-ink) !important;
+  border-radius: 0 !important;
+  border: 0 !important;
+  padding: 4px 7px !important;
+  font: 800 9px/1 Inter, sans-serif !important;
+}
+#regional.lihf-page .cf-bm-card.featured-laos .cf-bm-badge {
+  background: var(--page-red) !important;
+  color: #ffffff !important;
+}
+#regional.lihf-page .cf-bm-content {
+  padding: 12px !important;
+  background: transparent !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 5px !important;
+  flex: 1 !important;
+}
+#regional.lihf-page .cf-bm-header {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 2px;
+}
+#regional.lihf-page .cf-bm-title {
+  font-size: 16px !important;
+  line-height: 1.1 !important;
+  margin: 0 !important;
+  color: var(--page-ink) !important;
+}
+#regional.lihf-page .cf-bm-stat {
+  font: 700 10px/1.2 Inter, sans-serif !important;
+  color: var(--page-red) !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
+#regional.lihf-page .cf-bm-stat.red {
+  background: var(--page-red) !important;
+  color: #ffffff !important;
+  padding: 3px 7px !important;
+  display: inline-block !important;
+  align-self: flex-start !important;
+}
+#regional.lihf-page .cf-bm-lao-headline {
+  font: 700 11.5px/1.35 "Noto Sans Lao", sans-serif !important;
+  color: var(--page-ink) !important;
+  margin: 0 !important;
+}
+#regional.lihf-page .cf-bm-lao-desc {
+  font: 400 10.5px/1.45 "Noto Sans Lao", sans-serif !important;
+  color: var(--page-muted) !important;
+  margin: 0 !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+#regional.lihf-page .cf-bm-en-sub {
+  font: 500 10px/1.4 Inter, sans-serif !important;
+  color: #6a6c64 !important;
+  margin: auto 0 0 !important;
+  padding-top: 6px;
+  border-top: 1px solid #ecece6;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.regional-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 12px;
+  background: var(--page-rule);
+  border: 1px solid var(--page-rule);
+  border-top: 3px solid var(--page-red);
+}
+.regional-kpi-strip > div {
+  background: #ffffff;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.regional-kpi-strip strong {
+  font: 800 20px/1 "Rajdhani", Inter, sans-serif;
+  color: var(--page-ink);
+}
+.regional-kpi-strip span {
+  font: 600 10.5px/1.2 Inter, sans-serif;
+  color: var(--page-muted);
+}
+
+/* Tab 2: Audience & Scale split */
+.regional-audience-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: stretch;
+}
+#regional .hud-radar-card {
+  background: #ffffff !important;
+  border: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+#regional .hud-radar-svg {
+  display: none !important;
+}
+#regional .audience-metrics {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 1px !important;
+  background: var(--page-rule) !important;
+  border: 1px solid var(--page-rule) !important;
+}
+#regional .audience-metric {
+  background: #ffffff !important;
+  border-top: 3px solid var(--page-yellow) !important;
+  padding: 14px 16px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+#regional .audience-metric-index {
+  font: 800 9px/1 Inter, sans-serif !important;
+  color: var(--page-muted) !important;
+}
+#regional .audience-metric-value {
+  font: 800 28px/1 "Rajdhani", Inter, sans-serif !important;
+  color: var(--page-red) !important;
+}
+#regional .audience-metric-label {
+  font: 800 13px/1.2 Inter, sans-serif !important;
+  color: var(--page-ink) !important;
+  margin: 0 !important;
+}
+#regional .audience-metric-lao {
+  font: 600 11px/1.35 "Noto Sans Lao", sans-serif !important;
+  color: var(--page-ink) !important;
+  margin: 0 !important;
+}
+#regional .audience-metric-detail {
+  font: 400 10.5px/1.35 Inter, sans-serif !important;
+  color: var(--page-muted) !important;
+  margin: 0 !important;
+}
+#regional .aud-poster-section {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+#regional .aud-glow-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  margin: 0 !important;
+}
+#regional .aud-glow-card {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 0 !important;
+  height: auto !important;
+  background: #ffffff !important;
+  border: 1px solid var(--page-rule) !important;
+  border-top: 4px solid var(--page-yellow) !important;
+  border-radius: 0 !important;
+  overflow: hidden !important;
+}
+#regional .aud-glow-card:first-child {
+  border-top-color: var(--page-red) !important;
+}
+#regional .aud-card-visual {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  height: 112px !important;
+  flex: 0 0 112px !important;
+}
+#regional .aud-card-visual img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+#regional .aud-card-content {
+  position: relative !important;
+  padding: 12px 14px !important;
+  min-height: 0 !important;
+  background: #ffffff !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+#regional .aud-card-stat {
+  font: 800 28px/1 "Rajdhani", Inter, sans-serif !important;
+  color: var(--page-red) !important;
+}
+#regional .aud-card-title {
+  font: 800 14px/1.2 Inter, sans-serif !important;
+  color: var(--page-ink) !important;
+  margin: 0 !important;
+}
+#regional .aud-card-desc {
+  font: 500 11px/1.4 "Noto Sans Lao", Inter, sans-serif !important;
+  color: var(--page-muted) !important;
+  margin: 0 !important;
+}
+#regional .aud-card-pill {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 3px 8px;
+  background: var(--page-yellow) !important;
+  color: var(--page-ink) !important;
+  font: 800 9px/1 Inter, sans-serif !important;
+  text-transform: uppercase;
+}
+
+/* Tab 3: Brand Value */
+#regional .dash-matrix-card {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+}
+#regional .srv-cards-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+#regional .srv-card {
+  background: #ffffff !important;
+  border: 1px solid var(--page-rule) !important;
+  border-top: 4px solid var(--page-yellow) !important;
+  border-radius: 0 !important;
+  padding: 18px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  min-height: 290px !important;
+}
+#regional .srv-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#regional .srv-card-idx {
+  font: 800 22px/1 "Rajdhani", Inter, sans-serif;
+  color: var(--page-red);
+}
+#regional .srv-card-tag {
+  background: var(--page-yellow);
+  color: var(--page-ink);
+  padding: 4px 8px;
+  font: 800 9px/1 Inter, sans-serif;
+}
+#regional .srv-card-visual-wrap {
+  width: 52px !important;
+  height: 52px !important;
+  display: grid !important;
+  place-items: center !important;
+  background: #f7f7f2 !important;
+  border: 1px solid var(--page-rule) !important;
+  color: var(--page-ink) !important;
+}
+#regional .pillar-line-icon {
+  width: 28px;
+  height: 28px;
+}
+#regional .srv-card-title {
+  font: 800 15px/1.2 Inter, sans-serif !important;
+  color: var(--page-ink) !important;
+  margin: 0 0 6px !important;
+}
+#regional .srv-lao-headline {
+  font: 700 12px/1.4 "Noto Sans Lao", sans-serif !important;
+  color: var(--page-red) !important;
+  margin-bottom: 6px !important;
+}
+#regional .srv-card-subline {
+  font: 500 11.5px/1.45 Inter, sans-serif !important;
+  color: var(--page-muted) !important;
+  margin: 0 !important;
+}
+#regional .cf-journey-clean-wrap {
+  margin-top: 16px !important;
+  padding: 18px 20px !important;
+  background: var(--page-ink) !important;
+  color: #ffffff !important;
+  text-align: center;
+}
+#regional .cf-journey-single-row {
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+}
+#regional .cf-jr-word {
+  font: 800 clamp(22px, 2.8vw, 38px)/1 "Rajdhani", Inter, sans-serif !important;
+  color: var(--page-yellow) !important;
+}
+#regional .cf-jr-arrow {
+  color: var(--page-red) !important;
+  font-size: 22px !important;
+}
+#regional .cf-journey-clean-sub {
+  margin-top: 8px !important;
+  font: 500 12px/1.4 Inter, sans-serif !important;
+  color: #e5e5dc !important;
+}
+
+/* ── 6. PAGE 03: ACTIVITIES (#battles) — All 8 Cards (4x2) in 1 Screen ── */
+#battles.lihf-page .container.cardfree-layout {
+  max-width: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+#battles.lihf-page .notched-activities-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  margin: 0 !important;
+}
+#battles.lihf-page .notched-card {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 0 !important;
+  border: 1px solid var(--page-rule) !important;
+  background: #ffffff !important;
+  cursor: pointer;
+}
+#battles.lihf-page .notched-cover-wrap {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  height: clamp(132px, 17vh, 170px) !important;
+  aspect-ratio: auto !important;
+}
+#battles.lihf-page .notched-cover {
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  margin: 0 !important;
+}
+#battles.lihf-page .notched-cover-bg {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+#battles.lihf-page .notched-badge {
+  font-size: 9px !important;
+  padding: 4px 8px !important;
+}
+#battles.lihf-page .notched-arrow-disc {
+  width: 30px !important;
+  height: 30px !important;
+  right: 8px !important;
+  bottom: 8px !important;
+}
+#battles.lihf-page .notched-arrow-disc svg {
+  width: 15px !important;
+  height: 15px !important;
+}
+#battles.lihf-page .notched-card-info {
+  padding: 10px 12px 12px !important;
+  border-top: 3px solid var(--page-yellow) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 5px !important;
+  flex: 1 !important;
+}
+#battles.lihf-page .notched-card-title {
+  font-size: 14.5px !important;
+  line-height: 1.2 !important;
+  margin: 0 !important;
+}
+#battles.lihf-page .notched-card-desc {
+  font-size: 11px !important;
+  line-height: 1.4 !important;
+  margin: 0 !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+#battles.lihf-page .notched-card-tags {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 5px !important;
+  margin: auto 0 0 !important;
+  padding: 4px 0 0 !important;
+  list-style: none !important;
+}
+#battles.lihf-page .notched-card-tag {
+  font-size: 9.5px !important;
+  padding: 3px 6px !important;
+}
+
+/* ── 7. PAGE 04: GUESTS & LAO ARTISTS (#guests) — All 16 Guests in 1 Screen ── */
+#guests.lihf-page .guest-controls-bar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  margin: 0 0 10px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  flex-wrap: wrap;
+}
+#guests.lihf-page .guest-filter-bar {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+}
+#guests.lihf-page .guest-filter-btn {
+  padding: 6px 10px !important;
+  font-size: 10px !important;
+}
+.guest-hint-chip {
+  font: 600 11px/1.2 "Noto Sans Lao", Inter, sans-serif;
+  color: var(--page-muted);
+}
+#guests.lihf-page .guest-sphere-stage {
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  overflow: visible !important;
+}
+#guests.lihf-page .guest-sphere-world {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  width: 100% !important;
+  height: auto !important;
+  transform: none !important;
+}
+#guests.lihf-page .guest-sphere-card {
+  position: relative !important;
+  left: auto !important;
+  top: auto !important;
+  width: 100% !important;
+  height: auto !important;
+  transform: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: flex !important;
+  flex-direction: column !important;
+  border: 1px solid var(--page-rule) !important;
+  background: #ffffff !important;
+  cursor: pointer;
+}
+#guests.lihf-page .guest-sphere-card.is-dimmed {
+  opacity: 0.25 !important;
+  filter: grayscale(1);
+}
+#guests.lihf-page .gsc-top-bar {
+  padding: 4px 6px !important;
+  font-size: 8.5px !important;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f7f7f2;
+  border-bottom: 1px solid var(--page-rule);
+}
+#guests.lihf-page .gsc-photo-wrap {
+  height: clamp(130px, 17.5vh, 172px) !important;
+  width: 100% !important;
+  overflow: hidden !important;
+}
+#guests.lihf-page .gsc-photo {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+}
+#guests.lihf-page .gsc-info {
+  padding: 7px 8px !important;
+  border-top: 3px solid var(--page-yellow) !important;
+  background: #ffffff !important;
+}
+#guests.lihf-page .gsc-name {
+  font-size: 12px !important;
+  line-height: 1.15 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#guests.lihf-page .gsc-role {
+  font-size: 9.5px !important;
+  line-height: 1.25 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#guests.lihf-page .gsc-sub {
+  display: none !important;
+}
+
+/* Tab 2: Lao Artists */
+#guests.lihf-page #lao-artists {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#guests.lihf-page #lao-artists .cf-stage-wrapper,
+#guests.lihf-page #lao-artists .cf-artist-detail-card {
+  display: none !important;
+}
+#guests.lihf-page #lao-artists .kinetic-stage {
+  height: clamp(340px, 46vh, 430px) !important;
+}
+
+/* ── 8. PAGE 05: MARKETING (#marketing) — Roadmap + Activations in 1 Screen ── */
+#marketing.lihf-page .mkt-compact-container {
+  max-width: none !important;
+  padding: 0 !important;
+}
+#marketing.lihf-page .timeline-horizon-scroll-container {
+  overflow: visible !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#marketing.lihf-page .timeline-horizon-canvas {
+  min-width: 0 !important;
+  padding: 0 !important;
+}
+#marketing.lihf-page .timeline-events {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+#marketing.lihf-page .timeline-events > li {
+  width: auto !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+#marketing.lihf-page .timeline-event-stem,
+#marketing.lihf-page .timeline-event-bar,
+#marketing.lihf-page .timelines-years {
+  display: none !important;
+}
+#marketing.lihf-page .timeline-event-box {
+  padding: 0 !important;
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+#marketing.lihf-page .timeline-event-header {
+  padding: 7px 10px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 6px;
+}
+#marketing.lihf-page .timeline-phase-tag,
+#marketing.lihf-page .timeline-phase-date {
+  font-size: 9px !important;
+  line-height: 1.2 !important;
+}
+#marketing.lihf-page .phase-title-en {
+  font-size: 14px !important;
+  line-height: 1.2 !important;
+  padding: 8px 10px 2px !important;
+  margin: 0 !important;
+}
+#marketing.lihf-page .phase-title-la {
+  font-size: 11px !important;
+  line-height: 1.3 !important;
+  padding: 0 10px 6px !important;
+  color: var(--page-red) !important;
+  font-weight: 700 !important;
+}
+#marketing.lihf-page .timeline-event-desc {
+  font-size: 11px !important;
+  line-height: 1.4 !important;
+  padding: 0 10px 8px !important;
+  margin: 0 !important;
+}
+#marketing.lihf-page .timeline-event-kpi {
+  font-size: 10px !important;
+  padding: 6px 10px !important;
+  margin-top: auto !important;
+}
+#marketing.lihf-page .timeline-event-kpi::after {
+  display: none !important;
+}
+#marketing.lihf-page .phase-collapse-btn {
+  padding: 6px 10px !important;
+  font-size: 10px !important;
+  background: #f5f5ef !important;
+  color: var(--page-ink) !important;
+  border-top: 1px solid var(--page-rule) !important;
+}
+#marketing.lihf-page .phase-details-collapse {
+  display: none !important;
+}
+#marketing.lihf-page .timeline-event-box.expanded .phase-details-collapse,
+#marketing.lihf-page .timeline-event-box.is-expanded .phase-details-collapse,
+#marketing.lihf-page .phase-details-collapse.is-open {
+  display: block !important;
+}
+
+.mkt-sub-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--page-rule);
+}
+.mkt-sub-bar strong {
+  font: 800 13px/1 "Rajdhani", Inter, sans-serif;
+  letter-spacing: 0.04em;
+  color: var(--page-ink);
+}
+.mkt-sub-bar span {
+  font: 500 11px/1.3 "Noto Sans Lao", sans-serif;
+  color: var(--page-muted);
+}
+#marketing.lihf-page .mkt-activations-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+}
+#marketing.lihf-page .mkt-activations-grid .card.dark {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  height: clamp(230px, 31vh, 295px) !important;
+  min-height: 0 !important;
+}
+#marketing.lihf-page .mkt-activations-grid .card.dark .card-overlay {
+  padding: 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-end !important;
+  gap: 6px !important;
+}
+#marketing.lihf-page .mkt-activations-grid .card.dark h2 {
+  font-size: 15px !important;
+  line-height: 1.15 !important;
+  margin: 0 !important;
+}
+#marketing.lihf-page .card-movie-crawl-viewport {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+}
+#marketing.lihf-page .crawl-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+#marketing.lihf-page .crawl-line {
+  font-size: 10.5px !important;
+  line-height: 1.35 !important;
+  margin: 0 !important;
+}
+#marketing.lihf-page .crawl-stat {
+  color: var(--page-yellow) !important;
+  font-weight: 700 !important;
+}
+
+/* Marketing Tab 2: Master KV & Brand System */
+#marketing.lihf-page .mkt-kv-master-showcase {
+  margin: 0 !important;
+  padding: 14px 16px !important;
+  border-top-width: 4px !important;
+}
+#marketing.lihf-page .mkt-kv-hero-grid {
+  display: grid !important;
+  grid-template-columns: minmax(260px, 0.72fr) minmax(0, 1.28fr) !important;
+  gap: 16px !important;
+  align-items: start !important;
+}
+#marketing.lihf-page .mkt-kv-poster-frame {
+  max-height: clamp(410px, calc(100svh - 270px), 495px) !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+#marketing.lihf-page .mkt-kv-poster-frame img {
+  max-height: clamp(395px, calc(100svh - 285px), 480px) !important;
+  width: auto !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+}
+#marketing.lihf-page .mkt-kv-assets-pair-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  margin-top: 0 !important;
+}
+#marketing.lihf-page .mkt-kv-assets-pair-grid + .mkt-kv-assets-pair-grid {
+  margin-top: 10px !important;
+}
+#marketing.lihf-page .mkt-kv-pic-card {
+  padding: 8px 10px !important;
+  border: 1px solid var(--page-rule) !important;
+}
+#marketing.lihf-page .mkt-kv-pic-frame,
+#marketing.lihf-page .mkt-kv-slider-frame {
+  height: 112px !important;
+  min-height: 0 !important;
+  margin: 6px 0 !important;
+}
+#marketing.lihf-page .mkt-kv-pic-frame img,
+#marketing.lihf-page .mkt-slide-img-wrap img {
+  max-height: 104px !important;
+  object-fit: contain !important;
+}
+#marketing.lihf-page .mkt-slide-pills-row {
+  margin-bottom: 5px !important;
+  gap: 4px !important;
+}
+#marketing.lihf-page .mkt-slide-pill {
+  padding: 3px 6px !important;
+  font-size: 9px !important;
+}
+#marketing.lihf-page .mkt-explain-btn {
+  padding: 5px 8px !important;
+  font-size: 10px !important;
+}
+#marketing.lihf-page .mkt-expand-drawer-wrap {
+  margin-top: 10px !important;
+}
+#marketing.lihf-page .mkt-poster-expand-btn {
+  padding: 9px 14px !important;
+}
+
+/* ── 9. PAGE 06: FLOORPLAN (#venue) — Single-Screen Stage + Specs Bar ── */
+#venue.lihf-page {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+#venue.lihf-page .fp-gallery-viewer {
+  height: clamp(470px, calc(100svh - 235px), 560px) !important;
+  min-height: 460px !important;
+  margin: 0 !important;
+  border: 1px solid var(--page-rule) !important;
+}
+#venue.lihf-page .fp-pills-col {
+  overflow-y: auto !important;
+  padding: 10px !important;
+}
+#venue.lihf-page .fp-summary {
+  padding: 10px 12px !important;
+}
+#venue.lihf-page .fp-card-inner {
+  padding: 10px 12px !important;
+}
+#venue.lihf-page .fp-card-desc-en,
+#venue.lihf-page .fp-card-desc-lao {
+  font-size: 11px !important;
+  line-height: 1.45 !important;
+}
+.venue-specs-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 10px;
+  background: var(--page-rule);
+  border: 1px solid var(--page-rule);
+  border-top: 3px solid var(--page-ink);
+}
+.venue-specs-strip > div {
+  background: #ffffff;
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.venue-specs-strip strong {
+  font: 800 14px/1 "Rajdhani", Inter, sans-serif;
+  color: var(--page-red);
+}
+.venue-specs-strip span {
+  font: 600 10px/1.2 Inter, sans-serif;
+  color: var(--page-ink);
+}
+
+/* ── 10. PAGE 07: SPONSORSHIP PACKAGES (#packages) — All 5 Tiers in 1 Row ── */
+#packages.lihf-page .container.cardfree-layout {
+  max-width: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+#packages.lihf-page .cf-principles-strip {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 1px !important;
+  background: var(--page-rule) !important;
+  border: 1px solid var(--page-rule) !important;
+  margin: 0 0 12px !important;
+  padding: 0 !important;
+}
+#packages.lihf-page .cf-principle-item {
+  background: #ffffff !important;
+  padding: 8px 10px !important;
+  border: 0 !important;
+}
+#packages.lihf-page .cf-prin-head {
+  font-size: 10.5px !important;
+  color: var(--page-red) !important;
+  margin: 0 0 2px !important;
+}
+#packages.lihf-page .cf-prin-sub {
+  font-size: 10px !important;
+  line-height: 1.3 !important;
+  margin: 0 !important;
+}
+#packages.lihf-page .sp-cards-grid {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  align-items: stretch !important;
+}
+#packages.lihf-page .sp-card {
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+}
+#packages.lihf-page .sp-stage {
+  height: 76px !important;
+  min-height: 0 !important;
+  padding: 6px !important;
+  position: relative;
+}
+#packages.lihf-page .sp-speaker-img {
+  max-height: 64px !important;
+  width: auto !important;
+  object-fit: contain !important;
+}
+#packages.lihf-page .sp-eq-badge {
+  font-size: 8.5px !important;
+  padding: 2px 6px !important;
+}
+#packages.lihf-page .sp-header {
+  padding: 10px 10px 8px !important;
+  text-align: left !important;
+}
+#packages.lihf-page .sp-badge {
+  font-size: 8.5px !important;
+  padding: 3px 6px !important;
+  margin-bottom: 5px !important;
+}
+#packages.lihf-page .sp-tier-name {
+  font-size: 16px !important;
+  line-height: 1.1 !important;
+  margin: 0 !important;
+}
+#packages.lihf-page .sp-tier-name-lao {
+  font-size: 10px !important;
+  margin: 2px 0 6px !important;
+}
+#packages.lihf-page .sp-price-box {
+  padding: 6px 8px !important;
+  margin: 0 0 6px !important;
+  background: #f7f7f2 !important;
+  border: 1px solid var(--page-rule) !important;
+}
+#packages.lihf-page .sp-price-val {
+  font-size: 24px !important;
+  line-height: 1 !important;
+}
+#packages.lihf-page .sp-price-curr {
+  font-size: 10px !important;
+}
+#packages.lihf-page .sp-tier-role {
+  font-size: 10.5px !important;
+  line-height: 1.3 !important;
+}
+#packages.lihf-page .sp-tier-role-lao {
+  font-size: 9.5px !important;
+  line-height: 1.3 !important;
+  margin-top: 2px !important;
+}
+#packages.lihf-page .sp-perks-body {
+  padding: 8px 10px !important;
+}
+#packages.lihf-page .sp-perks {
+  gap: 5px !important;
+}
+#packages.lihf-page .sp-perks li {
+  font-size: 10.5px !important;
+  line-height: 1.3 !important;
+  padding-left: 12px !important;
+}
+#packages.lihf-page .sp-perk-lao {
+  font-size: 9.5px !important;
+  line-height: 1.25 !important;
+}
+#packages.lihf-page .sp-card-expand-btn {
+  margin-top: 8px !important;
+  padding: 6px 8px !important;
+  font-size: 9.5px !important;
+}
+#packages.lihf-page .sp-expand-btn-sub {
+  display: none !important;
+}
+#packages.lihf-page .sp-action {
+  padding: 8px 10px 10px !important;
+}
+#packages.lihf-page .sp-btn {
+  padding: 9px 10px !important;
+  font-size: 10.5px !important;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+}
+/* Remove 5x duplicated "Compare All Benefits" button per card — it is prominently in Page 07 Header */
+#packages.lihf-page .sp-compare-wrap {
+  display: none !important;
+}
+
+/* ── 11. PAGE 08: EXECUTIVE OVERVIEW (#overview) — Complete 360° Bento in 1 Screen ── */
+#overview.lihf-page > .lihf-bento-container {
+  max-width: 1440px !important;
+  padding: 0 clamp(16px, 2.4vw, 36px) !important;
+}
+#overview.lihf-page .lihf-bento-grid {
+  gap: 10px !important;
+  margin: 0 !important;
+}
+#overview.lihf-page .lihf-bento-tall-media {
+  height: clamp(185px, 23vh, 225px) !important;
+  min-height: 175px !important;
+}
+#overview.lihf-page .lihf-bento-tall-body {
+  padding: 14px !important;
+  gap: 8px !important;
+}
+#overview.lihf-page .lihf-bento-tall-title {
+  font-size: 16px !important;
+  margin: 4px 0 !important;
+}
+#overview.lihf-page .lihf-bento-tall-desc {
+  font-size: 11px !important;
+  line-height: 1.4 !important;
+  margin: 0 0 8px !important;
+}
+#overview.lihf-page .lihf-bento-pill-grid {
+  gap: 6px !important;
+}
+#overview.lihf-page .lihf-bento-pill-item {
+  padding: 6px 8px !important;
+}
+#overview.lihf-page .lihf-bento-pill-val {
+  font-size: 15px !important;
+}
+#overview.lihf-page .lihf-bento-card:not(.lihf-bento-card-tall) {
+  padding: 12px 14px !important;
+  gap: 6px !important;
+}
+#overview.lihf-page .lihf-bento-card-title {
+  font-size: 15px !important;
+  margin: 4px 0 !important;
+}
+#overview.lihf-page .lihf-bento-card-desc {
+  font-size: 11px !important;
+  line-height: 1.38 !important;
+  margin: 0 !important;
+}
+#overview.lihf-page .lihf-bento-stat-hero {
+  font-size: clamp(34px, 3.6vw, 48px) !important;
+  line-height: 1 !important;
+}
+#overview.lihf-page .lihf-bento-avatars {
+  margin: 6px 0 !important;
+}
+#overview.lihf-page .lihf-bento-avatar,
+#overview.lihf-page .lihf-bento-avatar-more {
+  width: 30px !important;
+  height: 30px !important;
+}
+#overview.lihf-page .lihf-bento-tag {
+  font-size: 10px !important;
+  padding: 3px 7px !important;
+}
+#overview.lihf-page .lihf-bento-flags-grid {
+  gap: 5px !important;
+}
+#overview.lihf-page .lihf-bento-flag-item {
+  padding: 4px 6px !important;
+  font-size: 10.5px !important;
+}
+#overview.lihf-page .lihf-bento-deliverables-list {
+  gap: 4px 12px !important;
+  font-size: 11px !important;
+}
+#overview.lihf-page .lihf-bento-cta-btn,
+#overview.lihf-page .lihf-bento-btn-matrix,
+#overview.lihf-page .lihf-bento-btn-cta {
+  padding: 9px 12px !important;
+  font-size: 11px !important;
+}
+
+/* ── 12. PAGE 09: OFFICIAL ORGANIZER (#organizer) — Fanglao Red Poster in 1 Screen ── */
+#organizer.lihf-page {
+  background: #e53224 !important;
+  color: #10110e !important;
+  padding: 18px 0 20px !important;
+}
+#organizer.lihf-page .organizer-grid-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+#organizer.lihf-page .organizer-top-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 24px;
+  align-items: center;
+}
+#organizer.lihf-page .fl-top-lockup {
+  display: block !important;
+  grid-column: auto !important;
+  grid-row: auto !important;
+}
+#organizer.lihf-page .fl-brand-lockup-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+#organizer.lihf-page .fl-studio-wordmark {
+  width: 118px !important;
+  height: auto !important;
+  object-fit: contain;
+  filter: brightness(0);
+  flex-shrink: 0;
+}
+#organizer.lihf-page .fl-title-compact {
+  margin: 0 !important;
+  font: 800 clamp(22px, 2.3vw, 34px)/1 "Rajdhani", Inter, sans-serif !important;
+  color: #10110e !important;
+  letter-spacing: -0.02em !important;
+}
+#organizer.lihf-page .fl-header-text .fl-title-lao {
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+  margin: 3px 0 0 !important;
+  color: #10110e !important;
+}
+#organizer.lihf-page .fl-header-text .fl-desc,
+#organizer.lihf-page .fl-header-text .fl-desc-lao {
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+  margin: 0 0 6px !important;
+  color: #10110e !important;
+}
+#organizer.lihf-page .fl-studio-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px !important;
+}
+#organizer.lihf-page .fl-studio-actions a {
+  padding: 9px 15px !important;
+  font-size: 11px !important;
+}
+#organizer.lihf-page .fl-facebook-gallery {
+  grid-column: auto !important;
+  grid-row: auto !important;
+  margin: 0 !important;
+}
+#organizer.lihf-page .fl-gallery-stage {
+  aspect-ratio: 16 / 9.5 !important;
+  max-height: clamp(210px, 29vh, 275px) !important;
+}
+#organizer.lihf-page .fl-gallery-tabs {
+  padding: 8px 0 0 !important;
+}
+#organizer.lihf-page .fl-stats-strip {
+  grid-column: auto !important;
+  grid-row: auto !important;
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+  padding: 12px 0 !important;
+  border-top: 1px solid #10110e !important;
+  border-bottom: 1px solid #10110e !important;
+}
+#organizer.lihf-page .fl-stat-val {
+  font-size: clamp(26px, 2.8vw, 40px) !important;
+  line-height: 1 !important;
+}
+#organizer.lihf-page .fl-stat-lbl {
+  font-size: 10px !important;
+  margin-top: 2px;
+}
+#organizer.lihf-page .fl-stat-lbl-lao {
+  font-size: 10.5px !important;
+  font-family: "Noto Sans Lao", sans-serif !important;
+}
+#organizer.lihf-page .fl-creds-strip {
+  grid-column: auto !important;
+  grid-row: auto !important;
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+#organizer.lihf-page .fl-creds-strip .fl-cred-item {
+  border-radius: 18px !important;
+  padding: 12px 16px !important;
+  gap: 10px !important;
+  grid-template-columns: 22px minmax(0, 1fr) !important;
+}
+#organizer.lihf-page .fl-cred-title {
+  font-size: 13px !important;
+  margin: 0 !important;
+}
+#organizer.lihf-page .fl-cred-title-lao {
+  font-size: 11px !important;
+  font-family: "Noto Sans Lao", sans-serif !important;
+  font-weight: 700 !important;
+  margin: 1px 0 4px !important;
+}
+#organizer.lihf-page .fl-cred-desc {
+  font-size: 11px !important;
+  line-height: 1.4 !important;
+  margin: 0 !important;
+}
+
+/* ── 13. PAGE 10: CONTACT & PARTNERSHIP (#contact) — Complete Closing Page ── */
+#contact.contact-page {
+  background: #ffffff !important;
+}
+.contact-page-body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.contact-hero-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 28px;
+  align-items: center;
+  padding: 24px 28px;
+  background: var(--page-ink);
+  color: #ffffff;
+  border-top: 5px solid var(--page-yellow);
+}
+.contact-kicker {
+  font: 800 10px/1.2 Inter, sans-serif;
+  letter-spacing: 0.1em;
+  color: var(--page-yellow);
+  margin-bottom: 8px;
+}
+#contact .contact-display-title {
+  margin: 0 !important;
+  font: 800 clamp(34px, 4.4vw, 58px)/0.95 "Rajdhani", Inter, sans-serif !important;
+  color: #ffffff !important;
+  letter-spacing: -0.02em !important;
+}
+#contact .contact-display-title .hl {
+  color: var(--page-yellow) !important;
+}
+#contact .contact-lao-lead {
+  margin: 10px 0 0 !important;
+  font: 500 13px/1.6 "Noto Sans Lao", sans-serif !important;
+  color: #e4e4dc !important;
+  max-width: 560px;
+}
+.contact-hero-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.contact-btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 20px;
+  background: var(--page-red);
+  color: #ffffff;
+  text-decoration: none;
+  font: 800 12px/1 Inter, sans-serif;
+  letter-spacing: 0.05em;
+}
+.contact-btn-primary:hover {
+  background: var(--page-yellow);
+  color: var(--page-ink);
+}
+.contact-pdf-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.contact-btn-pdf {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px 14px;
+  background: var(--page-yellow);
+  color: var(--page-ink);
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  font: 800 10.5px/1.2 Inter, sans-serif;
+}
+.contact-btn-pdf small {
+  font: 600 10px/1.3 "Noto Sans Lao", sans-serif;
+  opacity: 0.85;
+}
+.contact-btn-pdf-doc {
+  background: #ffffff;
+  color: var(--page-ink);
+}
+.contact-btn-pdf:hover {
+  background: var(--page-red);
+  color: #ffffff;
+}
+
+#contact .fl-contact-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+#contact .fl-contact-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 14px 14px;
+  border: 1px solid var(--page-rule);
+  border-top: 3px solid var(--page-yellow);
+  background: #ffffff;
+  color: var(--page-ink) !important;
+  text-decoration: none;
+}
+#contact a.fl-contact-item:hover {
+  border-color: var(--page-ink);
+  border-top-color: var(--page-red);
+  background: #fffdf2;
+}
+#contact .fl-contact-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: #f5f5ef;
+  border: 1px solid var(--page-rule);
+  color: var(--page-ink);
+}
+#contact .fl-contact-icon svg {
+  width: 17px;
+  height: 17px;
+}
+#contact .fl-contact-label {
+  font: 800 9px/1.2 Inter, "Noto Sans Lao", sans-serif;
+  color: var(--page-muted);
+}
+#contact .fl-contact-value {
+  font: 700 12px/1.35 Inter, sans-serif;
+  color: var(--page-ink);
+  overflow-wrap: anywhere;
+}
+
+/* Integrated Compact Footer Bar */
+.contact-integrated-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 18px !important;
+  margin-top: 4px !important;
+  background: #f7f7f2 !important;
+  border: 1px solid var(--page-rule) !important;
+  border-top: 4px solid var(--page-red) !important;
+  text-align: left !important;
+}
+.ft-inline-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.ft-inline-logo {
+  height: 44px;
+  width: auto;
+  flex-shrink: 0;
+}
+.ft-inline-left strong {
+  display: block;
+  font: 800 12px/1.2 Inter, sans-serif;
+  letter-spacing: 0.08em;
+  color: var(--page-ink);
+}
+.ft-inline-left span {
+  display: block;
+  font: 500 11px/1.4 "Noto Sans Lao", Inter, sans-serif;
+  color: var(--page-muted);
+}
+.ft-inline-right {
+  font: 800 10.5px/1 Inter, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--page-red);
+  white-space: nowrap;
+}
+
+/* ── 14. RESPONSIVE FALLBACKS (Tablet & Mobile) ── */
+@media (max-width: 1200px) {
+  #about.lihf-page .about-line-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  #about.lihf-page .about-line-col { height: 340px !important; }
+  #regional.lihf-page .cf-benchmarks-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  #guests.lihf-page .guest-sphere-world { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  #packages.lihf-page .sp-cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  #contact .fl-contact-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .lihf-page.festival-section { min-height: auto !important; }
+  #battles.lihf-page .notched-activities-grid,
+  #marketing.lihf-page .timeline-events,
+  #marketing.lihf-page .mkt-activations-grid,
+  #regional .srv-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .regional-audience-split,
+  #marketing.lihf-page .mkt-kv-hero-grid,
+  #organizer.lihf-page .organizer-top-row,
+  .contact-hero-split { grid-template-columns: 1fr !important; }
+  #organizer.lihf-page .fl-creds-strip { grid-template-columns: 1fr !important; }
+  .venue-specs-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .about-summary-strip,
+  .regional-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  #about.lihf-page .about-line-grid,
+  #regional.lihf-page .cf-benchmarks-grid,
+  #battles.lihf-page .notched-activities-grid,
+  #marketing.lihf-page .timeline-events,
+  #marketing.lihf-page .mkt-activations-grid,
+  #packages.lihf-page .sp-cards-grid,
+  #packages.lihf-page .cf-principles-strip,
+  #contact .fl-contact-grid,
+  .contact-pdf-row { grid-template-columns: 1fr !important; }
+  #guests.lihf-page .guest-sphere-world { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  #venue.lihf-page .fp-gallery-viewer { height: auto !important; }
+  .contact-integrated-footer { flex-direction: column; align-items: flex-start; }
+  .page-tabs { flex-wrap: wrap; }
+}

@@ -21042,6 +21042,8 @@ html{scrollbar-gutter:stable}
 <script src="organizer-gallery.js" defer></script>
 <script src="hero-lanyard.js"></script>
 <link rel="stylesheet" href="festival-intro.css">
+<link rel="stylesheet" href="single-page-layout.css">
+<link rel="stylesheet" href="pdf-export.css">
 <script src="festival-intro.js"></script>
 </head>
 <body>
@@ -21096,12 +21098,15 @@ html{scrollbar-gutter:stable}
  </div>
 </div>
 
-<!-- NAV (WAVE LERP HOVER NAVIGATION BAR) -->
+<!-- NAV (ALIGNED CHAPTER NAVIGATION BAR) -->
 <nav id="main-nav">
   <div class="nav__content">
-    <a href="#hero" class="nav__brand" aria-label="LIHF 2027 Home">
-      <img src="assets/logo-nav-final.png" alt="LIHF 2027" class="nav__brand-img">
-    </a>
+    <div class="nav__brand-group">
+      <a href="#hero" class="nav__brand" aria-label="LIHF 2027 Home" data-nav-target="hero">
+        <img src="assets/logo-nav-final.png" alt="LIHF 2027" class="nav__brand-img">
+      </a>
+      <button type="button" onclick="replayFestivalIntro()" class="nav__replay-icon" title="Replay Intro" aria-label="Replay Intro">↺</button>
+    </div>
     <input type="checkbox" id="menu" class="sr-only" aria-label="Toggle navigation">
     <div class="nav__control">
       <label for="menu" aria-label="Open menu">
@@ -21112,48 +21117,44 @@ html{scrollbar-gutter:stable}
       </label>
     </div>
     <div class="nav__options">
-      <a href="#about" class="link">
+      <a href="#about" class="link" data-nav-target="about">
         <span class="nav__key-label">About</span><svg class="nav__wave-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <a href="#regional" class="link">
+      <a href="#regional" class="link" data-nav-target="regional">
         <span class="nav__key-label">Regional</span><svg class="nav__wave-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <a href="#battles" class="link">
+      <a href="#battles" class="link" data-nav-target="battles">
         <span class="nav__key-label">Activities</span><svg class="nav__wave-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <a href="#guests" class="link" title="International Guests &amp; Judges Lineup">
+      <a href="#guests" class="link" data-nav-target="guests" title="International Guests &amp; Lao Artists">
         <span class="nav__key-label">Guests</span><svg class="nav__wave-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <a href="#marketing" class="link">
+      <a href="#marketing" class="link" data-nav-target="marketing">
         <span class="nav__key-label">Marketing</span><svg class="nav__wave-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <a href="#venue" class="link">
+      <a href="#venue" class="link" data-nav-target="venue">
         <span class="nav__key-label">Floorplan</span><svg class="nav__wave-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-
-      <a href="#packages" class="link">
+      <a href="#packages" class="link" data-nav-target="packages">
         <span class="nav__key-label">Packages</span><svg class="nav__wave-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <a href="#overview" class="link">
+      <a href="#overview" class="link" data-nav-target="overview">
         <span class="nav__key-label">Overview</span><svg class="nav__wave-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <a href="#organizer" class="link">
+      <a href="#organizer" class="link" data-nav-target="organizer">
         <span class="nav__key-label">Organizer</span><svg class="nav__wave-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <a href="#contact" class="link nav__cta-link">
+      <a href="#contact" class="link nav__cta-link" data-nav-target="contact">
         <span class="nav__key-label">Contact</span><svg class="nav__wave-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <a href="javascript:void(0)" onclick="replayFestivalIntro()" class="link nav__replay-link" title="Replay Mascot Intro &amp; Hero Entrance">
-        <span class="nav__key-label">Replay</span><svg class="nav__wave-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <a href="javascript:void(0)" onclick="window.openPdfExportModal && window.openPdfExportModal()" class="link nav__pdf-link" id="nav-export-pdf-btn" title="Export PDF (Presentation Deck &amp; Full Document)">
+        <span class="nav__key-label">PDF ↓</span><svg class="nav__wave-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
       <a href="javascript:void(0)" onclick="startPresentationMode()" class="link nav__present-link" id="nav-present-btn" title="Present Mode (Fullscreen Slide Deck)">
         <span class="nav__key-label">Present</span><svg class="nav__wave-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <a href="beerlao.html" target="_blank" class="link" style="color:#22c55e;" title="Dedicated Beerlao Green Zone &amp; DJ Festival Proposal">
-        <span class="nav__key-label" style="display:inline-flex;align-items:center;gap:6px;">
-          <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e;"></span>
-          Beerlao ↗
-        </span><svg class="nav__wave-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <a href="beerlao.html" target="_blank" class="link" title="Dedicated Beerlao Green Zone &amp; DJ Festival Proposal">
+        <span class="nav__key-label">Beerlao ↗</span><svg class="nav__wave-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
     </div>
   </div>
@@ -21384,68 +21385,25 @@ html{scrollbar-gutter:stable}
   </div>
 </div>
 
-<!-- ABOUT (Executive Summary — Expanded Full-Width 4 Rectangular Blocks & 3D Poster Wall) -->
-<div class="acc-section" data-acc="about">
-  <div class="acc-banner is-open" role="button" tabindex="0" aria-expanded="true">
-    <div class="acc-num">01</div>
-    <div class="acc-title-wrap">
-      <div class="acc-label">FESTIVAL OVERVIEW, REGIONAL ECOSYSTEM &amp; AUDIENCE</div>
-      <div class="acc-h2">ABOUT, REGIONAL <span class="hl">&amp; AUDIENCE</span></div>
-    </div>
-    <div class="acc-arrow">▼</div>
-  </div>
-  <div class="acc-body is-open">
-    <section id="about" class="acc-inner festival-section">
-  <!-- Infinite 3D Poster Scroll Wall Background -->
-  <div class="poster-wall-wrapper">
-    <div class="poster-wall-3d">
-      <div class="poster-row left">
-        <div class="poster-card"><img src="assets/main_kv.jpg?v=2027" alt="LIHF Main KV" /><div class="poster-card-overlay"></div></div>
-        <div class="poster-card"><img src="assets/battle_openstyle.jpg" alt="LIHF" /><div class="poster-card-overlay"></div></div>
-        <div class="poster-card"><img src="assets/battle_graffiti.jpg" alt="LIHF" /><div class="poster-card-overlay"></div></div>
-        <div class="poster-card"><img src="assets/battle_graffiti.jpg" alt="LIHF" /><div class="poster-card-overlay"></div></div>
-        <div class="poster-card"><img src="assets/battle_concert.jpg" alt="LIHF" /><div class="poster-card-overlay"></div></div>
-        <div class="poster-card"><img src="assets/battle_dj.jpg" alt="LIHF" /><div class="poster-card-overlay"></div></div>
+<!-- 01 · ABOUT LIHF 2027 (Standalone Single-Screen Page) -->
+<section id="about" class="festival-section lihf-page" data-page="about">
+  <div class="lihf-page-shell">
+    <header class="page-head">
+      <div class="page-head-left">
+        <span class="page-head-num">01</span>
+        <div class="page-head-titles">
+          <h2 class="page-head-title">ABOUT <span class="hl">LIHF 2027</span></h2>
+          <p class="page-head-sub">ກ່ຽວກັບເທສະການ • 4 ແກນຫຼັກແຫ່ງວັດທະນະທຳຮິບຮອບລາວ ຕັ້ງແຕ່ປີ 2017</p>
+        </div>
       </div>
-      <div class="poster-row right">
-        <div class="poster-card"><img src="assets/battle_mc.jpg" alt="LIHF" /><div class="poster-card-overlay"></div></div>
-        <div class="poster-card"><img src="assets/battle_crew.jpg" alt="LIHF" /><div class="poster-card-overlay"></div></div>
-        <div class="poster-card"><img src="assets/main_kv.jpg?v=2027" alt="LIHF Main KV" /><div class="poster-card-overlay"></div></div>
-        <div class="poster-card"><img src="assets/battle_openstyle.jpg" alt="LIHF" /><div class="poster-card-overlay"></div></div>
-        <div class="poster-card"><img src="assets/battle_graffiti.jpg" alt="LIHF" /><div class="poster-card-overlay"></div></div>
-        <div class="poster-card"><img src="assets/battle_graffiti.jpg" alt="LIHF" /><div class="poster-card-overlay"></div></div>
+      <div class="page-head-right">
+        <span class="page-head-chip">EST. 2017 · 9TH EDITION</span>
+        <span class="page-head-chip page-head-chip-red">KHUA DIN MARKET · VIENTIANE</span>
       </div>
-      <div class="poster-row left">
-        <div class="poster-card"><img src="assets/battle_concert.jpg" alt="LIHF" /><div class="poster-card-overlay"></div></div>
-        <div class="poster-card"><img src="assets/battle_dj.jpg" alt="LIHF" /><div class="poster-card-overlay"></div></div>
-        <div class="poster-card"><img src="assets/battle_mc.jpg" alt="LIHF" /><div class="poster-card-overlay"></div></div>
-        <div class="poster-card"><img src="assets/battle_crew.jpg" alt="LIHF" /><div class="poster-card-overlay"></div></div>
-        <div class="poster-card"><img src="assets/battle_breaking.jpg" alt="LIHF" /><div class="poster-card-overlay"></div></div>
-        <div class="poster-card"><img src="assets/battle_openstyle.jpg" alt="LIHF" /><div class="poster-card-overlay"></div></div>
-      </div>
-    </div>
-  </div>
-  <div class="poster-wall-gradient"></div>
+    </header>
 
-  <!-- Main Expanded Content Container -->
-  <div class="about-4grid-container">
-    <div style="text-align:center;">
-      <div class="section-label" style="justify-content:center; margin-bottom:0.85rem;">ABOUT LIHF 2027 • FROM LOCAL MOVEMENT TO REGIONAL PLATFORM</div>
-      <h2 class="section-title" style="font-family:'Inter', sans-serif !important; font-size:clamp(1.4rem, 2.7vw, 2.25rem) !important; font-weight:700; letter-spacing:0.04em; line-height:1.35; text-transform:uppercase; margin-bottom:1.35rem;">
-        <span class="animate-word-pop delay-100">THE</span>
-        <span class="animate-word-pop delay-200 hl">PREMIER</span>
-        <span class="animate-word-pop delay-300">URBAN</span>
-        <span class="animate-word-pop delay-400">CULTURE</span>
-        <span class="animate-word-pop delay-500">&amp;</span>
-        <span class="animate-word-pop delay-600">COMMUNITY</span>
-        <span class="animate-word-pop delay-700">PLATFORM</span>
-      </h2>
-      <div class="red-line" style="margin:1.4rem auto;"></div>
-    </div>
-
-
-
-    <!-- 4 Line-Art (ลายเส้น) Pillars with Monotone Animated Icons — Full Bleed Visual Cards -->
+    <div class="about-4grid-container lihf-page-body">
+    <!-- 4 Core Festival Pillars -->
     <div class="about-line-grid">
       <!-- COLUMN 1: 9-Year Heritage -->
       <div class="about-line-col" data-block="0" title="Click to view next festival photo">
@@ -21719,63 +21677,53 @@ html{scrollbar-gutter:stable}
           </div>
         </div>
       </div>
+    </div><!-- /about-line-grid -->
+
+    <div class="about-summary-strip">
+      <div><strong>2017 – 2027</strong><span>9 Years Cultural Heritage</span></div>
+      <div><strong>10+ Nations</strong><span>ASEAN &amp; Global Competitors</span></div>
+      <div><strong>10,000+ Youth</strong><span>On-Ground Festival Community</span></div>
+      <div><strong>4 Elements</strong><span>Breaking · Rap · DJ · Graffiti</span></div>
     </div>
+    </div><!-- /about-4grid-container -->
+  </div><!-- /lihf-page-shell -->
+</section><!-- /about -->
 
-    <!-- Navigation Anchors (Clean, Zero Gap) -->
-    <div id="regional" style="position:relative; top:-70px; visibility:hidden;"></div>
-    <div id="market" style="position:relative; top:-70px; visibility:hidden;"></div>
-    <div id="kpi" style="position:relative; top:-70px; visibility:hidden;"></div>
-
-    <!-- ── 2. REGIONAL SCALE & MEET YOUTH INSIDE CULTURE (8-PHOTO EVENT BACKDROP) ── -->
-    <div class="meet-youth-backdrop-section">
-      <div class="my-backdrop" aria-hidden="true">
-        <div class="my-photo-grid">
-          <div class="my-photo-item" style="background-image: url('assets/event/meetyouth/my_1.webp');"></div>
-          <div class="my-photo-item" style="background-image: url('assets/event/meetyouth/my_2.webp');"></div>
-          <div class="my-photo-item" style="background-image: url('assets/event/meetyouth/my_3.webp');"></div>
-          <div class="my-photo-item" style="background-image: url('assets/event/meetyouth/my_4.webp');"></div>
-          <div class="my-photo-item" style="background-image: url('assets/event/meetyouth/my_5.webp');"></div>
-          <div class="my-photo-item" style="background-image: url('assets/event/meetyouth/my_6.webp');"></div>
-          <div class="my-photo-item" style="background-image: url('assets/event/meetyouth/my_7.webp');"></div>
-          <div class="my-photo-item" style="background-image: url('assets/event/meetyouth/my_8.webp');"></div>
+<!-- 02 · REGIONAL & AUDIENCE (Standalone Single-Screen Page with 3 Sub-Views) -->
+<section id="regional" class="festival-section lihf-page" data-page="regional">
+  <div class="lihf-page-shell">
+    <header class="page-head">
+      <div class="page-head-left">
+        <span class="page-head-num">02</span>
+        <div class="page-head-titles">
+          <h2 class="page-head-title">REGIONAL <span class="hl">&amp; AUDIENCE</span></h2>
+          <p class="page-head-sub">ມາດຕະຖານອາຊຽນ, ຂະໜາດຕະຫຼາດໄວໜຸ່ມ &amp; ຄຸນຄ່າສຳລັບແບຣນ</p>
         </div>
-        <div class="my-backdrop-scrim"></div>
       </div>
-      <div class="meet-youth-inner" style="position:relative; z-index:2;">
+      <div class="page-head-right">
+        <div class="page-tabs" role="tablist" data-tab-group="regional" aria-label="Regional Views">
+          <button type="button" class="page-tab is-active" role="tab" aria-selected="true" data-tab-btn="benchmarks">ASEAN Benchmarks</button>
+          <button type="button" class="page-tab" role="tab" aria-selected="false" data-tab-btn="audience">Audience &amp; Scale</button>
+          <button type="button" class="page-tab" role="tab" aria-selected="false" data-tab-btn="brandvalue">Brand Value</button>
+        </div>
+      </div>
+    </header>
 
-    <!-- ══════════════════════════════════════════════════════════════
-         UNIFIED SPLIT SECTION: 
-         LEFT: 1. SCALE, OPPORTUNITY & REGIONAL MOVEMENT (Radar HUD Style)
-         RIGHT: 2. THE SPONSOR VALUE • 4 STRATEGIC PILLARS (3D Services Cards Style)
-         ══════════════════════════════════════════════════════════════ -->
-    <!-- ══════════════════════════════════════════════════════════════
-         UNIFIED SPLIT SECTION: 
-         LEFT: 1. SCALE, OPPORTUNITY & REGIONAL MOVEMENT (Clean Radar HUD)
-         RIGHT: 2. THE SPONSOR VALUE • 4 STRATEGIC PILLARS (Clean Value Cards)
-         ══════════════════════════════════════════════════════════════ -->
-    <div class="uss-master-wrap">
-      <div class="uss-split-grid">
+    <div class="lihf-page-body regional-page-body">
+      <div id="market" class="sr-anchor"></div>
+      <div id="kpi" class="sr-anchor"></div>
+      <div id="audience" class="sr-anchor"></div>
 
-        <!-- ── LEFT COLUMN: 1. SCALE, OPPORTUNITY & REGIONAL MOVEMENT ── -->
-        <div class="uss-left-col">
-          <div class="uss-col-header">
-            <div class="section-label"><span class="sl-dot"></span>01. SCALE &amp; REGIONAL MOVEMENT</div>
-            <h2 class="uss-col-title">
-              MEET YOUTH <span class="hl">INSIDE CULTURE</span>
-            </h2>
-            <p class="uss-col-sub">🇱🇦 ເຊື່ອມຕໍ່ແບຣນສູ່ຄົນຮຸ່ນໃໝ່ ດ້ວຍການເຂົ້າເຖິງ 10M+ ໃນລະດັບພາກພື້ນອາຊຽນ</p>
-          </div>
-
-          <!-- Clean Radar HUD Dashboard Card -->
-          <div class="hud-radar-card">
-            <!-- Clean Header -->
-            <div class="dash-clean-header">
-              <span class="dash-badge-pill">● LIVE AUDIENCE HUD</span>
-              <span class="dash-meta-text">📍 KHUA DIN MARKET • 12,000 SQM</span>
+      <!-- TAB 2 & 3 CONTAINERS (Split cleanly so each tab fits 1 single screen) -->
+      <div class="page-tab-panel" data-tab-group="regional" data-tab-panel="audience" hidden>
+        <div class="regional-audience-split">
+          <div class="uss-left-col">
+            <div class="sub-panel-head">
+              <h3>MEET YOUTH <span class="hl">INSIDE CULTURE</span></h3>
+              <span>ເຂົ້າເຖິງ 10M+ ໃນພາກພື້ນອາຊຽນ • KHUA DIN MARKET 10,000+ SQM</span>
             </div>
-
-            <!-- Rose Petal Audience HUD (Animated Coxcomb Architecture with Live Telemetry) -->
-            <div class="hud-radar-svg-wrap">
+            <div class="hud-radar-card">
+              <div class="hud-radar-svg-wrap">
 <svg class="hud-radar-svg rose-hud-svg" viewBox="0 0 600 520" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <!-- Crisp Flat Red Sweep Fan (No Blur / No Glow) -->
@@ -21934,29 +21882,66 @@ html{scrollbar-gutter:stable}
     </g>
   </g>
 </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: Target Audience Demographics -->
+          <div class="aud-poster-section">
+            <div class="sub-panel-head">
+              <h3>TARGET <span class="hl">AUDIENCE</span> DEMOGRAPHICS</h3>
+              <span>ໂຄງສ້າງປະຊາກອນ ແລະ ກຳລັງຊື້ຂອງກຸ່ມຄົນຮຸ່ນໃໝ່</span>
+            </div>
+            <div class="aud-glow-grid">
+              <div class="aud-glow-card theme-teal">
+                <div class="aud-card-visual"><img src="assets/event/meetyouth/my_1.webp" alt="Young Adults" loading="lazy" /></div>
+                <div class="aud-card-content">
+                  <div class="aud-card-stat">50%</div>
+                  <h3 class="aud-card-title">Young Adults (19–35)</h3>
+                  <p class="aud-card-desc">ໄວເຮັດວຽກ &amp; ນັກສຶກສາ • High Disposable Spend</p>
+                  <div class="aud-card-pill">Core Demographic</div>
+                </div>
+              </div>
+              <div class="aud-glow-card theme-gold">
+                <div class="aud-card-visual"><img src="assets/event/meetyouth/my_2.webp" alt="Youth &amp; Teens" loading="lazy" /></div>
+                <div class="aud-card-content">
+                  <div class="aud-card-stat">35%</div>
+                  <h3 class="aud-card-title">Youth &amp; Teens (13–18)</h3>
+                  <p class="aud-card-desc">Gen Z: ນັກຮຽນ, ນັກເຕັ້ນລຸ້ນໃໝ່ &amp; ສ້າງກະແສ Viral</p>
+                  <div class="aud-card-pill">Digital Natives</div>
+                </div>
+              </div>
+              <div class="aud-glow-card theme-silver">
+                <div class="aud-card-visual"><img src="assets/event/meetyouth/my_3.webp" alt="Industry &amp; VIP" loading="lazy" /></div>
+                <div class="aud-card-content">
+                  <div class="aud-card-stat">15%</div>
+                  <h3 class="aud-card-title">Industry &amp; VIP (36–45+)</h3>
+                  <p class="aud-card-desc">ຜູ້ບໍລິຫານ, ນັກທຸລະກິດ &amp; ຄູ່ຮ່ວມງານ B2B</p>
+                  <div class="aud-card-pill">Executive &amp; VIP</div>
+                </div>
+              </div>
+              <div class="aud-glow-card theme-sunset">
+                <div class="aud-card-visual"><img src="assets/event/meetyouth/my_4.webp" alt="Regional &amp; ASEAN Fans" loading="lazy" /></div>
+                <div class="aud-card-content">
+                  <div class="aud-card-stat">10%</div>
+                  <h3 class="aud-card-title">Regional &amp; ASEAN Fans</h3>
+                  <p class="aud-card-desc">ນັກທ່ອງທ່ຽວສາກົນ &amp; ສາຍຮິບຮອບອາຊຽນ (TH, VN, SG)</p>
+                  <div class="aud-card-pill">International Fans</div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
+      </div><!-- /tab audience -->
 
-        <!-- ── RIGHT COLUMN: 2. THE SPONSOR VALUE • 4 STRATEGIC PILLARS ── -->
-        <div class="uss-right-col">
-          <div class="uss-col-header">
-            <div class="section-label"><span class="sl-dot"></span>02. THE 4 STRATEGIC PILLARS</div>
-            <h2 class="uss-col-title">
-              WHY BRANDS <span class="hl">SUCCEED</span>
-            </h2>
-            <p class="uss-col-sub">🇱🇦 4 ເສົາຄ້ຳຫຼັກ • ປ່ຽນການສະໜັບສະໜູນສູ່ຄວາມຜູກພັນ, ການທົດລອງສິນຄ້າ ແລະ ຍອດຂາຍ</p>
+      <!-- TAB 3: BRAND VALUE (4 Strategic Pillars + Activation Journey) -->
+      <div class="page-tab-panel" data-tab-group="regional" data-tab-panel="brandvalue" hidden>
+        <div class="uss-right-col brand-value-full">
+          <div class="sub-panel-head">
+            <h3>WHY BRANDS <span class="hl">SUCCEED</span> — 4 STRATEGIC PILLARS</h3>
+            <span>ປ່ຽນການສະໜັບສະໜູນສູ່ຄວາມຜູກພັນ, ການທົດລອງສິນຄ້າ ແລະ ຍອດຂາຍ</span>
           </div>
-
-          <!-- Clean Strategic Pillars Dashboard Card -->
           <div class="dash-matrix-card">
-            <!-- Clean Header -->
-            <div class="dash-clean-header">
-              <span class="dash-badge-pill gold">● VALUE CREATION MATRIX</span>
-              <span class="dash-meta-text">HIGH ROI CONVERSION</span>
-            </div>
-
-            <!-- 4 Services Cards Grid (Clean, scannable, prominent headlines) -->
             <div class="srv-cards-grid">
               
               <!-- Card 01: Emotional Cultural Resonance -->
@@ -22029,38 +22014,28 @@ html{scrollbar-gutter:stable}
 
             </div>
           </div>
+          <div class="cf-journey-clean-wrap">
+            <div class="cf-journey-single-row">
+              <span class="cf-jr-word w-try">TRY</span>
+              <span class="cf-jr-arrow a-1">➔</span>
+              <span class="cf-jr-word w-create">CREATE</span>
+              <span class="cf-jr-arrow a-2">➔</span>
+              <span class="cf-jr-word w-share">SHARE</span>
+              <span class="cf-jr-arrow a-3">➔</span>
+              <span class="cf-jr-word w-remember">REMEMBER</span>
+            </div>
+            <div class="cf-journey-clean-sub">Inviting active consumer participation rather than passive logo exposure.</div>
+          </div>
         </div>
+      </div><!-- /tab brandvalue -->
 
-      </div>
-    </div>
-
-    <!-- ACTIVATION JOURNEY FLOW (GIANT SINGLE-ROW ANIMATED RED DARK DISPLAY) -->
-    <div class="cf-journey-clean-wrap">
-      <div class="cf-journey-single-row">
-        <span class="cf-jr-word w-try">TRY</span>
-        <span class="cf-jr-arrow a-1">➔</span>
-        <span class="cf-jr-word w-create">CREATE</span>
-        <span class="cf-jr-arrow a-2">➔</span>
-        <span class="cf-jr-word w-share">SHARE</span>
-        <span class="cf-jr-arrow a-3">➔</span>
-        <span class="cf-jr-word w-remember">REMEMBER</span>
-      </div>
-      <div class="cf-journey-clean-sub">
-        Inviting active consumer participation rather than passive logo exposure.
-      </div>
-    </div>
-
-    <!-- 3. REGIONAL HIP-HOP BENCHMARKS WITH REAL EVENT PHOTOS -->
-    <div class="regional-editorial">
-    <div class="regional-editorial-header">
-      <div class="section-label" style="margin-bottom:0.65rem;">REGIONAL BENCHMARKS • ASEAN PLATFORM ECOSYSTEM</div>
-      <h3 style="font-family:var(--ff-d); font-size:clamp(1.8rem, 3.2vw, 2.5rem); text-transform:uppercase; color:#fff; line-height:1.15; margin-top:0.3rem; margin-bottom:0.6rem;">
-        POSITIONING LAOS ON THE <span class="hl">SOUTHEAST ASIAN</span> MAP
-      </h3>
-      <p style="font-family:'Noto Sans Lao', var(--ff-b), sans-serif; font-size:0.95rem; color:rgba(255,255,255,0.8); line-height:1.6; margin:0;">
-        🇱🇦 ປັກໝຸດປະເທດລາວເທິງແຜນທີ່ວັດທະນະທຳຮິບຮອບອາຊຽນ &bull; ທຽບຊັ້ນເວທີລະດັບສາກົນ ເພື່ອສ້າງແຮງບັນດານໃຈ ແລະ ຂັບເຄື່ອນເສດຖະກິດສ້າງສັນ
-      </p>
-    </div>
+      <!-- TAB 1 (DEFAULT): ASEAN BENCHMARKS -->
+      <div class="page-tab-panel is-active" data-tab-group="regional" data-tab-panel="benchmarks">
+        <div class="regional-editorial">
+          <div class="sub-panel-head">
+            <h3>POSITIONING LAOS ON THE <span class="hl">SOUTHEAST ASIAN</span> MAP</h3>
+            <span>ປັກໝຸດປະເທດລາວເທິງແຜນທີ່ວັດທະນະທຳຮິບຮອບອາຊຽນ ທຽບຊັ້ນເວທີລະດັບສາກົນ</span>
+          </div>
 
     <!-- 5 Regional Benchmark Cards with Real Photos -->
     <div class="cf-benchmarks-grid">
@@ -22148,133 +22123,41 @@ html{scrollbar-gutter:stable}
           <p class="cf-bm-en-sub">The premier international urban culture platform establishing Laos as an emerging regional epicenter.</p>
         </div>
       </div>
-    </div>
-
-    </div><!-- /regional-editorial -->
-
-    <div class="section-divider" style="margin: 2.2rem 0;"></div>
-
-    <!-- ── 3. AUDIENCE & DEMOGRAPHICS (Combined into Section 01) ── -->
-    <div id="audience" style="position:relative; top:-70px; visibility:hidden;"></div>
-
-    <div class="aud-poster-section">
-      <!-- Header matching reference image: centered, heavy condensed all-caps -->
-      <div class="aud-poster-header">
-        <span class="aud-poster-kicker">TARGET AUDIENCE • A VALUABLE YOUTH-DRIVEN MARKET</span>
-        <h2 class="aud-poster-title">WHO POWERS THE LIHF 2027 AUDIENCE</h2>
-        <p class="aud-poster-lao-sub">🇱🇦 ໂຄງສ້າງປະຊາກອນ ແລະ ພະລັງກຳລັງຊື້ຂອງກຸ່ມຄົນຮຸ່ນໃໝ່ທີ່ຂັບເຄື່ອນວັດທະນະທຳຕົວຈິງ</p>
-      </div>
-
-      <!-- 4 Glowing Frosted Mist Cards (Exact Match to Reference Style) -->
-      <div class="aud-glow-grid">
-        <!-- Card 1: Young Adults (Teal / Emerald Aura) -->
-        <div class="aud-glow-card theme-teal">
-          <div class="aud-card-visual">
-            <img src="assets/event/meetyouth/my_1.webp" alt="Young Adults" loading="lazy" />
-            <div class="aud-card-fog"></div>
+    </div><!-- /cf-benchmarks-grid -->
+          <div class="regional-kpi-strip">
+            <div><strong>50%</strong><span>Young Adults (19–35)</span></div>
+            <div><strong>35%</strong><span>Youth &amp; Teens (13–18)</span></div>
+            <div><strong>15%</strong><span>Industry &amp; VIP (36–45+)</span></div>
+            <div><strong>10%</strong><span>Regional ASEAN Visitors</span></div>
+            <div><strong>10M+</strong><span>Multi-Channel Impressions</span></div>
           </div>
-          <div class="aud-card-content">
-            <div class="aud-card-stat">50%</div>
-            <h3 class="aud-card-title">Young Adults (19–35)</h3>
-            <p class="aud-card-desc">ກຸ່ມຫຼັກ: ໄວເຮັດວຽກ &amp; ນັກສຶກສາ • High Disposable Spend</p>
-            <div class="aud-card-pill">Core Demographic</div>
-          </div>
-        </div>
+        </div><!-- /regional-editorial -->
+      </div><!-- /tab benchmarks -->
 
-        <!-- Card 2: Youth & Teens (Sunlit Gold / Lime Aura) -->
-        <div class="aud-glow-card theme-gold">
-          <div class="aud-card-visual">
-            <img src="assets/event/meetyouth/my_2.webp" alt="Youth & Teens" loading="lazy" />
-            <div class="aud-card-fog"></div>
-          </div>
-          <div class="aud-card-content">
-            <div class="aud-card-stat">35%</div>
-            <h3 class="aud-card-title">Youth &amp; Teens (13–18)</h3>
-            <p class="aud-card-desc">ກຸ່ມ Gen Z: ນັກຮຽນ, ນັກເຕັ້ນລຸ້ນໃໝ່ &amp; ສ້າງກະແສ Viral</p>
-            <div class="aud-card-pill">Digital Natives</div>
-          </div>
-        </div>
+    </div><!-- /regional-page-body -->
+  </div><!-- /lihf-page-shell -->
+</section><!-- /regional -->
 
-        <!-- Card 3: Industry & VIP (Metallic Chrome / Silver Aura) -->
-        <div class="aud-glow-card theme-silver">
-          <div class="aud-card-visual">
-            <img src="assets/event/meetyouth/my_3.webp" alt="Industry & VIP" loading="lazy" />
-            <div class="aud-card-fog"></div>
-          </div>
-          <div class="aud-card-content">
-            <div class="aud-card-stat">15%</div>
-            <h3 class="aud-card-title">Industry &amp; VIP (36–45+)</h3>
-            <p class="aud-card-desc">ກຸ່ມ VIP: ຜູ້ບໍລິຫານ, ນັກທຸລະກິດ &amp; ຄູ່ຮ່ວມງານ B2B</p>
-            <div class="aud-card-pill">Executive &amp; VIP</div>
-          </div>
-        </div>
-
-        <!-- Card 4: Regional & ASEAN (Sunset Flame / Amber Aura) -->
-        <div class="aud-glow-card theme-sunset">
-          <div class="aud-card-visual">
-            <img src="assets/event/meetyouth/my_4.webp" alt="Regional & ASEAN Fans" loading="lazy" />
-            <div class="aud-card-fog"></div>
-          </div>
-          <div class="aud-card-content">
-            <div class="aud-card-stat">10%</div>
-            <h3 class="aud-card-title">Regional &amp; ASEAN Fans</h3>
-            <p class="aud-card-desc">ນັກທ່ອງທ່ຽວສາກົນ &amp; ສາຍຮິບຮອບອາຊຽນ (TH, VN, SG)</p>
-            <div class="aud-card-pill">International Fans</div>
-          </div>
+<!-- 03 · ACTIVITIES & BATTLES (Standalone Single-Screen Page) -->
+<section id="battles" class="festival-section lihf-page" data-page="battles">
+  <div class="lihf-page-shell">
+    <header class="page-head">
+      <div class="page-head-left">
+        <span class="page-head-num">03</span>
+        <div class="page-head-titles">
+          <h2 class="page-head-title">ACTIVITIES <span class="hl">&amp; BATTLES</span></h2>
+          <p class="page-head-sub">8 ກິດຈະກຳຫຼັກ &amp; ການແຂ່ງຂັນຊິງແຊັມ • ເງິນລາງວັນລວມ 159M LAK • ກົດກາຣ໌ດເພື່ອເບິ່ງກະຕິກາ</p>
         </div>
       </div>
-    </div><!-- /aud-poster-section -->
-  </div><!-- /meet-youth-inner -->
-</div><!-- /meet-youth-backdrop-section -->
-</div><!-- /about-4grid-container -->
-
-</section>
-</div><!-- /acc-body about -->
-</div><!-- /acc-section about -->
-
-<!-- BATTLES (Event Pillars — Notched Project Cards & Expandable Modal) -->
-<!-- ACTIVITIES & BATTLES — INTERACTIVE 8 CULTURE PILLARS -->
-<div class="acc-section" data-acc="battles">
-  <div class="acc-banner" role="button" tabindex="0" aria-expanded="false">
-    <div class="acc-num">02</div>
-    <div class="acc-title-wrap">
-      <div class="acc-label">8 CULTURE PILLARS • CHAMPIONSHIP LINEUP</div>
-      <div class="acc-h2">8 CULTURE <span class="hl">PILLARS</span> &amp; ACTIVITIES</div>
-    </div>
-    <div class="acc-arrow">▼</div>
-  </div>
-  <div class="acc-body">
-    <section id="battles" class="acc-inner festival-section">
-      <!-- Dynamic Interactive Hover Background Backdrop -->
-      <div class="battles-dynamic-bg" id="battles-dynamic-bg" aria-hidden="true">
-        <div class="battles-bg-layer battles-bg-default active"></div>
-        <div class="battles-bg-layer" data-bg-id="0" style="background-image: url('assets/activities/act_breaking.webp');"></div>
-        <div class="battles-bg-layer" data-bg-id="1" style="background-image: url('assets/activities/act_openstyle.webp');"></div>
-        <div class="battles-bg-layer" data-bg-id="2" style="background-image: url('assets/activities/act_choreo.webp');"></div>
-        <div class="battles-bg-layer" data-bg-id="3" style="background-image: url('assets/activities/act_dj.webp');"></div>
-        <div class="battles-bg-layer" data-bg-id="4" style="background-image: url('assets/activities/act_graffiti.webp');"></div>
-        <div class="battles-bg-layer" data-bg-id="5" style="background-image: url('assets/activities/act_rap.webp');"></div>
-        <div class="battles-bg-layer" data-bg-id="6" style="background-image: url('assets/activities/act_concert.webp');"></div>
-        <div class="battles-bg-layer" data-bg-id="7" style="background-image: url('assets/activities/act_workshop.webp');"></div>
-        <div class="battles-bg-scrim"></div>
+      <div class="page-head-right">
+        <span class="page-head-chip page-head-chip-red">🏆 159,000,000 LAK POOL</span>
+        <span class="page-head-chip">8 CULTURE PILLARS</span>
       </div>
-      <div class="noise-overlay"></div>
+    </header>
+
+    <div class="lihf-page-body">
       <div class="container cardfree-layout">
-        <div class="act-header-block">
-          <div class="section-label" style="justify-content:center; margin-bottom:0.35rem; font-size:0.75rem; letter-spacing:0.16em;">EIGHT CULTURE PILLARS • ONE FESTIVAL PLATFORM</div>
-          <h2 class="section-title act-header-title-single" style="font-family:'Inter', sans-serif !important; font-size:clamp(1.05rem, 2vw, 1.8rem) !important; font-weight:700; letter-spacing:0.02em; line-height:1.2; text-transform:uppercase; margin:0 0 0.35rem;">
-            THE 8 <span class="hl">MAIN ACTIVITIES</span> &amp; BATTLE SHOWCASES
-          </h2>
-          <div class="red-line" style="margin:0.35rem auto 0.45rem; width:45px; height:2px;"></div>
-          <p class="act-header-en-single" style="font-family:var(--ff-b); font-size:clamp(0.76rem, 0.85vw, 0.84rem); color:rgba(255,255,255,0.72); line-height:1.45; margin:0 auto 0.2rem; max-width:1320px;">
-            Each activity creates a distinct activation angle for audiences &amp; sponsors. <strong style="color:var(--gold); font-weight:600;">Click any activity card below to inspect full rules, schedule, prizes &amp; sponsor integration options.</strong>
-          </p>
-          <p class="act-header-lao-single" style="font-family:'Noto Sans Lao', var(--ff-b), sans-serif; font-size:clamp(0.74rem, 0.8vw, 0.8rem); color:rgba(255,255,255,0.65); line-height:1.55; margin:0 auto; max-width:1320px;">
-            🇱🇦 8 ກິດຈະກຳຫຼັກເຊື່ອມຕໍ່ຜູ້ຊົມ &amp; ແບຣນ: ເວທີແຂ່ງຂັນ, ການສະແດງ, ຊຸມຊົນ ແລະ ສື່ມີເດຍ • <span style="color:rgba(255,230,0,0.85); font-weight:600;">ກົດເລືອກ Card ດ້ານລຸ່ມເພື່ອເບິ່ງລາຍລະອຽດ</span>
-          </p>
-        </div>
-
-        <!-- Notched Project Cards Lineup (card new.js style with transparent 3D layers) -->
+        <!-- 8 Activities Grid (4x2) -->
         <div class="notched-activities-grid">
 
           <!-- ACTIVITY 01: Breaking 2 vs 2 Battle -->
@@ -22351,7 +22234,7 @@ html{scrollbar-gutter:stable}
               <h3 class="notched-card-title">Crew Choreography Showdown</h3>
               <p class="notched-card-desc">Spectacular synchronized choreography showcase on the main festival stage with theatrical lighting and broadcast.</p>
               <ul class="notched-card-tags">
-                <li class="notched-card-tag">🏆 35M LAK Pool</li>
+                <li class="notched-card-tag">🏆 56M LAK Pool</li>
                 <li class="notched-card-tag">Day 2 Finals</li>
                 <li class="notched-card-tag">16 Elite Crews</li>
               </ul>
@@ -22378,8 +22261,8 @@ html{scrollbar-gutter:stable}
               <h3 class="notched-card-title">DJ Turntablism Showdown</h3>
               <p class="notched-card-desc">Vinyl scratching, speed mixing, beat juggling and party rocking battles judged on technique &amp; stage presence.</p>
               <ul class="notched-card-tags">
-                <li class="notched-card-tag">🏆 20M LAK Pool</li>
-                <li class="notched-card-tag">Day 1 Evening</li>
+                <li class="notched-card-tag">🏆 17M LAK Pool</li>
+                <li class="notched-card-tag">Day 2 Evening</li>
                 <li class="notched-card-tag">12 Masters</li>
               </ul>
             </div>
@@ -22432,8 +22315,8 @@ html{scrollbar-gutter:stable}
               <h3 class="notched-card-title">Rap 7 to Smoke Cypher</h3>
               <p class="notched-card-desc">High-pressure rapid-fire rap cypher knockout where the reigning MC must defend against 7 contenders consecutively.</p>
               <ul class="notched-card-tags">
-                <li class="notched-card-tag">🏆 15M LAK Pool</li>
-                <li class="notched-card-tag">Day 2 Main Stage</li>
+                <li class="notched-card-tag">🏆 7M LAK Pool</li>
+                <li class="notched-card-tag">Day 1 Cypher</li>
                 <li class="notched-card-tag">8 MCs</li>
               </ul>
             </div>
@@ -22493,96 +22376,61 @@ html{scrollbar-gutter:stable}
             </div>
           </div>
 
+        </div><!-- /notched-activities-grid -->
+      </div><!-- /container -->
+    </div><!-- /lihf-page-body -->
+  </div><!-- /lihf-page-shell -->
+</section><!-- /battles -->
+
+<!-- 04 · GUESTS & ARTISTS (Standalone Single-Screen Page with 2 Tabs) -->
+<section id="guests" class="guest-invitation-section festival-section lihf-page" data-page="guests">
+  <div class="lihf-page-shell">
+    <header class="page-head">
+      <div class="page-head-left">
+        <span class="page-head-num">04</span>
+        <div class="page-head-titles">
+          <h2 class="page-head-title">GUESTS <span class="hl">&amp; ARTISTS</span></h2>
+          <p class="page-head-sub">ກຳມະການສາກົນ 16 ທ່ານ (8 ປະເທດ) &amp; 5 ສິລະປິນຮິບຮອບລາວ • ກົດກາຣ໌ດເພື່ອເບິ່ງປະຫວັດ</p>
         </div>
       </div>
-    
-        <!-- ═══════════════════════════════════════════════════════════════════
-             GUEST INVITATION: INTERACTIVE 3D SPHERE GALLERY (SphereImageGrid style)
-             Derived from official LIHF 2027 Guest Proposal Deck (16 Proposed Artists)
-             ═══════════════════════════════════════════════════════════════════ -->
-        <div class="container cardfree-layout" style="position:relative; z-index:20;">
-          <div id="guests" class="guest-invitation-section festival-section">
-<div class="fs-section-band"><b aria-hidden="true">↗</b><div><strong>GLOBAL TALENT. LOCAL CULTURE.</strong><small>INVITED GUESTS / JUDGES / ARTISTS</small></div></div>
-          <div class="guest-heading-layout">
-          <div class="guest-header-wrap">
-            <div class="guest-eyebrow">
-              <span style="display:inline-block;width:24px;height:2px;background:var(--gold);"></span>
-              <span>INTERNATIONAL GUEST INVITATION &amp; JUDGES LINEUP</span>
-              <span style="display:inline-block;width:24px;height:2px;background:var(--gold);"></span>
-            </div>
-            <h2 class="guest-h2">
-              WORLD-CLASS <span class="hl">HEADLINERS</span> &amp; MASTER JUDGES
-            </h2>
-            <div class="guest-sub-lao">
-              GUEST PORTRAIT GALLERY • ກົດທີ່ກາຣ໌ດເພື່ອອ່ານປະຫວັດສິລະປິນ
-            </div>
-            <p class="guest-lead-p">
-              ຍົກລະດັບມາດຕະຖານເທສະການ LIHF 2027 ສູ່ເວທີສາກົນ ດ້ວຍການເຊື້ອເຊີນກຳມະການລະດັບແຊ້ມໂລກ, ນັກເຕັ້ນໂອລິມປິກ, ດີເຈ ແລະ ສິລະປິນກຣາຟຟິຕີ້ຊັ້ນນຳຈາກ 8 ປະເທດ (ຍີ່ປຸ່ນ, ການາດາ, ຈີນ, ຫວຽດນາມ, ຟີລິບປິນ, ໄທ, ອາເມຣິກາ ແລະ ລາວ). ສາມາດເລືອກໝວດກິດຈະກຳ ແລະ ກົດທີ່ກາຣ໌ດເພື່ອເບິ່ງປະຫວັດ, ຊື່ສິລະປິນ ແລະ ປະເທດ.
-            </p>
+      <div class="page-head-right">
+        <div class="page-tabs" role="tablist" data-tab-group="guests" aria-label="Guests &amp; Artists Views">
+          <button type="button" class="page-tab is-active" role="tab" aria-selected="true" data-tab-btn="intl-guests">International Guests (16)</button>
+          <button type="button" class="page-tab" role="tab" aria-selected="false" data-tab-btn="lao-artists">Lao Artists (5)</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="lihf-page-body guests-page-body">
+      <!-- TAB 1: INTERNATIONAL GUESTS (16) -->
+      <div class="page-tab-panel is-active" data-tab-group="guests" data-tab-panel="intl-guests">
+        <!-- Category Filter Bar -->
+        <div class="guest-controls-bar">
+          <div class="guest-filter-bar" role="tablist">
+            <button type="button" class="guest-filter-btn active" data-filter="all" onclick="window.filterSphereGuests('all', this)">
+              <span>ALL GUESTS</span><span class="btn-badge">16</span>
+            </button>
+            <button type="button" class="guest-filter-btn" data-filter="breaking" onclick="window.filterSphereGuests('breaking', this)">
+              <span>BREAKING 2v2</span><span class="btn-badge">3</span>
+            </button>
+            <button type="button" class="guest-filter-btn" data-filter="allstyle" onclick="window.filterSphereGuests('allstyle', this)">
+              <span>ALL STYLE 2v2</span><span class="btn-badge">3</span>
+            </button>
+            <button type="button" class="guest-filter-btn" data-filter="djmc" onclick="window.filterSphereGuests('djmc', this)">
+              <span>DJ × MC</span><span class="btn-badge">3</span>
+            </button>
+            <button type="button" class="guest-filter-btn" data-filter="rap" onclick="window.filterSphereGuests('rap', this)">
+              <span>RAP BATTLE</span><span class="btn-badge">3</span>
+            </button>
+            <button type="button" class="guest-filter-btn" data-filter="graffiti" onclick="window.filterSphereGuests('graffiti', this)">
+              <span>GRAFFITI ART</span><span class="btn-badge">4</span>
+            </button>
           </div>
+          <span class="guest-hint-chip">🇯🇵 🇨🇦 🇨🇳 🇻🇳 🇵🇭 🇹🇭 🇺🇸 🇱🇦 · ກົດທີ່ຮູບເພື່ອອ່ານປະຫວັດ</span>
+        </div>
 
-          <!-- Proposed Activities & Value Banner (Slide 12) -->
-          <div class="guest-values-banner">
-            <div class="guest-val-col">
-              <div class="guest-val-header">
-                <span class="guest-val-num">01</span>
-                <b>Competition Programme</b>
-              </div>
-              <p>ກຳມະການສາກົນຊ່ວຍຕັດສິນ 5 ໝວດໝູ່ຫຼັກ ຕາມມາດຕະຖານໂລກ, ນຳເອົາຄວາມຍຸຕິທຳ ແລະ ຄວາມໜ້າເຊື່ອຖືລະດັບສູງສຸດມາສູ່ການແຂ່ງຂັນ.</p>
-            </div>
-            <div class="guest-val-col">
-              <div class="guest-val-header">
-                <span class="guest-val-num">02</span>
-                <b>Public Engagement</b>
-              </div>
-              <p>ການເປີດໂຕສິລະປິນຢ່າງເປັນທາງການ ຊ່ວຍໃຫ້ຜູ້ຊົມ, ສື່ມວນຊົນ ແລະ ແຟນຄລັບເຫັນພາບລວມຂອງ Lineup ທີ່ຍິ່ງໃຫຍ່ກ່ອນງານເລີ່ມ.</p>
-            </div>
-            <div class="guest-val-col">
-              <div class="guest-val-header">
-                <span class="guest-val-num">03</span>
-                <b>Masterclasses &amp; Live Demos</b>
-              </div>
-              <p>ກິດຈະກຳເສີມ: Masterclasses ສອນເຕັ້ນ, Turntablism Scratch Showcases, ແລະ ການພົ່ນສີສົດ (Live Aerosol Murals) ເພີ່ມມູນຄ່າໃຫ້ເທສະການ.</p>
-            </div>
-          </div>
-          </div><!-- /guest-heading-layout -->
-
-          <!-- Controls Bar: Category Filter Tabs & 3D Sphere Tools -->
-          <div class="guest-controls-bar">
-            <div class="guest-filter-bar" role="tablist">
-              <button type="button" class="guest-filter-btn active" data-filter="all" onclick="window.filterSphereGuests('all', this)">
-                <span>ALL GUESTS</span><span class="btn-badge">16</span>
-              </button>
-              <button type="button" class="guest-filter-btn" data-filter="breaking" onclick="window.filterSphereGuests('breaking', this)">
-                <span>BREAKING 2v2</span><span class="btn-badge">3</span>
-              </button>
-              <button type="button" class="guest-filter-btn" data-filter="allstyle" onclick="window.filterSphereGuests('allstyle', this)">
-                <span>ALL STYLE 2v2</span><span class="btn-badge">3</span>
-              </button>
-              <button type="button" class="guest-filter-btn" data-filter="djmc" onclick="window.filterSphereGuests('djmc', this)">
-                <span>DJ × MC</span><span class="btn-badge">3</span>
-              </button>
-              <button type="button" class="guest-filter-btn" data-filter="rap" onclick="window.filterSphereGuests('rap', this)">
-                <span>RAP BATTLE</span><span class="btn-badge">3</span>
-              </button>
-              <button type="button" class="guest-filter-btn" data-filter="graffiti" onclick="window.filterSphereGuests('graffiti', this)">
-                <span>GRAFFITI ART</span><span class="btn-badge">4</span>
-              </button>
-            </div>
-
-            <!-- 3D Sphere Interaction Tools -->
-            <div class="guest-sphere-tools">
-              <button type="button" class="guest-tool-btn" id="guest-sphere-toggle-btn" onclick="window.toggleSphereAutoRotate()">
-                <span>⏸ ຢຸດໝຸນ</span>
-              </button>
-              <button type="button" class="guest-tool-btn" onclick="window.resetSphereView()">
-                <span>⟲ ຣີເຊັດມຸມ</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- 3D Interactive Sphere Stage -->
-          <div class="guest-sphere-stage" id="guest-sphere-stage" aria-label="3D Interactive Image Sphere">
+        <!-- Guest Portrait Grid Stage -->
+        <div class="guest-sphere-stage" id="guest-sphere-stage" aria-label="International Guests &amp; Judges Portrait Grid">
             <div class="guest-sphere-world" id="guest-sphere-world">
             <!-- 3D SPHERE NODE: KAKU (Japan) -->
             <div class="guest-sphere-card" id="sphere-card-kaku" data-id="kaku" data-cat="breaking" onclick="window.openGuestBioModal('kaku')" role="button" tabindex="0" aria-label="KAKU (Japan) - Breaking 2v2 Judge">
@@ -22824,34 +22672,18 @@ html{scrollbar-gutter:stable}
                 <div class="gsc-sub">ສິລະປິນສາຍ Street ຈາກ @phnom1of1</div>
               </div>
             </div>
-            </div>
-          </div>
+            </div><!-- /guest-sphere-world -->
+          </div><!-- /guest-sphere-stage -->
+      </div><!-- /tab intl-guests -->
 
-          <div class="guest-sphere-hint">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M16 16h5v5"></path></svg>
-            <span>ຄລິກທີ່ກາຣ໌ດເພື່ອເບິ່ງປະຫວັດເຕັມ</span>
-          </div>
-
-        </div>
-      
-        <!-- ═══════════════════════════════════════════════════════════════════
-             5 FEATURED LAO HIP-HOP ARTISTS & HEADLINE CREWS (3D COVERFLOW CAROUSEL)
-             Derived from official '5 hiphop artists.pdf' & interactive Coverflow style (gallery 2.ts)
-             ═══════════════════════════════════════════════════════════════════ -->
-        <div id="lao-artists" class="lao-artists-section festival-section">
-<div class="fs-section-band"><b aria-hidden="true">↗</b><div><strong>THE SOUND OF LAOS</strong><small>LOCAL ARTISTS / NEXT GENERATION</small></div></div>
+      <!-- TAB 2: 5 TOP LAO HIP-HOP ARTISTS & CREWS -->
+      <div class="page-tab-panel" data-tab-group="guests" data-tab-panel="lao-artists" hidden>
+        <div id="lao-artists" class="lao-artists-section">
           <div class="lao-artists-header">
-            <div class="lao-artists-eyebrow">
-              <span style="display:inline-block;width:24px;height:2px;background:var(--gold);"></span>
-              <span>LAO HIP-HOP ARTISTS • 5 HEADLINE ACTS &amp; CREWS</span>
-              <span style="display:inline-block;width:24px;height:2px;background:var(--gold);"></span>
+            <div class="sub-panel-head">
+              <h3>5 TOP <span class="hl">LAO HIP-HOP</span> ARTISTS &amp; CREWS</h3>
+              <span>ກົດທີ່ຮູບສິລະປິນເພື່ອເບິ່ງປະຫວັດ &amp; ເລືອກຟັງເພງ Top Hits</span>
             </div>
-            <h2 class="lao-artists-h2">
-              5 TOP <span class="hl">LAO HIP-HOP</span> ARTISTS &amp; CREWS
-            </h2>
-            <p class="lao-artists-lead-p">
-              ຍົກທັບ 5 ສິລະປິນ ແລະ ກຸ່ມຮິບຮອບແຖວໜ້າຂອງລາວ ທີ່ຈະມາສ້າງສີສັນ ແລະ ຄວາມດຸເດືອດເທິງເວທີ LIHF 2027. ກາຣ໌ດເລື່ອນອັດຕະໂນມັດ • ວາງເມົາສ໌ເພື່ອຢຸດ • ກົດຮູບເພື່ອເບິ່ງລາຍການເພງ Top Hits ແລະ ເລືອກຟັງ.
-            </p>
           </div>
 
           <!-- 3D Coverflow Carousel Stage (gallery 2.ts style) -->
@@ -22943,16 +22775,15 @@ html{scrollbar-gutter:stable}
             <div class="cf-pagination" id="cf-pagination-dots"></div>
           </div>
 
-          <!-- Active Artist Detail Showcase Card (matches gallery 2.ts showCaption) -->
+          <!-- Active Artist Detail Showcase Card -->
           <div class="cf-artist-detail-card" id="cf-active-detail">
             <!-- Rendered dynamically by JavaScript -->
           </div>
-        </div>
-
-      </div><!-- /container cardfree-layout -->
-    </section>
-  </div><!-- /acc-body battles -->
-</div><!-- /acc-section battles -->
+        </div><!-- /lao-artists -->
+      </div><!-- /tab lao-artists -->
+    </div><!-- /guests-page-body -->
+  </div><!-- /lihf-page-shell -->
+</section><!-- /guests -->
 
 <!-- COMPREHENSIVE INTERACTIVE ACTIVITY DETAIL MODAL -->
 <div class="activity-modal-overlay" id="activity-detail-modal">
@@ -23077,49 +22908,28 @@ html{scrollbar-gutter:stable}
   </div>
 </div>
 
-<div class="section-divider"></div>
-<!-- MARKETING & COMMUNICATION PLAN (Slide 14 - Streamlined) -->
-<div class="acc-section" data-acc="marketing">
-  <div class="acc-banner" role="button" tabindex="0" aria-expanded="false">
-    <div class="acc-num">03</div>
-    <div class="acc-title-wrap">
-      <div class="acc-label">MARKETING &amp; COMMS</div>
-      <div class="acc-h2">MARKETING &amp; <span class="hl">COMMS</span> PLAN</div>
-    </div>
-    <div class="acc-arrow">▼</div>
-  </div>
-  <div class="acc-body">
-    <section id="marketing" class="acc-inner festival-section">
-      <div class="noise-overlay"></div>
-      <div class="container mkt-compact-container">
-        
-        <!-- SECTION TITLE & EDITORIAL INTRO -->
-        <div class="act-header-block" style="margin-bottom:1.1rem;">
-          <div class="section-label" style="justify-content:center; margin-bottom:0.35rem; font-size:0.75rem; letter-spacing:0.16em;">MARKETING &amp; COMMUNICATION PLAN</div>
-          <h2 class="section-title act-header-title-single" style="font-family:'Inter', sans-serif !important; font-size:clamp(1.05rem, 2vw, 1.8rem) !important; font-weight:700; letter-spacing:0.02em; line-height:1.2; text-transform:uppercase; margin:0 0 0.35rem;">
-            CAMPAIGN ROADMAP &amp; <span class="hl">COMMUNICATION</span> STRATEGY
-          </h2>
-          <div class="red-line" style="margin:0.35rem auto 0.45rem; width:45px; height:2px;"></div>
-          <p class="act-header-en-single" style="font-family:var(--ff-b); font-size:clamp(0.76rem, 0.85vw, 0.84rem); color:rgba(255,255,255,0.72); line-height:1.45; margin:0 auto 0.2rem; max-width:1320px;">
-            A targeted 360° promotional campaign delivering <strong style="color:var(--gold); font-weight:600;">10M+ impressions</strong> across digital media, viral TikTok challenges, 3D LED city takeovers &amp; 30+ regional creators.
-          </p>
-          <p class="act-header-lao-single" style="font-family:'Noto Sans Lao', var(--ff-b), sans-serif; font-size:clamp(0.74rem, 0.8vw, 0.8rem); color:rgba(255,255,255,0.65); line-height:1.55; margin:0 auto; max-width:1320px;">
-            🇱🇦 ແຜນງານສື່ສານ 360° ເຂົ້າເຖິງກວ່າ <span style="color:rgba(255,230,0,0.85); font-weight:600;">10M+ Impressions</span> ຜ່ານສື່ດິຈິຕອນ, TikTok Challenge, ປ້າຍ 3D LED ແລະ 30+ ຄຣີເອເຕີ້ອາຊຽນ
-          </p>
+<!-- 05 · MARKETING PLAN (Standalone Single-Screen Page with 2 Tabs) -->
+<section id="marketing" class="festival-section lihf-page" data-page="marketing">
+  <div class="lihf-page-shell">
+    <header class="page-head">
+      <div class="page-head-left">
+        <span class="page-head-num">05</span>
+        <div class="page-head-titles">
+          <h2 class="page-head-title">MARKETING <span class="hl">PLAN</span></h2>
+          <p class="page-head-sub">ແຜນສື່ສານ 360° • ເປົ້າໝາຍ 10M+ Impressions ຜ່ານ 4 ໄລຍະ &amp; 4 ກິດຈະກຳແບຣນ</p>
         </div>
-
-        <!-- 1. THE 4-PHASE TIMELINE -->
-        <div style="margin-top:0.6rem; margin-bottom:0.4rem;">
-          <div class="section-label" style="margin-bottom:0.25rem; font-size:0.75rem; letter-spacing:0.16em;">4-PHASE REALISTIC ROADMAP</div>
-          <h3 style="font-family:var(--ff-d); font-size:clamp(1.4rem, 2.2vw, 1.9rem); text-transform:uppercase; color:#fff; line-height:1.15; margin:0 0 0.25rem;">
-            THE 4-PHASE <span class="hl">TIMELINE</span>
-          </h3>
-          <p style="font-family:'Noto Sans Lao', var(--ff-b), sans-serif; font-size:0.82rem; color:rgba(255,255,255,0.7); margin:0; line-height:1.5;">
-            🇱🇦 ແຜນປະຕິບັດງານ 4 ໄລຍະ • ງານຈັດໃນເດືອນມັງກອນ 2027 • ກຳນົດການແຕ່ລະໄລຍະລໍຖ້າຢືນຢັນ
-          </p>
+      </div>
+      <div class="page-head-right">
+        <div class="page-tabs" role="tablist" data-tab-group="marketing" aria-label="Marketing Views">
+          <button type="button" class="page-tab is-active" role="tab" aria-selected="true" data-tab-btn="campaign">Roadmap &amp; Activations</button>
+          <button type="button" class="page-tab" role="tab" aria-selected="false" data-tab-btn="brand">Master KV &amp; Brand System</button>
         </div>
+      </div>
+    </header>
 
-        <!-- 1. THE 4-PHASE HORIZON TIMELINE (Full-Width, Slender, Expandable Details) -->
+    <div class="lihf-page-body mkt-compact-container">
+      <!-- TAB 1: 4-PHASE ROADMAP + 4 KEY ACTIVATIONS -->
+      <div class="page-tab-panel is-active" data-tab-group="marketing" data-tab-panel="campaign">
         <div class="timeline-horizon-scroll-container">
           <div class="timeline-horizon-canvas">
             
@@ -23296,16 +23106,9 @@ html{scrollbar-gutter:stable}
         </div>
 
         <!-- 2. HIGH-IMPACT SPONSOR ACTIVATIONS (Compact 4-column) -->
-        <div style="margin-top:2rem; margin-bottom:1.2rem; display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:0.75rem 1.5rem;">
-          <div style="display:flex; flex-direction:column; gap:0.35rem;">
-            <div class="section-label" style="margin-bottom:0;">KEY ACTIVATIONS &amp; BRAND EXPERIENCES</div>
-            <p style="font-family:'Noto Sans Lao', var(--ff-b), sans-serif; font-size:clamp(0.92rem, 1.15vw, 1.05rem); color:rgba(255,255,255,0.85); margin:0; line-height:1.45; font-weight:600;">
-              4 ຮູບແບບການໂຄສະນາສ້າງສັນ ແລະ ກິດຈະກຳເປີດປະສົບການແບຣນໃນເທດສະການ
-            </p>
-          </div>
-          <span style="font-family:var(--ff-a); font-size:0.75rem; letter-spacing:0.06em; text-transform:uppercase; color:rgba(255,255,255,0.48); display:inline-flex; align-items:center; gap:0.45rem;">
-            <span style="display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--gold); box-shadow:0 0 8px var(--gold);"></span> Auto-Crawl Info
-          </span>
+        <div class="mkt-sub-bar">
+          <strong>KEY BRAND ACTIVATIONS</strong>
+          <span>4 ຮູບແບບການໂຄສະນາສ້າງສັນ ແລະ ກິດຈະກຳເປີດປະສົບການແບຣນ</span>
         </div>
 
         <div class="mkt-activations-grid">
@@ -23316,25 +23119,13 @@ html{scrollbar-gutter:stable}
             <div class="card-overlay">
               <h2>3D Digital LED Takeover</h2>
               <div class="card-movie-crawl-viewport">
-                <div class="card-movie-crawl-track">
-                  <!-- Set 1 -->
-                  <div class="crawl-group">
-                    <p class="crawl-line crawl-lao">ຈໍ LED 3D ຂະໜາດຍັກ ທີ່ປະຕູໄຊ &amp; ຕະຫຼາດຂວາດິນ ສ້າງຄວາມຕື່ນຕາຕື່ນໃຈດ້ວຍພາບ B-Boy ທະລຸຈໍ</p>
-                    <p class="crawl-line crawl-en">Anamorphic 3D LED billboards at Patuxay &amp; Khua Din Market Junction with virtual 3D b-boys breaking out of the screen.</p>
-                    <p class="crawl-line crawl-stat">✨ 500,000+ ຄົນຜ່ານຕໍ່ມື້ • ສ້າງການຮັບຮູ້ແບຣນລະດັບ Talk of the Town</p>
-                  </div>
-                  <!-- Set 2 (seamless loop) -->
-                  <div class="crawl-group">
-                    <p class="crawl-line crawl-lao">ຈໍ LED 3D ຂະໜາດຍັກ ທີ່ປະຕູໄຊ &amp; ຕະຫຼາດຂວາດິນ ສ້າງຄວາມຕື່ນຕາຕື່ນໃຈດ້ວຍພາບ B-Boy ທະລຸຈໍ</p>
-                    <p class="crawl-line crawl-en">Anamorphic 3D LED billboards at Patuxay &amp; Khua Din Market Junction with virtual 3D b-boys breaking out of the screen.</p>
-                    <p class="crawl-line crawl-stat">✨ 500,000+ ຄົນຜ່ານຕໍ່ມື້ • ສ້າງການຮັບຮູ້ແບຣນລະດັບ Talk of the Town</p>
-                  </div>
+                <div class="crawl-group">
+                  <p class="crawl-line crawl-lao">ຈໍ LED 3D ຂະໜາດຍັກ ທີ່ປະຕູໄຊ &amp; ຕະຫຼາດຂວາດິນ ດ້ວຍພາບ B-Boy ທະລຸຈໍ</p>
+                  <p class="crawl-line crawl-stat">500,000+ ຄົນຜ່ານຕໍ່ມື້ • Talk of the Town</p>
                 </div>
               </div>
               <div class="card-action-row">
-                <div class="tag" aria-label="500,000+ daily commuter impressions">
-                  <i class="fa-solid fa-eye"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></i> 500K+
-                </div>
+                <div class="tag">500K+ / Day</div>
                 <button onclick="event.stopPropagation(); viewArtwork('assets/elements/act_3d_led.png?v=2027', '3D Digital LED Takeover', 'Anamorphic 3D LED Billboard Takeover • Patuxay &amp; Khua Din Market')">View 4K</button>
               </div>
             </div>
@@ -23346,25 +23137,13 @@ html{scrollbar-gutter:stable}
             <div class="card-overlay">
               <h2>#StreetToStage2027</h2>
               <div class="card-movie-crawl-viewport">
-                <div class="card-movie-crawl-track">
-                  <!-- Set 1 -->
-                  <div class="crawl-group">
-                    <p class="crawl-line crawl-lao">ແຄມເປນ TikTok &amp; ຄອນເທັນໄວຣັລ ຊວນໄວໜຸ່ມລາວ-ໄທ ເຕັ້ນ ແລະ ແຣັບ ຊິງບັດ VIP</p>
-                    <p class="crawl-line crawl-en">Viral TikTok soundbite &amp; dance/rap challenge mobilizing youth across Laos and Thailand to submit videos for VIP passes.</p>
-                    <p class="crawl-line crawl-stat">🔥 ຍອດວິວ UGC ອໍແກນິກ 3.5M+ • ເຂົ້າເຖິງກຸ່ມໄວໜຸ່ມ Gen Z ໂດຍກົງ</p>
-                  </div>
-                  <!-- Set 2 (seamless loop) -->
-                  <div class="crawl-group">
-                    <p class="crawl-line crawl-lao">ແຄມເປນ TikTok &amp; ຄອນເທັນໄວຣັລ ຊວນໄວໜຸ່ມລາວ-ໄທ ເຕັ້ນ ແລະ ແຣັບ ຊິງບັດ VIP</p>
-                    <p class="crawl-line crawl-en">Viral TikTok soundbite &amp; dance/rap challenge mobilizing youth across Laos and Thailand to submit videos for VIP passes.</p>
-                    <p class="crawl-line crawl-stat">🔥 ຍອດວິວ UGC ອໍແກນິກ 3.5M+ • ເຂົ້າເຖິງກຸ່ມໄວໜຸ່ມ Gen Z ໂດຍກົງ</p>
-                  </div>
+                <div class="crawl-group">
+                  <p class="crawl-line crawl-lao">ແຄມເປນ TikTok ຊວນໄວໜຸ່ມລາວ-ໄທ ເຕັ້ນ ແລະ ແຣັບ ຊິງບັດ VIP</p>
+                  <p class="crawl-line crawl-stat">ຍອດວິວ UGC ອໍແກນິກ 3.5M+ • Gen Z</p>
                 </div>
               </div>
               <div class="card-action-row">
-                <div class="tag" aria-label="3.5 million organic UGC views">
-                  <i class="fa-solid fa-users"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></i> 3.5M+
-                </div>
+                <div class="tag">3.5M+ UGC</div>
                 <button onclick="event.stopPropagation(); viewArtwork('assets/elements/act_street_stage.png', '#StreetToStage2027', 'Viral TikTok &amp; Social Challenge • Youth Mobilization')">View 4K</button>
               </div>
             </div>
@@ -23376,25 +23155,13 @@ html{scrollbar-gutter:stable}
             <div class="card-overlay">
               <h2>EventPix AI Photo Finder</h2>
               <div class="card-movie-crawl-viewport">
-                <div class="card-movie-crawl-track">
-                  <!-- Set 1 -->
-                  <div class="crawl-group">
-                    <p class="crawl-line crawl-lao">ອັບໂຫຼດເຊວຟີ່ 1 ຮູບ ລະບົບ AI Facial Recognition ຈະຊອກຫາທຸກຮູບຂອງທ່ານໃນງານໄດ້ທັນທີ</p>
-                    <p class="crawl-line crawl-en">EventPix AI: Upload 1 selfie to instantly find all your festival photos across thousands of shots.</p>
-                    <p class="crawl-line crawl-stat">📸 eventpix.ai • ຄົ້ນຫາຖືກຕ້ອງວ່ອງໄວ • ດາວໂຫຼດ &amp; ແຊຣ໌ຮູບ HD ໄດ້ທັນທີ</p>
-                  </div>
-                  <!-- Set 2 (seamless loop) -->
-                  <div class="crawl-group">
-                    <p class="crawl-line crawl-lao">ອັບໂຫຼດເຊວຟີ່ 1 ຮູບ ລະບົບ AI Facial Recognition ຈະຊອກຫາທຸກຮູບຂອງທ່ານໃນງານໄດ້ທັນທີ</p>
-                    <p class="crawl-line crawl-en">EventPix AI: Upload 1 selfie to instantly find all your festival photos across thousands of shots.</p>
-                    <p class="crawl-line crawl-stat">📸 eventpix.ai • ຄົ້ນຫາຖືກຕ້ອງວ່ອງໄວ • ດາວໂຫຼດ &amp; ແຊຣ໌ຮູບ HD ໄດ້ທັນທີ</p>
-                  </div>
+                <div class="crawl-group">
+                  <p class="crawl-line crawl-lao">ອັບໂຫຼດເຊວຟີ່ 1 ຮູບ ລະບົບ AI ຊອກຫາທຸກຮູບຂອງທ່ານໃນງານທັນທີ</p>
+                  <p class="crawl-line crawl-stat">eventpix.ai • ດາວໂຫຼດ &amp; ແຊຣ໌ຮູບ HD ທັນທີ</p>
                 </div>
               </div>
               <div class="card-action-row">
-                <div class="tag" aria-label="EventPix AI Facial Recognition Photo Search">
-                  <i class="fa-solid fa-camera"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></i> AI Face
-                </div>
+                <div class="tag">AI Face</div>
                 <button onclick="event.stopPropagation(); viewArtwork('assets/elements/act_eventpix_ai.jpg', 'EventPix AI Photo Finder', 'AI Facial Recognition Event Photo Finder • Official Platform: eventpix.ai by Laligence')">View 4K</button>
               </div>
             </div>
@@ -23406,46 +23173,27 @@ html{scrollbar-gutter:stable}
             <div class="card-overlay">
               <h2>4K Live Stream &amp; MVP Voting</h2>
               <div class="card-movie-crawl-viewport">
-                <div class="card-movie-crawl-track">
-                  <!-- Set 1 -->
-                  <div class="crawl-group">
-                    <p class="crawl-line crawl-lao">ຖ່າຍທອດສົດຄົມຊັດລະດັບ 4K ທົ່ວພາກພື້ນ ພ້ອມລະບົບໂຫວດ MVP ແບບສົດໆ ຜ່ານ TikTok, FB &amp; YT</p>
-                    <p class="crawl-line crawl-en">Multi-cam 4K broadcast streamed simultaneously on TikTok Live, Facebook, and YouTube with live audience voting.</p>
-                    <p class="crawl-line crawl-stat">🌐 ເປົ້າໝາຍການເຂົ້າເຖິງ 10M+ ທົ່ວອາຊຽນ • ພື້ນທີ່ໂຄສະນາຂະໜານໃຫຍ່ຕະຫຼອດງານ</p>
-                  </div>
-                  <!-- Set 2 (seamless loop) -->
-                  <div class="crawl-group">
-                    <p class="crawl-line crawl-lao">ຖ່າຍທອດສົດຄົມຊັດລະດັບ 4K ທົ່ວພາກພື້ນ ພ້ອມລະບົບໂຫວດ MVP ແບບສົດໆ ຜ່ານ TikTok, FB &amp; YT</p>
-                    <p class="crawl-line crawl-en">Multi-cam 4K broadcast streamed simultaneously on TikTok Live, Facebook, and YouTube with live audience voting.</p>
-                    <p class="crawl-line crawl-stat">🌐 ເປົ້າໝາຍການເຂົ້າເຖິງ 10M+ ທົ່ວອາຊຽນ • ພື້ນທີ່ໂຄສະນາຂະໜານໃຫຍ່ຕະຫຼອດງານ</p>
-                  </div>
+                <div class="crawl-group">
+                  <p class="crawl-line crawl-lao">ຖ່າຍທອດສົດ 4K ທົ່ວພາກພື້ນ ພ້ອມໂຫວດ MVP ຜ່ານ TikTok, FB &amp; YT</p>
+                  <p class="crawl-line crawl-stat">ເປົ້າໝາຍ 10M+ ທົ່ວອາຊຽນ • ໂຄສະນາຕະຫຼອດງານ</p>
                 </div>
               </div>
               <div class="card-action-row">
-                <div class="tag" aria-label="10 million online reach target">
-                  <i class="fa-solid fa-tower-broadcast"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg></i> 10M+
-                </div>
+                <div class="tag">10M+ Reach</div>
                 <button onclick="event.stopPropagation(); viewArtwork('assets/elements/act_4k_livestream.png?v=2027', '4K Live Stream &amp; MVP Voting', 'Regional Multi-Platform Live Stream • TikTok, FB, YouTube')">View 4K</button>
               </div>
             </div>
           </div>
 
         </div>
+      </div><!-- /tab campaign -->
 
-        <!-- 3. OFFICIAL MASTER KEY VISUAL & BRAND IDENTITY SYSTEM -->
+      <!-- TAB 2: OFFICIAL MASTER KEY VISUAL & BRAND IDENTITY SYSTEM -->
+      <div class="page-tab-panel" data-tab-group="marketing" data-tab-panel="brand" hidden>
         <div class="mkt-kv-master-showcase">
-          
-          <div style="text-align:center; max-width:1400px; margin:0 auto 1.15rem; display:flex; flex-direction:column; align-items:center; gap:0.35rem;">
-            <div class="section-label" style="justify-content:center; margin-bottom:0.1rem;">VISUAL IDENTITY &amp; CAMPAIGN ARTWORK</div>
-            <h3 style="font-family:var(--ff-d); font-size:clamp(1.4rem, 2.3vw, 2.15rem); text-transform:uppercase; color:#fff; line-height:1.15; margin:0; letter-spacing:0.02em;">
-              OFFICIAL MASTER <span class="hl">KEY VISUAL</span> &amp; BRAND SYSTEM
-            </h3>
-            <p style="font-family:var(--ff-b); font-size:clamp(0.82rem, 0.95vw, 0.92rem); color:rgba(255,255,255,0.85); line-height:1.45; margin:0;">
-              The Master Key Visual merges the 4 core pillars of global hip-hop with contemporary Lao aesthetics for 3D LED billboards, arena stages, print, and regional campaigns.
-            </p>
-            <p style="font-family:'Noto Sans Lao', var(--ff-b), sans-serif; font-size:clamp(0.82rem, 0.95vw, 0.92rem); color:rgba(255,255,255,0.75); line-height:1.45; margin:0; font-weight:400;">
-              ພາບຫຼັກທາງການ (Master Key Visual) ຜະສົມຜະສານ 4 ເສົາຫຼັກຮິບຮອບສາກົນ ເຂົ້າກັບສິລະປະລາວຮ່ວມສະໄໝ ສຳລັບຈໍ 3D LED, ເວທີ ແລະ ສື່ທົ່ວພາກພື້ນ
-            </p>
+          <div class="sub-panel-head">
+            <h3>OFFICIAL MASTER <span class="hl">KEY VISUAL</span> &amp; BRAND SYSTEM</h3>
+            <span>ພາບຫຼັກທາງການ, ໂລໂກ້, ລວດລາຍກຣາຟິກ &amp; ຕົວລະຄອນ 3D Mascot 4 ເສົາຫຼັກ</span>
           </div>
 
           <!-- 2-Column Hero Showcase: Full Poster (Left) + Core Brand Assets (Right) -->
@@ -23737,45 +23485,31 @@ html{scrollbar-gutter:stable}
 
           </div>
 
+        </div><!-- /mkt-kv-master-showcase -->
+      </div><!-- /tab brand -->
+    </div><!-- /mkt-compact-container -->
+  </div><!-- /lihf-page-shell -->
+</section><!-- /marketing -->
+
+<!-- 06 · EVENT FLOORPLAN (Standalone Single-Screen Page) -->
+<section id="venue" class="festival-section lihf-page" data-page="venue">
+  <div class="lihf-page-shell">
+    <header class="page-head">
+      <div class="page-head-left">
+        <span class="page-head-num">06</span>
+        <div class="page-head-titles">
+          <h2 class="page-head-title">EVENT <span class="hl">FLOORPLAN</span></h2>
+          <p class="page-head-sub">ແຜນຜັງ ຕະຫຼາດຂວາດິນ (Khua Din Market) • 10,000+ ຕາແມັດ • ກົດເລືອກໂຊນເພື່ອສຳຫຼວດ</p>
         </div>
-
       </div>
-    </section>
-  </div><!-- /acc-body marketing -->
-</div><!-- /acc-section marketing -->
+      <div class="page-head-right">
+        <button type="button" class="page-head-btn" onclick="window.openFloorplanModal(window.currentFloorplanZoneIdx || 0, 0)">FULLSCREEN 4K ↗</button>
+        <button type="button" class="page-head-btn page-head-btn-yellow" onclick="window.showEmbeddedBlueprint(4, 'all')">BLUEPRINT MAP</button>
+        <a href="assets/event_map_layout.jpg" target="_blank" download="LIHF2027_Event_Map_Khua_Din_Market.jpg" class="page-head-btn">MAP ↓</a>
+      </div>
+    </header>
 
-<div class="section-divider"></div>
-<!-- VENUE — EVENT FLOORPLAN & 3+1 ACTIVATION ZONES -->
-<div class="acc-section" data-acc="venue">
-  <div class="acc-banner" role="button" tabindex="0" aria-expanded="false">
-    <div class="acc-num">04</div>
-    <div class="acc-title-wrap">
-      <div class="acc-label">EVENT FLOORPLAN • KHUA DIN MARKET SPATIAL MASTERPLAN</div>
-      <div class="acc-h2">EVENT <span class="hl">FLOORPLAN</span></div>
-    </div>
-    <div class="acc-arrow">▼</div>
-  </div>
-  <div class="acc-body">
-    <section id="venue" class="acc-inner festival-section">
-  <!-- SECTION HEADER: Spatial Masterplan Title & Lao Context -->
-  <div class="fp-section-header">
-    <div class="fp-header-left">
-      <div class="kv-section-tag">Spatial Masterplan • Khua Din Market (ຕະຫຼາດຂວາດິນ)</div>
-      <h2 class="kv-headline">EVENT <span class="hl">FLOORPLAN</span> &amp; ACTIVATION ZONES</h2>
-      <p class="fp-header-sub-lao">ແຜນຜັງພື້ນທີ່ງານ ແລະ ໂຊນກິດຈະກຳຫຼັກ • ເນື້ອທີ່ກວ່າ 10,000+ ຕາແມັດ ທີ່ ຕະຫຼາດຂວາດິນ (ກົດເລືອກໂຊນເພື່ອສຳຫຼວດ)</p>
-    </div>
-    <div class="fp-header-actions">
-      <button type="button" class="kv-fullscreen-btn" onclick="window.openFloorplanModal(window.currentFloorplanZoneIdx || 0, 0)" title="Open Fullscreen Floorplan Inspection">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
-        <span>FULLSCREEN 4K GALLERY ↗</span>
-      </button>
-      <button type="button" class="kv-fullscreen-btn" onclick="window.showEmbeddedBlueprint(4, 'all')" style="border-color:rgba(212,175,55,0.6);color:var(--gold,#d4af37);" title="View Embedded Architectural Blueprint Map">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>
-        <span>BLUEPRINT MAP 🗺️</span>
-      </button>
-    </div>
-  </div>
-
+    <div class="lihf-page-body venue-page-body">
   <!-- INTERACTIVE GALLERY 1 ACCORDION STAGE -->
   <div class="fp-gallery-viewer" id="fp-gallery-viewer" data-checking-details="false" data-stage-view="render">
     <!-- Floating Action Controls (from gallery1.css) -->
@@ -24282,120 +24016,17 @@ html{scrollbar-gutter:stable}
     </div>
   </div>
 
-  <!-- 4-Card Bento Matrix Below Viewer -->
-  <div class="floorplan-cards-container">
-
-    <!-- ARCHITECTURAL EVENT MAP BLUEPRINT SHOWCASE -->
-    <div class="floorplan-blueprint-card" id="floorplan-blueprint-showcase">
-      <div class="blueprint-card-inner">
-        <!-- Left Column: Interactive Blueprint Stage -->
-        <div class="blueprint-preview-box">
-          <div class="blueprint-img-stage" onclick="window.showEmbeddedBlueprint(4, 'all')" title="Click to explore interactive blueprint map above">
-            <img src="assets/event_map_layout.jpg" alt="Official LIHF 2027 Event Map Layout" class="blueprint-main-img" id="fp-blueprint-preview" loading="lazy" />
-            <div class="blueprint-badge-overlay">
-              <span class="blueprint-pulse"></span>
-              <span>OFFICIAL ARCHITECTURAL MAP</span>
-            </div>
-            <div class="blueprint-hover-prompt">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>
-              <span>EXPLORE INTERACTIVE POINTS ON BLUEPRINT MAP ↑</span>
-            </div>
-          </div>
-          <!-- Action Buttons Bar -->
-          <div class="blueprint-actions-bar">
-            <button type="button" class="bp-action-btn primary" onclick="window.showEmbeddedBlueprint(4, 'all')">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>
-              <span>EXPLORE MAP POINTS 📍</span>
-            </button>
-            <a href="assets/event_map_layout.jpg" target="_blank" download="LIHF2027_Event_Map_Khua_Din_Market.jpg" class="bp-action-btn secondary">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-              <span>DOWNLOAD HIGH-RES (1024×768) ↓</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Right Column: Blueprint Intelligence & Spatial Specs -->
-        <div class="blueprint-info-box">
-          <div class="blueprint-tag-row">
-            <span class="bp-tag-official">OFFICIAL VENUE BLUEPRINT</span>
-            <span class="bp-tag-venue">KHUA DIN MARKET • ຕະຫຼາດຂວາດິນ</span>
-          </div>
-          <h3 class="blueprint-title">ARCHITECTURAL <span class="hl">EVENT MAP</span></h3>
-          <p class="blueprint-desc">
-            Official spatial zoning and circulation masterplan for Khua Din Market. Engineered with a central high-impact 12m × 7.3m battle stage, a central main runway aisle linking directly to the main arrival hall, 14+ spectator seating tiers, and high-footfall 3m perimeter aisles connecting all partner activation zones.
-          </p>
-
-          <!-- Key Spatial Specs Grid -->
-          <div class="blueprint-specs-grid">
-            <div class="bp-spec-item">
-              <div class="bp-spec-header">
-                <span class="bp-spec-dot" style="background:#ef4444;"></span>
-                <span class="bp-spec-label">MAIN STAGE</span>
-              </div>
-              <div class="bp-spec-val">12 m × 7.3 m</div>
-              <div class="bp-spec-sub">Performance platform, extended T-Runway &amp; 3.5m backstage clearance</div>
-            </div>
-
-            <div class="bp-spec-item">
-              <div class="bp-spec-header">
-                <span class="bp-spec-dot" style="background:#f97316;"></span>
-                <span class="bp-spec-label">MAIN AISLE</span>
-              </div>
-              <div class="bp-spec-val">CENTRAL RUNWAY</div>
-              <div class="bp-spec-sub">Direct arterial corridor linking Main Entrance to Stage with 3m aisles</div>
-            </div>
-
-            <div class="bp-spec-item">
-              <div class="bp-spec-header">
-                <span class="bp-spec-dot" style="background:#eab308;"></span>
-                <span class="bp-spec-label">EXHIBITION AREA</span>
-              </div>
-              <div class="bp-spec-val">OPEN LAYOUT</div>
-              <div class="bp-spec-sub">Houses Streetwear Bazaar (50–70 booths), Beerlao Green &amp; Pepsi Blue</div>
-            </div>
-
-            <div class="bp-spec-item">
-              <div class="bp-spec-header">
-                <span class="bp-spec-dot" style="background:#dc2626;"></span>
-                <span class="bp-spec-label">SPECTATOR SEATING</span>
-              </div>
-              <div class="bp-spec-val">14+ TIERED ROWS</div>
-              <div class="bp-spec-sub">Dedicated seated auditorium section adjacent to AHU &amp; emergency exits</div>
-            </div>
-
-            <div class="bp-spec-item">
-              <div class="bp-spec-header">
-                <span class="bp-spec-dot" style="background:#a16207;"></span>
-                <span class="bp-spec-label">VIP &amp; ACTIVITIES</span>
-              </div>
-              <div class="bp-spec-val">HOLDING SUITES</div>
-              <div class="bp-spec-sub">Enclosed VIP room, media center &amp; artist lounges near entrance</div>
-            </div>
-
-            <div class="bp-spec-item">
-              <div class="bp-spec-header">
-                <span class="bp-spec-dot" style="background:#3b82f6;"></span>
-                <span class="bp-spec-label">FRONT ACCESS</span>
-              </div>
-              <div class="bp-spec-val">10.0 M FRONT APRON</div>
-              <div class="bp-spec-sub">Dual East &amp; West exterior roadway access for logistics &amp; VIP drop-off</div>
-            </div>
-          </div>
-
-          <!-- Blueprint Color Legend -->
-          <div class="blueprint-legend-bar">
-            <span class="bp-legend-item"><span class="bp-legend-color" style="background:#ef4444;"></span> Stage (12×7.3m)</span>
-            <span class="bp-legend-item"><span class="bp-legend-color" style="background:#eab308;"></span> Open Area</span>
-            <span class="bp-legend-item"><span class="bp-legend-color" style="background:#dc2626;"></span> Seating</span>
-            <span class="bp-legend-item"><span class="bp-legend-color" style="background:#f97316;"></span> Main Aisle</span>
-            <span class="bp-legend-item"><span class="bp-legend-color" style="background:#a16207;"></span> Activity / VIP</span>
-            <span class="bp-legend-item"><span class="bp-legend-color" style="background:#e2e8f0;"></span> Service / Logistics</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
+  <!-- Compact Single-Line Spatial Specs Strip (replaces redundant duplicate Blueprint card) -->
+  <div class="venue-specs-strip">
+    <div><strong>12m × 7.3m</strong><span>Main Stage &amp; T-Runway</span></div>
+    <div><strong>10,000+ sqm</strong><span>Khua Din Market Grounds</span></div>
+    <div><strong>50–70 Booths</strong><span>Streetwear &amp; F&amp;B Bazaar</span></div>
+    <div><strong>14+ Rows</strong><span>Tiered Spectator Seating</span></div>
+    <div><strong>VIP &amp; Media</strong><span>Air-Con Holding Suites</span></div>
+    <div><strong>4 Egress</strong><span>3m Safety Corridors</span></div>
   </div>
+    </div><!-- /venue-page-body -->
+  </div><!-- /lihf-page-shell -->
 
   <!-- EVENT FLOORPLAN FULLSCREEN INSPECTION & ZONE GALLERY MODAL -->
   <div id="floorplan-fullscreen-modal" class="fp-modal-overlay" onclick="if(event.target===this) window.closeFloorplanModal()" role="dialog" aria-modal="true" aria-label="Floorplan &amp; Zone Gallery Fullscreen Modal">
@@ -24474,34 +24105,27 @@ html{scrollbar-gutter:stable}
       <!-- Dynamic Thumbnails injected via JS -->
     </div>
   </div>
-</section>
-</div><!-- /acc-body venue -->
-</div><!-- /acc-section venue -->
+</section><!-- /venue -->
 
-<!-- PACKAGES -->
-<div class="acc-section" data-acc="packages">
-  <div class="acc-banner" role="button" tabindex="0" aria-expanded="false">
-    <div class="acc-num">05</div>
-    <div class="acc-title-wrap">
-      <div class="acc-label">SPONSORSHIP PACKAGES • TIERED INVESTMENT ROLES</div>
-      <div class="acc-h2">SPONSORSHIP <span class="hl">PACKAGES</span> &amp; TIERS</div>
-    </div>
-    <div class="acc-arrow">▼</div>
-  </div>
-  <div class="acc-body">
-    <section id="packages" class="acc-inner festival-section">
-      <div class="noise-overlay"></div>
-      <div class="container cardfree-layout">
-        
-        <!-- Header -->
-        <div style="text-align:center; max-width:1400px; margin:0 auto 2.2rem; display:flex; flex-direction:column; align-items:center; gap:0.45rem;">
-          <div class="section-label" style="justify-content:center; margin-bottom:0.15rem;">SPONSORSHIP PACKAGES • CLEAR INVESTMENT LEVELS • ແພັກເກດຜູ້ສະໜັບສະໜູນ &amp; ລະດັບການລົງທຶນ</div>
-          <h2 class="section-title" style="font-family:'Inter', sans-serif !important; font-size:clamp(1.3rem, 2.3vw, 2.1rem) !important; font-weight:700; letter-spacing:0.04em; line-height:1.2; text-transform:uppercase; margin:0; white-space:nowrap;">
-            TIERED INVESTMENT &amp; <span class="hl">STRATEGIC</span> ROLES
-          </h2>
+<!-- 07 · SPONSORSHIP PACKAGES (Standalone Single-Screen Page) -->
+<section id="packages" class="festival-section lihf-page" data-page="packages">
+  <div class="lihf-page-shell">
+    <header class="page-head">
+      <div class="page-head-left">
+        <span class="page-head-num">07</span>
+        <div class="page-head-titles">
+          <h2 class="page-head-title">SPONSORSHIP <span class="hl">PACKAGES</span></h2>
+          <p class="page-head-sub">ແພັກເກດຜູ້ສະໜັບສະໜູນ 5 ລະດັບ • 20M – 500M LAK • ກົດຂະຫຍາຍ ຫຼື ປຽບທຽບສິດທິທັງໝົດ</p>
         </div>
+      </div>
+      <div class="page-head-right">
+        <button type="button" class="page-head-btn page-head-btn-yellow" onclick="openBenefitsModal('all')">COMPARE ALL BENEFITS MATRIX ↗</button>
+      </div>
+    </header>
 
-        <!-- 5 Strategic Pillars Strip (Card-Free Hairlines) -->
+    <div class="lihf-page-body">
+      <div class="container cardfree-layout">
+        <!-- Compact 5 Strategic Pillars Strip -->
         <div class="cf-principles-strip">
           <div class="cf-principle-item">
             <h4 class="cf-prin-head">BRAND DOMINANCE</h4>
@@ -24974,9 +24598,9 @@ html{scrollbar-gutter:stable}
         </div>
 
       </div>
-    </section>
-  </div><!-- /acc-body packages -->
-</div><!-- /acc-section packages -->
+    </div><!-- /lihf-page-body -->
+  </div><!-- /lihf-page-shell -->
+</section><!-- /packages -->
 
 <!-- BENEFITS MATRIX MODAL POPUP (CROSS-TIER COMPARISON) -->
 <div class="benefits-matrix-modal-overlay" id="benefits-matrix-modal" onclick="if(event.target===this) closeBenefitsModal()">
@@ -25135,28 +24759,25 @@ html{scrollbar-gutter:stable}
   </div><!-- /benefits-matrix-modal-container -->
 </div><!-- /benefits-matrix-modal-overlay -->
 
-<!-- STANDALONE SECTION: 360° FESTIVAL ECOSYSTEM (BENTO GRID OVERVIEW) -->
-<section id="overview" class="lihf-bento-section festival-section">
-  <div class="noise-overlay"></div>
-  <div class="ambient-glow glow-red" style="top: 10%; left: -100px; width: 550px; height: 550px; opacity: 0.15;"></div>
-  <div class="ambient-glow glow-gold" style="bottom: 10%; right: -100px; width: 500px; height: 500px; opacity: 0.12;"></div>
-  
-  <div class="lihf-bento-container"><div class="ov-ribbons" role="img" aria-label="06 — Festival at a glance. One culture, one movement, one region. January 2027, exact dates to be announced."><div class="ov-ribbon ov-ribbon-yellow" aria-hidden="true"><div class="ov-ribbon-unit"><img src="assets/lihf-ribbon-logo-final.png" alt=""><span class="ov-ribbon-number">06</span><span class="ov-ribbon-copy"><strong>FESTIVAL AT A GLANCE</strong><small>FESTIVAL 360° / EXECUTIVE BRIEFING</small></span><span class="ov-ribbon-copy"><strong>JANUARY 2027</strong><small>EXACT DATES TO BE ANNOUNCED</small></span></div><div class="ov-ribbon-unit"><img src="assets/lihf-ribbon-logo-final.png" alt=""><span class="ov-ribbon-number">06</span><span class="ov-ribbon-copy"><strong>FESTIVAL AT A GLANCE</strong><small>FESTIVAL 360° / EXECUTIVE BRIEFING</small></span><span class="ov-ribbon-copy"><strong>JANUARY 2027</strong><small>EXACT DATES TO BE ANNOUNCED</small></span></div><div class="ov-ribbon-unit"><img src="assets/lihf-ribbon-logo-final.png" alt=""><span class="ov-ribbon-number">06</span><span class="ov-ribbon-copy"><strong>FESTIVAL AT A GLANCE</strong><small>FESTIVAL 360° / EXECUTIVE BRIEFING</small></span><span class="ov-ribbon-copy"><strong>JANUARY 2027</strong><small>EXACT DATES TO BE ANNOUNCED</small></span></div></div><div class="ov-ribbon ov-ribbon-red" aria-hidden="true"><div class="ov-ribbon-unit"><img src="assets/lihf-ribbon-logo-final.png" alt=""><span class="ov-ribbon-copy"><strong>ONE CULTURE / ONE MOVEMENT / ONE REGION</strong><small>LAO INTERNATIONAL HIP-HOP FESTIVAL</small></span><span class="ov-ribbon-copy"><strong>KHUA DIN MARKET</strong><small style="font-family:'Noto Sans Lao',Inter,sans-serif;letter-spacing:0.01em">ຕະຫຼາດຂວາດິນ · VIENTIANE / LAO PDR</small></span></div><div class="ov-ribbon-unit"><img src="assets/lihf-ribbon-logo-final.png" alt=""><span class="ov-ribbon-copy"><strong>ONE CULTURE / ONE MOVEMENT / ONE REGION</strong><small>LAO INTERNATIONAL HIP-HOP FESTIVAL</small></span><span class="ov-ribbon-copy"><strong>KHUA DIN MARKET</strong><small style="font-family:'Noto Sans Lao',Inter,sans-serif;letter-spacing:0.01em">ຕະຫຼາດຂວາດິນ · VIENTIANE / LAO PDR</small></span></div><div class="ov-ribbon-unit"><img src="assets/lihf-ribbon-logo-final.png" alt=""><span class="ov-ribbon-copy"><strong>ONE CULTURE / ONE MOVEMENT / ONE REGION</strong><small>LAO INTERNATIONAL HIP-HOP FESTIVAL</small></span><span class="ov-ribbon-copy"><strong>KHUA DIN MARKET</strong><small style="font-family:'Noto Sans Lao',Inter,sans-serif;letter-spacing:0.01em">ຕະຫຼາດຂວາດິນ · VIENTIANE / LAO PDR</small></span></div></div></div>
+<!-- 08 · EXECUTIVE OVERVIEW (Standalone Single-Screen Yellow Bento Page) -->
+<section id="overview" class="lihf-bento-section festival-section lihf-page" data-page="overview">
+  <div class="lihf-page-shell lihf-bento-container">
+    <header class="page-head page-head-on-yellow">
+      <div class="page-head-left">
+        <span class="page-head-num">08</span>
+        <div class="page-head-titles">
+          <h2 class="page-head-title">EXECUTIVE <span class="hl">OVERVIEW</span></h2>
+          <p class="page-head-sub">ສະຫຼຸບພາບລວມເທສະການ 360° • ຂະໜາດງານ, 8 ກິດຈະກຳ, ເຄືອຂ່າຍອາຊຽນ &amp; 5 ແພັກເກດສະປອນເຊີ</p>
+        </div>
+      </div>
+      <div class="page-head-right">
+        <span class="page-head-chip page-head-chip-dark">JAN 2027 · DATES TBC</span>
+        <span class="page-head-chip page-head-chip-red">KHUA DIN MARKET</span>
+      </div>
+    </header>
 
-    
-    <!-- Section Header -->
-    <div class="lihf-bento-header">
-      <div class="section-label">FESTIVAL 360° SYNTHESIS • EXECUTIVE BRIEFING</div>
-      <h2 class="section-title">
-        LIHF 2027 <span class="hl">SUMMARIZE...</span>
-      </h2>
-      <div class="red-line" style="margin: 0.8rem auto 1.2rem;"></div>
-      <p class="lihf-bento-header-desc">
-        A single-canvas synthesized briefing covering festival scale, youth culture resonance, 8 flagship battle pillars, regional ASEAN draw, and high-ROI sponsorship architecture.
-      </p>
-    </div>
-
-    <!-- Bento Grid Showcase (Responsive 3-Column / 3-Row Grid) -->
+    <div class="lihf-page-body">
+    <!-- Bento Grid Showcase (3-Column / 3-Row Single-Screen Grid) -->
     <div class="lihf-bento-grid">
       
       <!-- SLOT 1: TALL HERO SHOWCASE (Left Column, Spans 3 Rows) -->
@@ -25342,180 +24963,204 @@ html{scrollbar-gutter:stable}
       </div>
 
     </div><!-- /lihf-bento-grid -->
-
+    </div><!-- /lihf-page-body -->
   </div><!-- /lihf-bento-container -->
-</section>
+</section><!-- /overview -->
 
-<!-- STANDALONE SECTION: OFFICIAL ORGANIZER — FANGLAO DANCE STUDIO -->
-<section id="organizer" class="fanglao-standalone-section festival-section">
-  <div class="noise-overlay"></div>
-  <div class="container" style="max-width:1200px; margin:0 auto; padding:0 1.5rem;">
-    
-
-<div class="fl-studio-topbar"><span class="fl-studio-badge"><span aria-hidden="true">✦ ✧</span> OFFICIAL ORGANIZER / 07</span><a href="https://www.fanglaostudio.com" target="_blank" rel="noopener">Visit studio ↗</a></div>
-<div class="fl-pop-masthead">
-      <div class="fl-pop-byline">ROOTED IN LAOS. OPEN TO THE WORLD.</div>
-      <div class="fl-pop-heading-lockup"><h2 class="fl-title"><span class="fl-pop-title-row"><span>FANGLAO</span><span class="fl-pop-symbols" aria-hidden="true"><i></i><i></i></span></span><span class="fl-pop-title-second">Dance Studio</span></h2><span class="fl-pop-logo-badge"><img src="assets/fanglao_logo_transparent.png" alt="Fanglao Dance Studio" class="fl-studio-wordmark"></span></div>
-      <div class="fl-pop-deck">11+ YEARS PIONEERING URBAN CULTURE IN LAOS <span aria-hidden="true">↙ ↙</span></div>
-    </div>
-    <a class="fl-pop-ticker" href="#contact" aria-label="Come dance with Fanglao — get in touch"><span>COME TO DANCE WITH US ✦</span><span aria-hidden="true">COME TO DANCE WITH US ✦</span><span aria-hidden="true">COME TO DANCE WITH US ✦</span><span aria-hidden="true">COME TO DANCE WITH US ✦</span><span aria-hidden="true">COME TO DANCE WITH US ✦</span></a>
-    <!-- Studio introduction -->
-    <div class="fl-top-lockup">
-      <div class="fl-pop-spine" aria-hidden="true">MOVE TOGETHER / CREATE TOGETHER / FANGLAO</div>
-
-      <div class="fl-header-text">
-        <div class="section-label" style="margin-bottom:0.4rem;">OFFICIAL ORGANIZER • FANGLAO DANCE STUDIO • ຜູ້ຈັດງານຫຼັກ ຟັງລາວ ແດນສ໌ ສະຕູດິໂອ</div>
-        <div class="fl-title-lao" style="font-family:'Noto Sans Lao', var(--ff-b), sans-serif; font-size:clamp(1rem, 1.35vw, 1.25rem); font-weight:700; color:var(--gold, #d4af37); line-height:1.4; margin-top:-0.3rem; margin-bottom:0.75rem;">
-          ຟັງລາວ ແດນສ໌ ສະຕູດິໂອ: 11+ ປີ ແຫ່ງການບຸກເບີກວັດທະນະທຳສະຕຣີທ ແລະ ຮິບຮອບໃນລາວ
-        </div>
-        <p class="fl-desc">
-          Founded in 2013 by Ounla Phaoudom (Kaka), Fanglao Dance Studio is Laos’ premier urban and contemporary dance organization. Over 11+ years, Fanglao has trained 10,000+ youth, represented Lao culture across 20+ countries, and pioneered urban youth festivals nationwide—organizing the Lao International HipHop Festival since 2017.
-        </p>
-        <p class="fl-desc-lao" style="font-family:'Noto Sans Lao', var(--ff-b), sans-serif; font-size:clamp(0.85rem, 1vw, 0.96rem); color:rgba(255,255,255,0.8); line-height:1.65; margin:0.5rem 0 0;">
-          ສ້າງຕັ້ງຂຶ້ນໃນປີ 2013 ໂດຍ ອຸ່ນຫຼ້າ ຜາອຸດົມ (ກາກາ), Fanglao Dance Studio ເປັນອົງກອນເຕັ້ນສະຕຣີທ ແລະ ຮ່ວມສະໄໝແຖວໜ້າຂອງລາວ. ຕະຫຼອດ 11+ ປີ, ຟັງລາວ ໄດ້ສ້າງ ແລະ ຝຶກອົບຮົມໄວໜຸ່ມກວ່າ 10,000+ ຄົນ, ນຳເອົາສິລະປະລາວໄປເຜີຍແຜ່ໃນ 20+ ປະເທດທົ່ວໂລກ ແລະ ເປັນຜູ້ລິເລີ່ມເທສະການໄວໜຸ່ມລະດັບຊາດ—ຈັດງານ Lao International HipHop Festival ມາຕັ້ງແຕ່ປີ 2017.
-        </p>
-        <div class="fl-studio-actions"><a href="mailto:contact@fanglaostudio.com">Partner with us ↗</a><a href="#contact">Get in touch →</a></div>
-      </div>
-    </div>
-
-<figure class="fl-studio-photo fl-facebook-gallery" aria-label="Fanglao Studio, Events and Performance photographs">
-  <div class="fl-gallery-tabs" role="group" aria-label="Choose Fanglao photo collection">
-    <button type="button" data-fl-collection="studio" aria-pressed="true">STUDIO</button>
-    <button type="button" data-fl-collection="event" aria-pressed="false">EVENTS</button>
-    <button type="button" data-fl-collection="performance" aria-pressed="false">PERFORMANCE</button>
-  </div>
-  <div class="fl-gallery-stage">
-    <img src="assets/organizer/fanglao-studio-1.jpg" alt="Fanglao Dance Studio team and dance programmes" class="fl-gallery-image" loading="lazy" decoding="async">
-    <button type="button" class="fl-gallery-prev" aria-label="Previous Fanglao photo">←</button>
-    <button type="button" class="fl-gallery-next" aria-label="Next Fanglao photo">→</button>
-    <span class="fl-gallery-count" aria-live="polite">01 / 02</span>
-  </div>
-  <figcaption><span class="fl-gallery-caption">FANGLAO DANCE STUDIO</span><a class="fl-gallery-source" href="https://www.facebook.com/photo/?fbid=1661284139332291&amp;set=a.528646685929381" target="_blank" rel="noopener noreferrer">FACEBOOK ↗</a></figcaption>
-</figure>
-    <!-- 4 Key Metrics Bar (Card-free Hairline Strip) -->
-    <div class="fl-stats-strip">
-      <div class="fl-stat-item">
-        <span class="fl-stat-val gold">11+</span>
-        <span class="fl-stat-lbl">Years Heritage</span>
-        <span class="fl-stat-lbl-lao" style="font-family:'Noto Sans Lao', var(--ff-b), sans-serif; font-size:0.75rem; color:var(--gold); font-weight:700;">11+ ປີ ແຫ່ງປະຫວັດສາດ</span>
-        <span class="fl-stat-sub">Est. 2013 • Vientiane • ວຽງຈັນ</span>
-      </div>
-      <div class="fl-stat-item">
-        <span class="fl-stat-val red">10,000+</span>
-        <span class="fl-stat-lbl">Lao Youth Trained</span>
-        <span class="fl-stat-lbl-lao" style="font-family:'Noto Sans Lao', var(--ff-b), sans-serif; font-size:0.75rem; color:#ef4444; font-weight:700;">ໄວໜຸ່ມລາວທີ່ຜ່ານການຝຶກ</span>
-        <span class="fl-stat-sub">Nationwide Community • ທົ່ວປະເທດ</span>
-      </div>
-      <div class="fl-stat-item">
-        <span class="fl-stat-val">20+</span>
-        <span class="fl-stat-lbl">Nations Toured</span>
-        <span class="fl-stat-lbl-lao" style="font-family:'Noto Sans Lao', var(--ff-b), sans-serif; font-size:0.75rem; color:rgba(255,255,255,0.9); font-weight:700;">ປະເທດທີ່ເດີນທາງສະແດງ</span>
-        <span class="fl-stat-sub">ASEAN, Europe &amp; Asia</span>
-      </div>
-      <div class="fl-stat-item">
-        <span class="fl-stat-val gold">9th Year</span>
-        <span class="fl-stat-lbl">Organizing LIHF</span>
-        <span class="fl-stat-lbl-lao" style="font-family:'Noto Sans Lao', var(--ff-b), sans-serif; font-size:0.75rem; color:var(--gold); font-weight:700;">ປີທີ 9 ໃນການຈັດ LIHF</span>
-        <span class="fl-stat-sub">2017 – 2027 Platform</span>
-      </div>
-    </div>
-
-    <!-- Concise Core Competencies (Card-free 3-column Hairline Bar) -->
-    <div class="fl-creds-strip">
-      <div class="fl-cred-item">
-        <div class="fl-cred-icon" aria-hidden="true">✦</div>
-        <div>
-          <h4 class="fl-cred-title">International Production</h4>
-          <div class="fl-cred-title-lao" style="font-family:'Noto Sans Lao', var(--ff-b), sans-serif; font-size:0.88rem; color:var(--gold); font-weight:700; margin-bottom:0.25rem;">ການຜະລິດມາດຕະຖານສາກົນ</div>
-          <p class="fl-cred-desc">World-class stage management, international artist coordination, Olympic-tier dance judging &amp; live multi-cam broadcasting.</p>
-          <p class="fl-cred-desc-lao" style="font-family:'Noto Sans Lao', var(--ff-b), sans-serif; font-size:0.8rem; color:rgba(255,255,255,0.72); line-height:1.5; margin-top:0.3rem;">ການບໍລິຫານເວທີມາດຕະຖານສາກົນ, ປະສານງານສິນລະປິນຕ່າງປະເທດ, ກຳມະການຕັດສິນມາດຕະຖານໂອລິມປິກ WDSF ແລະ ຖ່າຍທອດສົດ Multi-Camera ຄົມຊັດສູງ.</p>
+<!-- 09 · OFFICIAL ORGANIZER — FANGLAO DANCE STUDIO (Standalone Single-Screen Page) -->
+<section id="organizer" class="fanglao-standalone-section festival-section lihf-page" data-page="organizer">
+  <div class="lihf-page-shell organizer-shell">
+    <header class="page-head page-head-on-red">
+      <div class="page-head-left">
+        <span class="page-head-num">09</span>
+        <div class="page-head-titles">
+          <h2 class="page-head-title">OFFICIAL ORGANIZER — FANGLAO DANCE STUDIO</h2>
+          <p class="page-head-sub">ຜູ້ຈັດງານຫຼັກ • 11+ ປີ ແຫ່ງການບຸກເບີກວັດທະນະທຳສະຕຣີທ ແລະ ຮິບຮອບໃນລາວ (Est. 2013)</p>
         </div>
       </div>
-      <div class="fl-cred-item">
-        <div class="fl-cred-icon" aria-hidden="true">↗</div>
-        <div>
-          <h4 class="fl-cred-title">Authentic Youth Network</h4>
-          <div class="fl-cred-title-lao" style="font-family:'Noto Sans Lao', var(--ff-b), sans-serif; font-size:0.88rem; color:var(--gold); font-weight:700; margin-bottom:0.25rem;">ເຄືອຂ່າຍໄວໜຸ່ມຕົວຈິງທົ່ວປະເທດ</div>
-          <p class="fl-cred-desc">Direct grassroots connections with schools, universities, dance crews, graffiti artists, DJs, beatmakers &amp; creators across 18 provinces.</p>
-          <p class="fl-cred-desc-lao" style="font-family:'Noto Sans Lao', var(--ff-b), sans-serif; font-size:0.8rem; color:rgba(255,255,255,0.72); line-height:1.5; margin-top:0.3rem;">ເຊື່ອມຕໍ່ໂດຍກົງກັບໂຮງຮຽນ, ມະຫາວິທະຍາໄລ, ກຸ່ມນັກເຕັ້ນ, ສິນລະປິນກຣາຟຟິຕີ້, ດີເຈ, ບີທເມກເກີ້ ແລະ ຄຣີເອເຕີ້ໃນ 18 ແຂວງທົ່ວປະເທດ.</p>
-        </div>
+      <div class="page-head-right">
+        <a href="https://www.fanglaostudio.com" target="_blank" rel="noopener" class="page-head-btn page-head-btn-dark">Visit studio ↗</a>
       </div>
-      <div class="fl-cred-item">
-        <div class="fl-cred-icon" aria-hidden="true">◎</div>
-        <div>
-          <h4 class="fl-cred-title">Diplomacy &amp; Tourism</h4>
-          <div class="fl-cred-title-lao" style="font-family:'Noto Sans Lao', var(--ff-b), sans-serif; font-size:0.88rem; color:var(--gold); font-weight:700; margin-bottom:0.25rem;">ການທູດວັດທະນະທຳ &amp; ການທ່ອງທ່ຽວ</div>
-          <p class="fl-cred-desc">Official partnerships with embassies, cultural institutes, and ministries, positioning Vientiane as a regional creative destination.</p>
-          <p class="fl-cred-desc-lao" style="font-family:'Noto Sans Lao', var(--ff-b), sans-serif; font-size:0.8rem; color:rgba(255,255,255,0.72); line-height:1.5; margin-top:0.3rem;">ຮ່ວມມືຢ່າງເປັນທາງການກັບສະຖານທູດ, ສະຖາບັນວັດທະນະທຳ ແລະ ກະຊວງທີ່ກ່ຽວຂ້ອງ, ຍົກລະດັບນະຄອນຫຼວງວຽງຈັນສູ່ຈຸດໝາຍປາຍທາງສ້າງສັນແຫ່ງພາກພື້ນ.</p>
-        </div>
-      </div>
-    </div>
+    </header>
 
-    <div id="contact" class="fl-pop-contact" role="region" aria-labelledby="ct-partnership-title">
-      <div class="fl-contact-heading">
-        <div>
-          <div class="fl-contact-kicker">FANGLAO × LIHF / PARTNER WITH US</div>
-          <h3 id="ct-partnership-title" class="fl-contact-title">LET’S BUILD<br>TOGETHER <span aria-hidden="true">↗</span></h3>
-          <p class="fl-contact-lao" lang="lo">ຮ່ວມສ້າງສັນໄປນຳກັນ</p>
+    <div class="lihf-page-body organizer-grid-body">
+      <div class="organizer-top-row">
+        <!-- Studio introduction -->
+        <div class="fl-top-lockup">
+          <div class="fl-header-text">
+            <div class="fl-brand-lockup-row">
+              <img src="assets/fanglao_logo_transparent.png" alt="Fanglao Dance Studio" class="fl-studio-wordmark">
+              <div>
+                <h3 class="fl-title-compact">FANGLAO DANCE STUDIO</h3>
+                <div class="fl-title-lao">ຟັງລາວ ແດນສ໌ ສະຕູດິໂອ • ROOTED IN LAOS, OPEN TO THE WORLD</div>
+              </div>
+            </div>
+            <p class="fl-desc">
+              Founded in 2013 by Ounla Phaoudom (Kaka), Fanglao Dance Studio is Laos’ premier urban dance organization—training 10,000+ youth, touring 20+ countries, and organizing the Lao International Hip-Hop Festival since 2017.
+            </p>
+            <p class="fl-desc-lao">
+              ສ້າງຕັ້ງຂຶ້ນໃນປີ 2013 ໂດຍ ອຸ່ນຫຼ້າ ຜາອຸດົມ (ກາກາ), ຟັງລາວ ໄດ້ຝຶກອົບຮົມໄວໜຸ່ມກວ່າ 10,000+ ຄົນ, ນຳສິລະປະລາວໄປສະແດງໃນ 20+ ປະເທດ ແລະ ຈັດງານ LIHF ມາຕັ້ງແຕ່ປີ 2017.
+            </p>
+            <div class="fl-studio-actions">
+              <a href="mailto:contact@fanglaostudio.com">Partner with us ↗</a>
+              <a href="#contact">Contact team →</a>
+            </div>
+          </div>
         </div>
-        <div class="fl-contact-invitation">
-          <h4>BUILD THE NEXT REGIONAL HIP-HOP DESTINATION</h4>
-          <p lang="lo">ເປີດຮັບການຮ່ວມມືສະໜັບສະໜູນແບຣນ, ພື້ນທີ່ບູທກິດຈະກຳ ແລະ ການຮ່ວມສ້າງປະສົບການພິເສດໃນງານເທສະການຮິບຮອບທີ່ໃຫຍ່ທີ່ສຸດໃນລາວ.</p>
-          <a class="fl-contact-enquiry" href="mailto:contact@fanglaostudio.com">SEND PARTNERSHIP INQUIRY <span aria-hidden="true">↗</span></a>
+
+        <figure class="fl-studio-photo fl-facebook-gallery" aria-label="Fanglao Studio, Events and Performance photographs">
+          <div class="fl-gallery-tabs" role="group" aria-label="Choose Fanglao photo collection">
+            <button type="button" data-fl-collection="studio" aria-pressed="true">STUDIO</button>
+            <button type="button" data-fl-collection="event" aria-pressed="false">EVENTS</button>
+            <button type="button" data-fl-collection="performance" aria-pressed="false">PERFORMANCE</button>
+          </div>
+          <div class="fl-gallery-stage">
+            <img src="assets/organizer/fanglao-studio-1.jpg" alt="Fanglao Dance Studio team and dance programmes" class="fl-gallery-image" loading="lazy" decoding="async">
+            <button type="button" class="fl-gallery-prev" aria-label="Previous Fanglao photo">←</button>
+            <button type="button" class="fl-gallery-next" aria-label="Next Fanglao photo">→</button>
+            <span class="fl-gallery-count" aria-live="polite">01 / 02</span>
+          </div>
+          <figcaption><span class="fl-gallery-caption">FANGLAO DANCE STUDIO</span><a class="fl-gallery-source" href="https://www.facebook.com/photo/?fbid=1661284139332291&amp;set=a.528646685929381" target="_blank" rel="noopener noreferrer">FACEBOOK ↗</a></figcaption>
+        </figure>
+      </div>
+
+      <!-- 4 Key Metrics Bar -->
+      <div class="fl-stats-strip">
+        <div class="fl-stat-item">
+          <span class="fl-stat-val">11+</span>
+          <span class="fl-stat-lbl">Years Heritage</span>
+          <span class="fl-stat-lbl-lao">11+ ປີ ແຫ່ງປະຫວັດສາດ • Est. 2013</span>
+        </div>
+        <div class="fl-stat-item">
+          <span class="fl-stat-val">10,000+</span>
+          <span class="fl-stat-lbl">Lao Youth Trained</span>
+          <span class="fl-stat-lbl-lao">ໄວໜຸ່ມລາວທີ່ຜ່ານການຝຶກທົ່ວປະເທດ</span>
+        </div>
+        <div class="fl-stat-item">
+          <span class="fl-stat-val">20+</span>
+          <span class="fl-stat-lbl">Nations Toured</span>
+          <span class="fl-stat-lbl-lao">ປະເທດທີ່ສະແດງ • ASEAN, Europe &amp; Asia</span>
+        </div>
+        <div class="fl-stat-item">
+          <span class="fl-stat-val">9th Year</span>
+          <span class="fl-stat-lbl">Organizing LIHF</span>
+          <span class="fl-stat-lbl-lao">ປີທີ 9 ໃນການຈັດງານ (2017 – 2027)</span>
         </div>
       </div>
+
+      <!-- 3 Core Competencies -->
+      <div class="fl-creds-strip">
+        <div class="fl-cred-item">
+          <div class="fl-cred-icon" aria-hidden="true">✦</div>
+          <div>
+            <h4 class="fl-cred-title">International Production</h4>
+            <div class="fl-cred-title-lao">ການຜະລິດມາດຕະຖານສາກົນ</div>
+            <p class="fl-cred-desc">World-class stage management, international artist coordination, Olympic WDSF judging &amp; multi-cam 4K broadcast.</p>
+          </div>
+        </div>
+        <div class="fl-cred-item">
+          <div class="fl-cred-icon" aria-hidden="true">↗</div>
+          <div>
+            <h4 class="fl-cred-title">Authentic Youth Network</h4>
+            <div class="fl-cred-title-lao">ເຄືອຂ່າຍໄວໜຸ່ມຕົວຈິງ 18 ແຂວງ</div>
+            <p class="fl-cred-desc">Direct grassroots ties with schools, universities, dance crews, graffiti artists, DJs &amp; creators nationwide.</p>
+          </div>
+        </div>
+        <div class="fl-cred-item">
+          <div class="fl-cred-icon" aria-hidden="true">◎</div>
+          <div>
+            <h4 class="fl-cred-title">Diplomacy &amp; Tourism</h4>
+            <div class="fl-cred-title-lao">ການທູດວັດທະນະທຳ &amp; ການທ່ອງທ່ຽວ</div>
+            <p class="fl-cred-desc">Official partnerships with embassies, cultural institutes &amp; ministries elevating Vientiane as a regional creative hub.</p>
+          </div>
+        </div>
+      </div>
+    </div><!-- /organizer-grid-body -->
+  </div><!-- /lihf-page-shell -->
+</section><!-- /organizer -->
+
+<!-- 10 · CONTACT & PARTNERSHIP (Standalone Single-Screen Closing Page) -->
+<section id="contact" class="festival-section lihf-page contact-page" data-page="contact" aria-labelledby="ct-partnership-title">
+  <div class="lihf-page-shell contact-shell">
+    <header class="page-head">
+      <div class="page-head-left">
+        <span class="page-head-num">10</span>
+        <div class="page-head-titles">
+          <h2 class="page-head-title" id="ct-partnership-title">CONTACT <span class="hl">&amp; PARTNERSHIP</span></h2>
+          <p class="page-head-sub">ຕິດຕໍ່ຮ່ວມງານ &amp; ສະໜັບສະໜູນ • ຮ່ວມສ້າງເທສະການຮິບຮອບທີ່ໃຫຍ່ທີ່ສຸດໃນລາວ</p>
+        </div>
+      </div>
+      <div class="page-head-right">
+        <span class="page-head-chip">VIENTIANE CAPITAL, LAO PDR</span>
+      </div>
+    </header>
+
+    <div class="lihf-page-body contact-page-body">
+      <div class="contact-hero-split">
+        <div class="contact-hero-left">
+          <div class="contact-kicker">FANGLAO × LIHF 2027 · PARTNER WITH US</div>
+          <h3 class="contact-display-title">LET’S BUILD<br>TOGETHER <span class="hl" aria-hidden="true">↗</span></h3>
+          <p class="contact-lao-lead" lang="lo">ເປີດຮັບການຮ່ວມມືສະໜັບສະໜູນແບຣນ, ພື້ນທີ່ບູທກິດຈະກຳ ແລະ ການສ້າງປະສົບການພິເສດໃນງານ LIHF 2027 ທີ່ ຕະຫຼາດຂວາດິນ.</p>
+        </div>
+        <div class="contact-hero-actions">
+          <a class="contact-btn-primary" href="mailto:contact@fanglaostudio.com">
+            <span>SEND PARTNERSHIP INQUIRY</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <div class="contact-pdf-row">
+            <button type="button" class="contact-btn-pdf" onclick="window.exportLihfPdf && window.exportLihfPdf('presentation')">
+              <span>📊 EXPORT PRESENTATION PDF</span>
+              <small>ສະໄລ້ 16:9 ຕົງກັບໜ້າເວັບ</small>
+            </button>
+            <button type="button" class="contact-btn-pdf contact-btn-pdf-doc" onclick="window.exportLihfPdf && window.exportLihfPdf('document')">
+              <span>📄 EXPORT FULL DOCUMENT PDF</span>
+              <small>ເອກະສານ A4 ລາຍລະອຽດຄົບ</small>
+            </button>
+          </div>
+        </div>
+      </div>
+
       <div class="fl-contact-grid">
-<div class="fl-contact-item">
-        <span class="fl-contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5h10v16M14 10h6v11M2 21h20M7 9h4M7 13h4M7 17h4M17 14h1M17 18h1"/></svg></span>
-        <span class="fl-contact-label">ORGANIZATION • ອົງກອນ</span>
-        <span class="fl-contact-value">Fanglao Dance Studio / LIHF Committee</span>
-        <span class="fl-contact-sub">ຟັງລາວ ແດນສ໌ ສະຕູດິໂອ / ຄະນະກຳມະການ LIHF</span>
+        <div class="fl-contact-item">
+          <span class="fl-contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5h10v16M14 10h6v11M2 21h20M7 9h4M7 13h4M7 17h4M17 14h1M17 18h1"/></svg></span>
+          <span class="fl-contact-label">ORGANIZATION • ອົງກອນ</span>
+          <span class="fl-contact-value">Fanglao Dance Studio / LIHF Committee</span>
+        </div>
+        <a class="fl-contact-item" href="mailto:contact@fanglaostudio.com">
+          <span class="fl-contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></span>
+          <span class="fl-contact-label">EMAIL • ອີເມວ</span>
+          <span class="fl-contact-value">contact@fanglaostudio.com</span>
+        </a>
+        <a class="fl-contact-item" href="https://www.fanglaostudio.com" target="_blank" rel="noopener">
+          <span class="fl-contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg></span>
+          <span class="fl-contact-label">WEBSITE • ເວັບໄຊ</span>
+          <span class="fl-contact-value">www.fanglaostudio.com</span>
+        </a>
+        <a class="fl-contact-item" href="https://www.facebook.com/2180227848974630/" target="_blank" rel="noopener">
+          <span class="fl-contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-4M9 14l6 4"/></svg></span>
+          <span class="fl-contact-label">SOCIAL • ໂຊຊຽວ</span>
+          <span class="fl-contact-value">@fanglaostudio</span>
+        </a>
+        <div class="fl-contact-item">
+          <span class="fl-contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <span class="fl-contact-label">LOCATION • ທີ່ຕັ້ງ</span>
+          <span class="fl-contact-value">Khua Din Market · Vientiane, Lao PDR</span>
+        </div>
       </div>
-<a class="fl-contact-item" href="mailto:contact@fanglaostudio.com">
-        <span class="fl-contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></span>
-        <span class="fl-contact-label">EMAIL • ອີເມວ</span>
-        <span class="fl-contact-value">contact@fanglaostudio.com</span>
-        <span class="fl-contact-sub">ຕິດຕໍ່ພົວພັນໂດຍກົງ</span>
-      </a>
-<a class="fl-contact-item" href="https://www.fanglaostudio.com" target="_blank" rel="noopener">
-        <span class="fl-contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg></span>
-        <span class="fl-contact-label">WEBSITE • ເວັບໄຊ</span>
-        <span class="fl-contact-value">www.fanglaostudio.com</span>
-        <span class="fl-contact-sub">ຂໍ້ມູນອົງກອນທາງການ</span>
-      </a>
-<a class="fl-contact-item" href="https://www.facebook.com/2180227848974630/" target="_blank" rel="noopener">
-        <span class="fl-contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-4M9 14l6 4"/></svg></span>
-        <span class="fl-contact-label">SOCIAL • ໂຊຊຽວ</span>
-        <span class="fl-contact-value">@fanglaostudio</span>
-        <span class="fl-contact-sub">FB / IG / TikTok · ຜົນງານ &amp; ຂ່າວສານ</span>
-      </a>
-<div class="fl-contact-item">
-        <span class="fl-contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
-        <span class="fl-contact-label">LOCATION • ທີ່ຕັ້ງ</span>
-        <span class="fl-contact-value">Vientiane Capital, Lao PDR</span>
-        <span class="fl-contact-sub">ນະຄອນຫຼວງວຽງຈັນ, ສປປ ລາວ</span>
-      </div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<footer class="festival-footer">
-  <div class="ft-logo-wrap" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.8rem; margin-bottom:1.5rem;">
-    <img src="assets/lihf-footer-2027-monochrome.svg" alt="LIHF 2027 Official Badge" style="height:85px; width:auto; filter:grayscale(1); transition:transform 0.3s ease;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'">
-    <div style="font-family:var(--ff-a); font-size:0.88rem; font-weight:700; letter-spacing:0.25em; color:var(--gold); text-transform:uppercase; text-align:center;">
-      LAO INTERNATIONAL HIPHOP FESTIVAL 2027
-    </div>
-    <div style="font-family:'Noto Sans Lao', var(--ff-b), sans-serif; font-size:0.82rem; font-weight:700; color:rgba(255,255,255,0.85); letter-spacing:0.04em; text-align:center;">
-      ເທສະການຮິບຮອບສາກົນລາວ 2027 • ວຽງຈັນ, ສປປ ລາວ
-    </div>
-  </div>
-  <p class="ft-copy">
-    © 2027 Lao International HipHop Festival &nbsp;•&nbsp; Presented by Fanglao Dance Studio &nbsp;•&nbsp; Vientiane, Lao PDR<br>
-    <span style="font-family:'Noto Sans Lao', var(--ff-b), sans-serif; color:rgba(255,255,255,0.7); font-size:0.82rem;">ເທສະການຮິບຮອບສາກົນລາວ 2027 &nbsp;•&nbsp; ຈັດຕັ້ງໂດຍ ຟັງລາວ ແດນສ໌ ສະຕູດິໂອ &nbsp;•&nbsp; ນະຄອນຫຼວງວຽງຈັນ, ສປປ ລາວ</span><br>
-    One Culture • One Movement • One Region
-  </p>
-</footer>
+      <footer class="festival-footer contact-integrated-footer">
+        <div class="ft-inline-left">
+          <img src="assets/lihf-footer-2027-monochrome.svg" alt="LIHF 2027 Official Badge" class="ft-inline-logo">
+          <div>
+            <strong>LAO INTERNATIONAL HIP-HOP FESTIVAL 2027</strong>
+            <span>ເທສະການຮິບຮອບສາກົນລາວ 2027 • ຈັດຕັ້ງໂດຍ Fanglao Dance Studio • ວຽງຈັນ, ສປປ ລາວ</span>
+          </div>
+        </div>
+        <div class="ft-inline-right">One Culture • One Movement • One Region</div>
+      </footer>
+    </div><!-- /contact-page-body -->
+  </div><!-- /lihf-page-shell -->
+</section><!-- /contact -->
 
 <script>
 
@@ -26250,6 +25895,7 @@ const blueprintPointsData = {
   }
 };
 
+window.lihfBlueprintPoints = blueprintPointsData;
 window.currentSelectedBlueprintPoint = 'stage';
 
 window.setStageViewMode = function(mode) {
@@ -27919,6 +27565,7 @@ function replayLogoIntro(){
     },
 
   ];
+  window.lihfActivities = activitiesData;
 
   let currentActivityIndex = 0;
   const modal = document.getElementById('activity-detail-modal');
@@ -28320,6 +27967,11 @@ function replayLogoIntro(){
 
     <div class="present-hud-sep"></div>
 
+    <!-- Export PDF Quick Button in Presentation HUD -->
+    <button type="button" class="present-hud-icon-btn" id="present-pdf-btn" onclick="window.openPdfExportModal && window.openPdfExportModal()" title="Export PDF" aria-label="Export PDF">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    </button>
+
     <!-- Fullscreen Toggle Icon -->
     <button type="button" class="present-hud-icon-btn" id="present-fs-btn" title="Toggle Fullscreen (F)" aria-label="Toggle Fullscreen">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -28339,7 +27991,7 @@ function replayLogoIntro(){
   <!-- Quick Jump Dropdown Menu -->
   <div class="present-jump-menu" id="present-jump-menu">
     <div class="present-jump-header">
-      <span>PRESENTATION SLIDES (9)</span>
+      <span>PRESENTATION SLIDES (11)</span>
       <span class="present-jump-hint">Press Esc to exit</span>
     </div>
     <div class="present-jump-list" id="present-jump-list"></div>
@@ -28353,15 +28005,17 @@ function replayLogoIntro(){
    ═════════════════════════════════════════════════════════════════════ */
 (function initPresentationDeckSystem() {
   const presentationSlides = [
-    { id: 'hero', target: '#hero', num: '01', title: 'Festival Launch & Vision' },
-    { id: 'about', target: '#about', num: '02', title: 'Co-Founder & Youth Market' },
-    { id: 'battles', target: '#battles', num: '03', title: '8 Culture Pillars & Battles' },
-    { id: 'marketing', target: '#marketing', num: '04', title: '360° Marketing Architecture' },
-    { id: 'venue', target: '#venue', num: '05', title: 'Event Floorplan & Activation Zones' },
-    { id: 'packages', target: '#packages', num: '06', title: 'Sponsorship ROI Packages' },
-    { id: 'overview', target: '#overview', num: '07', title: '360° Bento Executive Brief' },
-    { id: 'organizer', target: '#organizer', num: '08', title: 'Fanglao Track Record' },
-    { id: 'contact', target: '#contact', num: '09', title: 'Let’s Build Together & Contact' }
+    { id: 'hero', target: '#hero', num: '00', title: 'Cover — LIHF 2027' },
+    { id: 'about', target: '#about', num: '01', title: 'About LIHF 2027' },
+    { id: 'regional', target: '#regional', num: '02', title: 'Regional & Audience' },
+    { id: 'battles', target: '#battles', num: '03', title: 'Activities & Battles' },
+    { id: 'guests', target: '#guests', num: '04', title: 'Guests & Artists' },
+    { id: 'marketing', target: '#marketing', num: '05', title: 'Marketing Plan' },
+    { id: 'venue', target: '#venue', num: '06', title: 'Event Floorplan' },
+    { id: 'packages', target: '#packages', num: '07', title: 'Sponsorship Packages' },
+    { id: 'overview', target: '#overview', num: '08', title: 'Executive Overview' },
+    { id: 'organizer', target: '#organizer', num: '09', title: 'Official Organizer' },
+    { id: 'contact', target: '#contact', num: '10', title: 'Contact & Partnership' }
   ];
 
   let currentSlideIndex = 0;
@@ -28477,7 +28131,7 @@ function replayLogoIntro(){
 
   function updateHUD() {
     const s = presentationSlides[currentSlideIndex];
-    if (slideNumEl) slideNumEl.innerText = `SLIDE ${s.num} / 09`;
+    if (slideNumEl) slideNumEl.innerText = `SLIDE ${s.num} / 10`;
     if (slideTitleEl) slideTitleEl.innerText = s.title;
 
     const progressPct = ((currentSlideIndex + 1) / presentationSlides.length) * 100;
@@ -28946,6 +28600,7 @@ function replayLogoIntro(){
 (function() {
   const guestsData = [{"id": "kaku", "name": "KAKU", "category": "breaking", "cat_label": "Breaking 2v2 Judge", "cat_tag": "BREAKING", "country": "Japan", "flag": "🇯🇵", "img": "assets/guests/kaku_japan.jpg", "highlights_en": "MORTAL COMBAT • 2x Red Bull BC One", "highlights_lao": "ບີບອຍລະດັບຕຳນານ MORTAL COMBAT ຍີ່ປຸ່ນ", "desc_en": "Japanese B-Boy from MORTAL COMBAT. The crew's official history records two selections to represent Japan at Red Bull BC One. Known worldwide for signature high-speed headspins and battle gravity.", "desc_lao": "ບີບອຍລະດັບຕຳນານຈາກທີມ MORTAL COMBAT ປະເທດຍີ່ປຸ່ນ ຜູ້ສ້າງປະຫວັດສາດໄດ້ຮັບເລືອກເປັນຕົວແທນປະເທດໃນ Red Bull BC One ເຖິງ 2 ຄັ້ງ. ມີຊື່ສຽງລະດັບໂລກດ້ວຍທ່າ Headspin ຄວາມໄວສູງ ແລະ ການຄອງເວທີສຸດດຸເດືອດ."}, {"id": "dyzee", "name": "DYZEE", "category": "breaking", "cat_label": "Breaking 2v2 Judge & Educator", "cat_tag": "BREAKING", "country": "Canada", "flag": "🇨🇦", "img": "assets/guests/dyzee_canada.jpg", "highlights_en": "Supernaturalz • Creator of OUR System", "highlights_lao": "ຜູ້ສ້າງລະບົບຕັດສິນມາດຕະຖານສາກົນ OUR System", "desc_en": "Karl 'Dyzee' Alba is a world-renowned breaking pioneer, judge, and educator associated with Supernaturalz and 7 Commandoz. He created the OUR judging system utilized in major international championships worldwide.", "desc_lao": "Karl 'Dyzee' Alba ນັກເຕັ້ນ ແລະ ອາຈານສອນ Breaking ລະດັບໂລກ ຈາກທີມ Supernaturalz ແລະ 7 Commandoz. ເປັນຜູ້ຄິດຄົ້ນລະບົບຕັດສິນ OUR Judging System ທີ່ໄດ້ຮັບການຍອມຮັບໃນການແຂ່ງຂັນລະດັບສາກົນທົ່ວໂລກ."}, {"id": "kin", "name": "KIN", "category": "breaking", "cat_label": "Breaking 2v2 Judge", "cat_tag": "BREAKING", "country": "China", "flag": "🇨🇳", "img": "assets/guests/kin_china.jpg", "highlights_en": "Chinese Breaking Champion & Master Judge", "highlights_lao": "ຕົວແທນກຳມະການ Breaking ລະດັບປະເທດ ສປ ຈີນ", "desc_en": "Proposed Breaking judge representing China's elite competitive scene. Brings extensive experience in Asian national championships, power moves, and technical precision scoring.", "desc_lao": "ກຳມະການ Breaking ລະດັບແຖວໜ້າຈາກ ສປ ຈີນ ຜູ້ມີປະສົບການຕັດສິນການແຂ່ງຂັນໃຫຍ່ລະດັບພາກພື້ນອາຊີ ມີຄວາມຊ່ຽວຊານສູງທັງດ້ານ Power Moves ແລະ ຄວາມຖືກຕ້ອງຂອງເຕັກນິກ."}, {"id": "zuky", "name": "ZUKY", "category": "allstyle", "cat_label": "All Style 2v2 Judge", "cat_tag": "ALL STYLE", "country": "Vietnam", "flag": "🇻🇳", "img": "assets/guests/zuky_vietnam.png", "highlights_en": "Street Dance Icon & Choreographer Vietnam", "highlights_lao": "ນັກເຕັ້ນ ແລະ Choreographer ຊັ້ນນຳ ຫວຽດນາມ", "desc_en": "Proposed All Style judge representing Vietnam. A premier street dancer and choreographer with extensive battle achievements across HipHop freestyle and open-style categories.", "desc_lao": "ຕົວແທນກຳມະການ All Style ຈາກປະເທດຫວຽດນາມ. ນັກເຕັ້ນ ແລະ ຜູ້ອອກແບບທ່າເຕັ້ນຜູ້ສ້າງຊື່ສຽງໃນການແຂ່ງຂັນ Street Dance ຫຼາຍລາຍການໃຫຍ່ໃນພາກພື້ນອາຊຽນ."}, {"id": "ryan", "name": "RYAN LICUDAN", "category": "allstyle", "cat_label": "All Style 2v2 Judge", "cat_tag": "ALL STYLE", "country": "Philippines", "flag": "🇵🇭", "img": "assets/guests/ryan_philippines.jpg", "highlights_en": "Premier All-Style Battle Specialist", "highlights_lao": "ນັກເຕັ້ນ All Style Battle ແນວໜ້າ ຟີລິບປິນ", "desc_en": "Ryan 'Rye' Licudan is a standout street dancer representing the vibrant Philippine hip-hop movement, specializing in versatility, raw musicality, and stage charisma.", "desc_lao": "Ryan 'Rye' Licudan ນັກເຕັ້ນຜູ້ໂດດເດັ່ນຈາກຟີລິບປິນ ຜູ້ມີຄວາມສາມາດຫຼາກຫຼາຍໃນທຸກແນວເຕັ້ນ ເນັ້ນຄວາມຮູ້ສຶກທາງດົນຕີທີ່ເລິກເຊິ່ງ ແລະ ພະລັງການສະແດງສົດເທິງເວທີ."}, {"id": "stefanos", "name": "STEFANOS KOUKAS", "category": "allstyle", "cat_label": "All Style 2v2 Judge", "cat_tag": "ALL STYLE", "country": "Thailand", "flag": "🇹🇭", "img": "assets/guests/stefanos_thailand.png", "highlights_en": "Red Bull Dance Your Style Champion", "highlights_lao": "ແຊ້ມ Red Bull Dance Your Style ໄທ", "desc_en": "Popping master from Pattaya and official Red Bull Dance Your Style Thailand Champion. Celebrated for razor-sharp animation popping, musical control, and charismatic battle presence.", "desc_lao": "ອາຈານສອນ ແລະ ແຊ້ມ Red Bull Dance Your Style Thailand 2024 ຈາກພັດທະຍາ ປະເທດໄທ. ໂດດເດັ່ນດ້ວຍທັກສະ Popping ລະດັບປານີດ ການຄວບຄຸມກ້າມຊີ້ນ ແລະ ສະເໜ່ການຄອງເວທີ."}, {"id": "dj_zlex", "name": "DJ ZLEX", "category": "djmc", "cat_label": "DJ × MC Judge", "cat_tag": "DJ × MC", "country": "Thailand", "flag": "🇹🇭", "img": "assets/guests/dj_zlex_thailand.png", "highlights_en": "DJ LAB SIAM Head Instructor", "highlights_lao": "ອາຈານໃຫຍ່ DJ LAB SIAM ບາງກອກ", "desc_en": "Pro Thai DJ and master instructor listed by DJ LAB SIAM Bangkok. Veteran battle DJ specializing in technical vinyl scratching, beat juggling, and club crowd control.", "desc_lao": "ດີເຈ ແລະ ອາຈານສອນ Turntablism ລະດັບອາວຸໂສຈາກສະຖາບັນ DJ LAB SIAM ບາງກອກ. ຊ່ຽວຊານການ Scratch ແຜ່ນສຽງ, Beat Juggling ແລະ ການຄຸມຈັງຫວະຝູງຊົນໃນຄລັບ."}, {"id": "dj_elillgul", "name": "DJ ELILLGUL", "category": "djmc", "cat_label": "DJ × MC Judge", "cat_tag": "DJ × MC", "country": "USA", "flag": "🇺🇸", "img": "assets/guests/dj_elillgul_usa.png", "highlights_en": "International Scratch Specialist USA", "highlights_lao": "ດີເຈ & ນັກ Scratch ສາກົນ ຈາກ USA", "desc_en": "Proposed DJ x MC judge representing the United States. Brings authentic American turntablism culture, fast-cutting techniques, and battle DJ judging expertise.", "desc_lao": "ດີເຈ ແລະ ນັກຕັດຕໍ່ສຽງລະດັບສາກົນ ຕົວແທນຈາກສະຫະລັດອາເມຣິກາ ນຳເອົາວັດທະນະທຳ Turntablism ແທ້ໆ ເຕັກນິກການຕັດແຜ່ນໄວ ແລະ ມາດຕະຖານການຕັດສິນດີເຈສາກົນ."}, {"id": "dj_kiko", "name": "DJ KIKO", "category": "djmc", "cat_label": "DJ × MC Judge", "cat_tag": "DJ × MC", "country": "Philippines", "flag": "🇵🇭", "img": "assets/guests/dj_kiko_philippines.jpg", "highlights_en": "Veteran Battle DJ & Turntablist", "highlights_lao": "ດີເຈສາຍ Battle ຜູ້ມີປະສົບການສູງ ຟີລິບປິນ", "desc_en": "Veteran battle DJ representing the rich musical turntable movement of the Philippines. Extensive judging and performance credits across Southeast Asian club circuits.", "desc_lao": "ດີເຈສາຍແຂ່ງຂັນ ແລະ Turntablist ຜູ້ມີປະສົບການຍາວນານຈາກຟີລິບປິນ ຜ່ານເວທີການຕັດສິນ ແລະ ການສະແດງສົດໃນເທສະການດົນຕີທົ່ວພາກພື້ນອາຊີຕາເວັນອອກສ່ຽງໃຕ້."}, {"id": "mcbk", "name": "MCBK", "category": "rap", "cat_label": "Rap Battle Judge", "cat_tag": "RAP BATTLE", "country": "Laos", "flag": "🇱🇦", "img": "assets/guests/mcbk_laos.jpg", "highlights_en": "Lao Hip-Hop Pioneer & Lyricist", "highlights_lao": "ຜູ້ບຸກເບີກວົງການຮິບຮອບລາວແຖວໜ້າ", "desc_en": "Pioneering Lao hip-hop lyricist and cultural pillar. Connecting the raw roots of the Lao underground rap movement with national mainstream audiences.", "desc_lao": "ສິລະປິນແຣັບເປີຜູ້ບຸກເບີກວົງການຮິບຮອບລາວຍຸກທຳອິດ ແລະ ນັກແຕ່ງເພງຜູ້ສ້າງແຮງບັນດານໃຈໃຫ້ຄົນຮຸ່ນໃໝ່ ເຊື່ອມໂຍງວັດທະນະທຳ Rap Underground ເຂົ້າສູ່ກະແສຫຼັກ."}, {"id": "aleqs_log", "name": "ALEQS LOG", "category": "rap", "cat_label": "Rap Battle Judge", "cat_tag": "RAP BATTLE", "country": "Laos", "flag": "🇱🇦", "img": "assets/guests/aleqs_log_laos.png", "highlights_en": "Acclaimed Lao Rap Artist & Judge", "highlights_lao": "ສິລະປິນແຣັບເປີລາວ ແລະ ກຳມະການສາຍ Rhyme", "desc_en": "Acclaimed Lao rapper contributing sharp lyrical critique, rhythm dynamics, and authentic Vientiane street authenticity to the festival's Rap Battle jury.", "desc_lao": "ສິລະປິນແຣັບເປີຊັ້ນນຳຂອງລາວ ຜູ້ມີເອກະລັກດ້ານການຮ້ອຍລຽງຄຳ Rhyme ແລະ Flow ທີ່ຄົມຄາຍ ຮ່ວມເປັນກຳມະການຕັດສິນໃຫ້ຄວາມເຫັນທີ່ກົງໄປກົງມາ ແລະ ເລິກເຊິ່ງ."}, {"id": "ap", "name": "AP", "category": "rap", "cat_label": "Rap Battle Judge", "cat_tag": "RAP BATTLE", "country": "Laos", "flag": "🇱🇦", "img": "assets/guests/ap_laos.jpg", "highlights_en": "Lao Underground Rap Icon", "highlights_lao": "ໄອດໍ້ແຣັບເປີສາຍ Underground ຂອງລາວ", "desc_en": "Celebrated lyricist in the festival's Lao rap lineup. Known for freestyle battle delivery, wordplay complexity, and underground hip-hop credibility.", "desc_lao": "ນັກຮ້ອງແຣັບສາຍດົ້ນສົດ ແລະ ຄາລົມດວນ Cypher ຜູ້ໄດ້ຮັບຄວາມນັບຖືຢ່າງກວ້າງຂວາງໃນຊຸມຊົນຮິບຮອບລາວ ນຳເອົາມາດຕະຖານການແຂ່ງຂັນ Rap ທີ່ເຂັ້ມຂຸ້ນ."}, {"id": "pakorn", "name": "PAKORN", "category": "graffiti", "cat_label": "Invited Graffiti Artist", "cat_tag": "GRAFFITI", "country": "Thailand", "flag": "🇹🇭", "img": "assets/guests/pakorn_thailand.png", "highlights_en": "Street-Art Programme • Renowned Artist", "highlights_lao": "ສິລະປິນກຣາຟຟິຕີ້ແນວໜ້າ ໂຄງການ Street-Art", "desc_en": "Renowned Thai street and aerosol artist invited for the LIHF Street-Art Programme. Master of large-scale character murals, vibrant color gradients, and urban visual storytelling.", "desc_lao": "ສິລະປິນກຣາຟຟິຕີ້ ແລະ ພົ່ນສີລະດັບແນວໜ້າຂອງໄທ ໄດ້ຮັບເຊີນຮ່ວມໂຄງການ Street-Art ຂອງງານ LIHF 2027 ສ້າງສັນຜົນງານຮູບແຕ້ມຝາຜະໜັງຂະໜາດໃຫຍ່ ແລະ ສີສັນສົດໃສ."}, {"id": "hootive", "name": "HOOTIVE", "category": "graffiti", "cat_label": "Invited Graffiti Artist", "cat_tag": "GRAFFITI", "country": "Thailand", "flag": "🇹🇭", "img": "assets/guests/hootive_thailand.png", "highlights_en": "Featured Thai Urban Muralist", "highlights_lao": "ສິລະປິນພົ່ນສີ Street Art ໄທ", "desc_en": "Featured Thai graffiti artist invited for live festival canvas creation. Known for bold graphic outlines, dynamic typography, and street art live demonstrations.", "desc_lao": "ສິລະປິນ Street Art ຊາວໄທ ຜູ້ມີລາຍເສັ້ນຮູບແຕ້ມກຣາຟຟິກທີ່ໂດດເດັ່ນ ແລະ ຮ່ວມສາທິດການພົ່ນສີສົດເທິງຜ້າໃບຍັກ (Live Canvas Creation) ຕະຫຼອດເທສະການ."}, {"id": "bnk52", "name": "BNK52", "category": "graffiti", "cat_label": "Invited Graffiti Artist", "cat_tag": "GRAFFITI", "country": "Thailand", "flag": "🇹🇭", "img": "assets/guests/bnk52_thailand.png", "highlights_en": "Aerosol Graffiti Writer & Muralist", "highlights_lao": "ນັກຂຽນກຣາຟຟິຕີ້ສາຍ Wildstyle ຊາວໄທ", "desc_en": "Prolific Thai aerosol graffiti writer and muralist contributing raw urban letterforms, wildstyle lettering, and live spray techniques to the LIHF visual culture pillar.", "desc_lao": "ນັກຂຽນກຣາຟຟິຕີ້ສາຍ Wildstyle ຊາວໄທ ຜູ້ມີຄວາມຊ່ຽວຊານໃນການອອກແບບຕົວອັກສອນຕົວເມືອງ ແລະ ເຕັກນິກການໃຊ້ກະປ໋ອງສີພົ່ນຂັ້ນສູງ."}, {"id": "ao", "name": "AO", "category": "graffiti", "cat_label": "Invited Graffiti Artist", "cat_tag": "GRAFFITI", "country": "Thailand", "flag": "🇹🇭", "img": "assets/guests/ao_thailand.jpg", "highlights_en": "@phnom1of1 • Raw Urban Culture", "highlights_lao": "ສິລະປິນສາຍ Street ຈາກ @phnom1of1", "desc_en": "Urban artist associated with @phnom1of1, invited to demonstrate signature raw street art aesthetics, underground styling, and creative live mural execution.", "desc_lao": "ສິລະປິນສາຍ Street Art ຈາກກຸ່ມ @phnom1of1 ໄດ້ຮັບເຊີນຮ່ວມສະແດງການພົ່ນສີສົດ ແລະ ສ້າງສັນຜົນງານສິລະປະວັດທະນະທຳຖະໜົນໃນພື້ນທີ່ງານກາງແຈ້ງ."}];
   const guestsMap = {};
+  window.lihfGuests = guestsData;
   guestsData.forEach(g => { guestsMap[g.id] = g; });
 
   // ═══════════════════════════════════════════════════════════════════
@@ -29734,6 +29389,8 @@ function replayLogoIntro(){
 </div>
 
 <script src="site-polish.js" defer></script>
+<script src="page-controller.js" defer></script>
+<script src="pdf-export.js" defer></script>
 </body>
 </html>
 
