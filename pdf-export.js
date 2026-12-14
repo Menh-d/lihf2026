@@ -225,17 +225,17 @@
         emblem: absUrl('assets/lihf-master-logo-final.png?v=2027'),
         ribbonLogo: absUrl('assets/lihf-ribbon-logo-final.png'),
         navLogo: absUrl('assets/logo-nav-final.png'),
-        masterKv: absUrl('assets/lihf26_master_kv.png?v=2027'),
+        masterKv: absUrl('assets/lihf26_master_kv.png?v=20270123'),
         officialLogo: absUrl('assets/lihf_official_logo.png?v=2027'),
         pattern: absUrl('assets/pattern_element.png'),
         mascotMc: absUrl('assets/mascot/mascot_web_05.png'),
         mascotFront: absUrl('assets/mascot/mascot_01.png'),
-        fpAerial: absUrl('assets/floorplan_render_aerial.jpg?v=2027'),
-        fpEntrance: absUrl('assets/floorplan_render_entrance.jpg?v=2027'),
-        fpStage: absUrl('assets/floorplan_render_stage.jpg?v=2027'),
-        fpSeating: absUrl('assets/floorplan_render_seating.jpg?v=2027'),
+        fpAerial: absUrl('assets/floorplan_render_aerial.jpg?v=20270123'),
+        fpEntrance: absUrl('assets/floorplan_render_entrance.jpg?v=20270123'),
+        fpStage: absUrl('assets/floorplan_render_stage.jpg?v=20270123'),
+        fpSeating: absUrl('assets/floorplan_render_seating.jpg?v=20270123'),
         fpBeerlao: absUrl('assets/beerlao/venue_setup.jpg'),
-        fpBlueprint: absUrl('assets/event_map_layout.jpg'),
+        fpBlueprint: absUrl('assets/event_map_layout.jpg?v=20270123'),
         bentoHero: absUrl('assets/activities/act_concert.webp'),
         footerBadge: absUrl('assets/lihf-footer-2027-monochrome.svg')
       },
@@ -301,10 +301,10 @@
             <div class="cover-ribbons">
               <div class="rib rib-y">
                 <img src="${data.assets.ribbonLogo}" alt="">
-                <b>JANUARY 2027 · DATES TBC</b>
-                <span>THREE DAYS / ONE MOVEMENT</span>
+                <b>23–24 JANUARY 2027</b>
+                <span>TWO DAYS / ONE MOVEMENT</span>
                 <img src="${data.assets.ribbonLogo}" alt="">
-                <b>JANUARY 2027 · DATES TBC</b>
+                <b>23–24 JANUARY 2027</b>
               </div>
               <div class="rib rib-r">
                 <img src="${data.assets.ribbonLogo}" alt="">
@@ -320,14 +320,14 @@
                 <p>Nine years of bringing Breaking, Rap, DJing, Graffiti and community together across Southeast Asia.</p>
               </div>
               <div class="cover-date-box">
-                <div class="k-lbl">FESTIVAL UPDATE</div>
-                <strong>JANUARY 2027</strong>
-                <span>EXACT DATES TO BE ANNOUNCED · ມັງກອນ 2027 (ລໍຖ້າຢືນຢັນວັນທີ)</span>
+                <div class="k-lbl">FESTIVAL DATES</div>
+                <strong>23–24 JAN 2027</strong>
+                <span>SATURDAY – SUNDAY · 23–24 ມັງກອນ 2027 (2 ມື້ເຕັມ)</span>
               </div>
               <div class="cover-venue-box">
                 <div class="k-lbl">OFFICIAL VENUE</div>
                 <strong>KHUA DIN MARKET</strong>
-                <span>ຕະຫຼາດຂວາດິນ · 10,000+ SQM · VIENTIANE</span>
+                <span>ຕະຫຼາດຂວາດິນ · ZONE D-E (798 m²) · 24 BOOTHS</span>
               </div>
             </div>
             <div class="cover-kpis">
@@ -600,7 +600,7 @@
     if (has('floorplan')) {
       slides.push(`
         <section class="slide">
-          ${slideHeader('06A', 'EVENT <span class="hl">FLOORPLAN</span> &amp; 3D ZONES', 'ແຜນຜັງພື້ນທີ່ ຕະຫຼາດຂວາດິນ (Khua Din Market) • 10,000+ ຕາແມັດ &amp; 5 ໂຊນກິດຈະກຳ')}
+          ${slideHeader('06A', 'EVENT <span class="hl">FLOORPLAN</span> &amp; 3D ZONES', 'ແຜນຜັງພື້ນທີ່ ຕະຫຼາດຂວາດິນ (Khua Din Market · Zone D-E) • 798 m² &amp; 24 ບູທ (2×2m)')}
           <div class="s-body">
             <div class="fp-slide-layout">
               <div class="fp-zones-col">
@@ -613,10 +613,10 @@
                 `).join('')}
               </div>
               <div class="fp-renders-col">
-                <figure><img src="${data.assets.fpAerial}" alt="Aerial"><figcaption>MASTER GROUNDS · AERIAL VIEW</figcaption></figure>
-                <figure><img src="${data.assets.fpStage}" alt="Main Stage"><figcaption>THE APEX MAIN STAGE (12m × 7.3m)</figcaption></figure>
-                <figure><img src="${data.assets.fpEntrance}" alt="Entrance"><figcaption>RED ZONE ENTRANCE &amp; BAZAAR</figcaption></figure>
-                <figure><img src="${data.assets.fpBeerlao}" alt="Beerlao"><figcaption>BEERLAO GREEN ZONE</figcaption></figure>
+                <figure><img src="${data.assets.fpAerial}" alt="Aerial"><figcaption>ZONE D-E AERIAL 3D (798 m²)</figcaption></figure>
+                <figure><img src="${data.assets.fpStage}" alt="Main Stage"><figcaption>MAIN STAGE (9.4×6m) &amp; BATTLE ARENA</figcaption></figure>
+                <figure><img src="${data.assets.fpSeating}" alt="Booth Corridor"><figcaption>24-BOOTH STREET CORRIDOR (B01–B24)</figcaption></figure>
+                <figure><img src="${data.assets.fpEntrance}" alt="Entrance"><figcaption>ENTRANCE ARCH &amp; 2F SKYBRIDGE</figcaption></figure>
               </div>
             </div>
           </div>
@@ -625,7 +625,7 @@
 
       slides.push(`
         <section class="slide">
-          ${slideHeader('06B', 'ARCHITECTURAL <span class="hl">BLUEPRINT MAP</span>', 'ແຜນຜັງສະຖາປັດຕະຍະກຳ ຕະຫຼາດຂວາດິນ • 10 ຈຸດສຳຄັນ &amp; ມາດຕະຖານຄວາມປອດໄພ')}
+          ${slideHeader('06B', '2D BOOTH &amp; <span class="hl">ZONE BLUEPRINT</span>', 'ແຜນຜັງ 2D ຕະຫຼາດຂວາດິນ (70m × 11.4m = 798 m²) • ຜັງຈອງ 24 ບູທ (B01–B24) &amp; 8 ໂຊນຫຼັກ')}
           <div class="s-body">
             <div class="bp-slide-layout">
               <div class="bp-map-box">
@@ -712,11 +712,11 @@
               <div class="ov-tall">
                 <img src="${data.assets.bentoHero}" alt="Flagship">
                 <div class="ov-tall-body">
-                  <div class="ov-meta">JANUARY 2027 · DATES TBC · KHUA DIN MARKET</div>
+                  <div class="ov-meta">23–24 JANUARY 2027 · KHUA DIN MARKET · ZONE D-E</div>
                   <h3>LAO INTERNATIONAL HIP-HOP FESTIVAL 2027</h3>
                   <p>Uniting 10,000+ passionate attendees, Olympic-tier breakers from 10+ nations, live concert headliners, graffiti artists, and high-impact brand activations.</p>
                   <div class="ov-4">
-                    <div><b>3 DAYS</b><span>2 Epic Nights</span></div>
+                    <div><b>2 DAYS</b><span>23–24 Jan Nights</span></div>
                     <div><b>10,000+</b><span>Expected Fans</span></div>
                     <div><b>10+</b><span>ASEAN Nations</span></div>
                     <div><b>159M</b><span>LAK Prize Pool</span></div>
@@ -1226,8 +1226,8 @@
             <h1>LAO INTERNATIONAL<br>HIP-HOP FESTIVAL <span>2027</span></h1>
             <p class="lao doc-cover-la">ເທສະການຮິບຮອບສາກົນລາວ 2027 • ຂໍ້ສະເໜີໂຄງການ ແລະ ແພັກເກດຜູ້ສະໜັບສະໜູນສະບັບສົມບູນ</p>
             <div class="doc-cover-facts">
-              <div><small>FESTIVAL DATES</small><strong>January 2027 · Dates TBC</strong><span class="lao">ມັງກອນ 2027 · ລໍຖ້າຢືນຢັນວັນທີ</span></div>
-              <div><small>OFFICIAL VENUE</small><strong>Khua Din Market</strong><span class="lao">ຕະຫຼາດຂວາດິນ · 10,000+ ຕາແມັດ</span></div>
+              <div><small>FESTIVAL DATES</small><strong>23–24 January 2027</strong><span class="lao">23–24 ມັງກອນ 2027 (ເສົາ – ອາທິດ)</span></div>
+              <div><small>OFFICIAL VENUE</small><strong>Khua Din Market · Zone D-E</strong><span class="lao">ຕະຫຼາດຂວາດິນ · 798 m² (70×11.4m) · 24 ບູທ</span></div>
               <div><small>ORGANIZER</small><strong>Fanglao Dance Studio</strong><span class="lao">ຟັງລາວ ແດນສ໌ ສະຕູດິໂອ (Est. 2013)</span></div>
             </div>
           </div>
@@ -1500,18 +1500,18 @@
     if (has('floorplan')) {
       parts.push(`
         <section class="doc-chapter page-break">
-          <div class="ch-head"><span>06</span><div><h2>EVENT FLOORPLAN &amp; KHUA DIN MARKET MASTERPLAN</h2><p class="lao">ແຜນຜັງພື້ນທີ່ຈັດງານ ຕະຫຼາດຂວາດິນ (10,000+ ຕາແມັດ), 5 ໂຊນກິດຈະກຳ &amp; 10 ຈຸດ Blueprint</p></div></div>
+          <div class="ch-head"><span>06</span><div><h2>EVENT FLOORPLAN &amp; KHUA DIN MARKET ZONE D-E</h2><p class="lao">ແຜນຜັງພື້ນທີ່ຈັດງານ ຕະຫຼາດຂວາດິນ ໂຊນ D-E (798 m² · 70×11.4m), 24 ບູທ (B01–B24) &amp; 3D Night Street Block Party</p></div></div>
 
           <div class="doc-bp-hero avoid-break">
-            <img src="${data.assets.fpBlueprint}" alt="Official Architectural Event Map">
+            <img src="${data.assets.fpBlueprint}" alt="Official Khua Din Zone D-E 2D Architectural &amp; Booth Map">
             <div class="doc-bp-renders">
-              <img src="${data.assets.fpAerial}" alt="Aerial Render">
-              <img src="${data.assets.fpStage}" alt="Main Stage Render">
-              <img src="${data.assets.fpEntrance}" alt="Entrance Render">
+              <img src="${data.assets.fpAerial}" alt="Aerial 3D Render">
+              <img src="${data.assets.fpStage}" alt="Main Stage &amp; Battle Arena Render">
+              <img src="${data.assets.fpSeating}" alt="24-Booth Street Corridor Render">
             </div>
           </div>
 
-          <h3 class="sub-h3">6.1 Five Primary Activation Zones</h3>
+          <h3 class="sub-h3">6.1 Khua Din Zone D-E Spatial Zones &amp; Booth Allocation (B01–B24)</h3>
           <div class="doc-stack">
             ${data.venueZones.map((z) => `
               <article class="doc-card avoid-break">
@@ -1524,7 +1524,7 @@
             `).join('')}
           </div>
 
-          <h3 class="sub-h3">6.2 10-Point Architectural Blueprint Directory</h3>
+          <h3 class="sub-h3">6.2 Zone D-E Architectural Points &amp; 24-Booth Zoning Directory</h3>
           <table class="doc-table">
             <thead><tr><th>#</th><th>Point / Zone</th><th>Location</th><th>Lao Description &amp; Technical Specs</th></tr></thead>
             <tbody>
@@ -1596,7 +1596,7 @@
         <section class="doc-chapter avoid-break">
           <div class="ch-head"><span>08</span><div><h2>360° EXECUTIVE OVERVIEW</h2><p class="lao">ສະຫຼຸບພາບລວມເທສະການ LIHF 2027 ໃນມຸມມອງຜູ້ບໍລິຫານ</p></div></div>
           <div class="doc-grid-4">
-            <div class="doc-kpi-card"><span class="dk-num">3 Days</span><strong>Festival Duration</strong><p>2 Epic Nights • Jan 2027 (Dates TBC)</p></div>
+            <div class="doc-kpi-card"><span class="dk-num">2 Days</span><strong>Festival Duration</strong><p>23–24 January 2027 (Sat–Sun)</p></div>
             <div class="doc-kpi-card"><span class="dk-num">10,000+</span><strong>On-Ground Fans</strong><p>78% Gen-Z &amp; Young Urbanites (16–28)</p></div>
             <div class="doc-kpi-card"><span class="dk-num">10M+</span><strong>Media Reach</strong><p>4K Livestreams, TikTok, Reels &amp; PR</p></div>
             <div class="doc-kpi-card"><span class="dk-num">159M LAK</span><strong>Prize Purse</strong><p>8 Olympic &amp; Street Culture Pillars</p></div>

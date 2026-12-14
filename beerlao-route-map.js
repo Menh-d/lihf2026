@@ -60,7 +60,7 @@
     const marker = make('span', 'beer-pin-marker', i === 4 ? '★' : '0' + (i + 1));
     marker.setAttribute('aria-hidden', 'true');
     const label = make('span', 'beer-pin-label');
-    label.append(make('span', 'beer-pin-week', i === 4 ? 'JAN 2027 · DATE TBC' : 'WEEK 0' + (i + 1)));
+    label.append(make('span', 'beer-pin-week', i === 4 ? '23–24 JAN 2027' : 'WEEK 0' + (i + 1)));
     label.append(make('strong', '', i === 4 ? 'KHUA DIN MARKET' : names[i]));
     pin.append(marker, label);pinGroup.append(pin);
     return pin;
@@ -121,7 +121,7 @@
     {file:'go-dunk.jpg',name:'Go Dunk',source:'https://wanderlog.com/place/details/1461974/go-dunk',credit:'Wanderlog · Go Dunk gallery'},
     {file:'baron.jpg',name:'Baron Vientiane',source:'https://restaurantguru.com/Baron-Vientiane-Vientiane',credit:'Restaurant Guru · Baron gallery'},
     {file:'mahasan.jpg',name:'Mahasan Music & Bar',source:'https://restaurantguru.com/ຮ້ານ-ມະຫາສານ-Mahasan-Music-and-Bar-Vientiane',credit:'Restaurant Guru · Mahasan gallery'},
-    {file:'khua-din-market.jpg?v=2027',name:'Khua Din Market (ຕະຫຼາດຂວາດິນ)',source:'index.html#venue',credit:'LIHF 2027 · Final Stage concept at Khua Din Market'}
+    {file:'khua-din-market.jpg?v=20270123',name:'Khua Din Market · Zone D-E (ຕະຫຼາດຂວາດິນ)',source:'index.html#venue',credit:'LIHF 2027 · 23–24 Jan 2027 Main Stage at Khua Din Market Zone D-E'}
   ];
   const photo=make('figure','beer-route-photo');
   const photoButton=make('button','beer-venue-photo-open');photoButton.type='button';
