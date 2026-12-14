@@ -2339,61 +2339,64 @@ nav { height: 60px !important; padding: 0 !important; }
 }
 
 /* Block 1 (Default Master Aerial) */
-.fp-images-col .img-block:nth-of-type(1) {
+.fp-images-col .img-block[data-slide="master"] {
   z-index: 10;
 }
-.fp-images-col .img-block:nth-of-type(1) .img-wrapper {
+.fp-images-col .img-block[data-slide="master"] .img-wrapper {
   transform-origin: 50% 50%;
   transition: opacity 0.4s ease, scale 0.5s ease;
 }
 
-/* Default state when NO details is open: block 1 is active */
-.fp-gallery-viewer:not(:has([open])) .fp-images-col .img-block:first-of-type .img-wrapper {
+/* Default state when NO details is open: master aerial block is active */
+.fp-gallery-viewer:not(:has([open])) .fp-images-col .img-block[data-slide="master"] .img-wrapper {
   opacity: 1;
   scale: 1;
 }
 
-/* When ANY details is open, block 1 scales out */
-.fp-gallery-viewer:has([open]) .fp-images-col .img-block:first-of-type .img-wrapper {
+/* When ANY details is open, master aerial block scales out */
+.fp-gallery-viewer:has([open]) .fp-images-col .img-block[data-slide="master"] .img-wrapper {
   scale: 1.05;
   opacity: 0;
   pointer-events: none;
 }
 
-/* Active states for details 1..5 matching blocks 2..6 */
-.fp-gallery-viewer:has(.fp-details-item:nth-of-type(1)[open]) .fp-images-col .img-block:nth-of-type(2),
-.fp-gallery-viewer:has(.fp-details-item:nth-of-type(2)[open]) .fp-images-col .img-block:nth-of-type(3),
-.fp-gallery-viewer:has(.fp-details-item:nth-of-type(3)[open]) .fp-images-col .img-block:nth-of-type(4),
-.fp-gallery-viewer:has(.fp-details-item:nth-of-type(4)[open]) .fp-images-col .img-block:nth-of-type(5),
-.fp-gallery-viewer:has(.fp-details-item:nth-of-type(5)[open]) .fp-images-col .img-block:nth-of-type(6) {
-  z-index: 5;
+/* Active states for details 1..5 matching data-slide="0".."3" & "blueprint" */
+.fp-gallery-viewer:has(.fp-details-item:nth-of-type(1)[open]) .fp-images-col .img-block[data-slide="0"],
+.fp-gallery-viewer:has(.fp-details-item:nth-of-type(2)[open]) .fp-images-col .img-block[data-slide="1"],
+.fp-gallery-viewer:has(.fp-details-item:nth-of-type(3)[open]) .fp-images-col .img-block[data-slide="2"],
+.fp-gallery-viewer:has(.fp-details-item:nth-of-type(4)[open]) .fp-images-col .img-block[data-slide="3"],
+.fp-gallery-viewer:has(.fp-details-item:nth-of-type(5)[open]) .fp-images-col .img-block[data-slide="blueprint"] {
+  z-index: 12;
+  pointer-events: auto;
 }
 
-.fp-gallery-viewer:has(.fp-details-item:nth-of-type(1)[open]) .fp-images-col .img-block:nth-of-type(2) .img-wrapper,
-.fp-gallery-viewer:has(.fp-details-item:nth-of-type(2)[open]) .fp-images-col .img-block:nth-of-type(3) .img-wrapper,
-.fp-gallery-viewer:has(.fp-details-item:nth-of-type(3)[open]) .fp-images-col .img-block:nth-of-type(4) .img-wrapper,
-.fp-gallery-viewer:has(.fp-details-item:nth-of-type(4)[open]) .fp-images-col .img-block:nth-of-type(5) .img-wrapper,
-.fp-gallery-viewer:has(.fp-details-item:nth-of-type(5)[open]) .fp-images-col .img-block:nth-of-type(6) .img-wrapper {
+.fp-gallery-viewer:has(.fp-details-item:nth-of-type(1)[open]) .fp-images-col .img-block[data-slide="0"] .img-wrapper,
+.fp-gallery-viewer:has(.fp-details-item:nth-of-type(2)[open]) .fp-images-col .img-block[data-slide="1"] .img-wrapper,
+.fp-gallery-viewer:has(.fp-details-item:nth-of-type(3)[open]) .fp-images-col .img-block[data-slide="2"] .img-wrapper,
+.fp-gallery-viewer:has(.fp-details-item:nth-of-type(4)[open]) .fp-images-col .img-block[data-slide="3"] .img-wrapper,
+.fp-gallery-viewer:has(.fp-details-item:nth-of-type(5)[open]) .fp-images-col .img-block[data-slide="blueprint"] .img-wrapper {
   opacity: 1;
   scale: 1;
+  pointer-events: auto;
 }
 
-/* Non-active states for blocks 2..6 */
-.fp-gallery-viewer:not(:has(.fp-details-item:nth-of-type(1)[open])) .fp-images-col .img-block:nth-of-type(2) .img-wrapper,
-.fp-gallery-viewer:not(:has(.fp-details-item:nth-of-type(2)[open])) .fp-images-col .img-block:nth-of-type(3) .img-wrapper,
-.fp-gallery-viewer:not(:has(.fp-details-item:nth-of-type(3)[open])) .fp-images-col .img-block:nth-of-type(4) .img-wrapper,
-.fp-gallery-viewer:not(:has(.fp-details-item:nth-of-type(4)[open])) .fp-images-col .img-block:nth-of-type(5) .img-wrapper,
-.fp-gallery-viewer:not(:has(.fp-details-item:nth-of-type(5)[open])) .fp-images-col .img-block:nth-of-type(6) .img-wrapper {
+/* Non-active states for blocks 0..3 & blueprint */
+.fp-gallery-viewer:not(:has(.fp-details-item:nth-of-type(1)[open])) .fp-images-col .img-block[data-slide="0"] .img-wrapper,
+.fp-gallery-viewer:not(:has(.fp-details-item:nth-of-type(2)[open])) .fp-images-col .img-block[data-slide="1"] .img-wrapper,
+.fp-gallery-viewer:not(:has(.fp-details-item:nth-of-type(3)[open])) .fp-images-col .img-block[data-slide="2"] .img-wrapper,
+.fp-gallery-viewer:not(:has(.fp-details-item:nth-of-type(4)[open])) .fp-images-col .img-block[data-slide="3"] .img-wrapper,
+.fp-gallery-viewer:not(:has(.fp-details-item:nth-of-type(5)[open])) .fp-images-col .img-block[data-slide="blueprint"] .img-wrapper {
   opacity: 0;
   scale: 1.05;
+  pointer-events: none;
 }
 
 /* Embedded Blueprint Stage View Mode Overrides */
-.fp-gallery-viewer[data-stage-view="blueprint"] .fp-images-col .img-block:nth-of-type(6) {
+.fp-gallery-viewer[data-stage-view="blueprint"] .fp-images-col .img-block[data-slide="blueprint"] {
   z-index: 25 !important;
   pointer-events: auto !important;
 }
-.fp-gallery-viewer[data-stage-view="blueprint"] .fp-images-col .img-block:nth-of-type(6) .img-wrapper {
+.fp-gallery-viewer[data-stage-view="blueprint"] .fp-images-col .img-block[data-slide="blueprint"] .img-wrapper {
   opacity: 1 !important;
   scale: 1 !important;
   pointer-events: auto !important;
@@ -2402,11 +2405,11 @@ nav { height: 60px !important; padding: 0 !important; }
   opacity: 0 !important;
   pointer-events: none !important;
 }
-.fp-gallery-viewer[data-stage-view="blueprint"] .fp-images-col .img-block:not(:nth-of-type(6)) .img-wrapper {
+.fp-gallery-viewer[data-stage-view="blueprint"] .fp-images-col .img-block:not([data-slide="blueprint"]) .img-wrapper {
   opacity: 0 !important;
   pointer-events: none !important;
 }
-.fp-gallery-viewer[data-stage-view="render"] .fp-images-col .img-block:nth-of-type(6) .img-wrapper {
+.fp-gallery-viewer[data-stage-view="render"] .fp-images-col .img-block[data-slide="blueprint"] .img-wrapper {
   opacity: 0 !important;
   pointer-events: none !important;
 }
@@ -23756,7 +23759,7 @@ html{scrollbar-gutter:stable}
       </div>
 
       <!-- Block 1: Master Grounds 3D Aerial (Default State) -->
-      <div class="img-block">
+      <div class="img-block" data-slide="master">
         <div class="img-wrapper">
           <img src="assets/floorplan_render_aerial.jpg?v=20270123" alt="LIHF 2027 Khua Din Market Zone D-E Aerial 3D Night Street Block Party Masterplan" loading="lazy" />
         </div>
@@ -23768,28 +23771,28 @@ html{scrollbar-gutter:stable}
       </div>
 
       <!-- Block 2: 01 Main Stage & Battle Arena -->
-      <div class="img-block">
+      <div class="img-block" data-slide="0">
         <div class="img-wrapper">
           <img src="assets/floorplan_render_stage.jpg?v=20270123" alt="01. Khua Din Zone D-E Main Stage &amp; Battle Arena 3D Night Render" loading="lazy" />
         </div>
       </div>
 
       <!-- Block 3: 02 Booth Street Corridor (B01–B24) -->
-      <div class="img-block">
+      <div class="img-block" data-slide="1">
         <div class="img-wrapper">
           <img src="assets/floorplan_render_seating.jpg?v=20270123" alt="02. Khua Din Zone D-E 2x2m Booth Corridor 3D Night Render" loading="lazy" />
         </div>
       </div>
 
       <!-- Block 4: 03 Entrance Arch & 2F Skybridge -->
-      <div class="img-block">
+      <div class="img-block" data-slide="2">
         <div class="img-wrapper">
           <img src="assets/floorplan_render_entrance.jpg?v=20270123" alt="03. Khua Din Zone D-E Entrance Arch &amp; Skybridge 3D Night Render" loading="lazy" />
         </div>
       </div>
 
       <!-- Block 5: 04 Backstage VIP & Beerlao Nightlife Hub -->
-      <div class="img-block">
+      <div class="img-block" data-slide="3">
         <div class="img-wrapper">
           <img src="assets/beerlao/venue_setup.jpg" alt="04. Backstage VIP &amp; Beerlao Green Nightlife Partner Hub" loading="lazy" style="object-fit:cover; background:#08080c;" />
           <div class="fp-pending-overlay" style="background:linear-gradient(180deg, transparent 45%, rgba(2,13,5,0.95) 100%);">
@@ -23804,7 +23807,7 @@ html{scrollbar-gutter:stable}
       </div>
 
       <!-- Block 6: Interactive 2D Khua Din Zone D-E Floorplan & Booth Booking Engine (B01–B24) -->
-      <div class="img-block fp-blueprint-block" id="fp-blueprint-stage-block">
+      <div class="img-block fp-blueprint-block" data-slide="blueprint" id="fp-blueprint-stage-block">
         <div class="img-wrapper fp-blueprint-stage-wrapper">
 
           <!-- Top Floating Filter Bar -->

@@ -1336,37 +1336,55 @@ body {
 #venue.lihf-page .fp-summary {
   padding: 10px 12px !important;
 }
+#venue.lihf-page .fp-details-item[open] .fp-summary {
+  padding: 0 !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+#venue.lihf-page .fp-details-item[open]::details-content {
+  opacity: 1 !important;
+  transition: none !important;
+  margin-top: 0 !important;
+}
 #venue.lihf-page .fp-card-inner {
   padding: 10px 12px !important;
+  color: #111827 !important;
 }
 #venue.lihf-page .fp-card-desc-en,
 #venue.lihf-page .fp-card-desc-lao {
   font-size: 11px !important;
   line-height: 1.45 !important;
+  color: #374151 !important;
+}
+#venue.lihf-page .fp-gallery-viewer[data-stage-view="blueprint"] [data-action] {
+  display: none !important;
 }
 #venue.lihf-page .fp-bp-stage-topbar {
-  top: 0.7rem !important;
+  top: 0.65rem !important;
   left: 0.85rem !important;
-  max-width: calc(100% - 265px) !important;
+  max-width: calc(100% - 315px) !important;
   gap: 6px !important;
+  padding: 4px 6px !important;
 }
 #venue.lihf-page .fp-stage-view-switcher {
-  top: 0.7rem !important;
+  top: 0.65rem !important;
   right: 0.85rem !important;
 }
 #venue.lihf-page .fp-bp-canvas-container {
-  padding: 3.2rem 0.9rem 6.9rem !important;
+  padding: 3.3rem 0.9rem 6.9rem !important;
 }
 #venue.lihf-page .fp-bp-canvas {
   max-width: 100% !important;
   aspect-ratio: 1200 / 430 !important;
 }
 #venue.lihf-page .fp-bp-hud {
-  bottom: 0.7rem !important;
+  bottom: 0.65rem !important;
   left: 0.85rem !important;
   right: 0.85rem !important;
   padding: 0.65rem 1rem !important;
-  border-radius: 12px !important;
+  border-radius: 0 !important;
+  border: 1px solid #d4d4d0 !important;
   gap: 1rem !important;
 }
 #venue.lihf-page .fp-bp-hud-title {
@@ -1376,6 +1394,19 @@ body {
 #venue.lihf-page .fp-bp-hud-lao {
   font-size: 0.74rem !important;
   margin: 0 0 4px !important;
+}
+#venue.festival-section.lihf-page .fp-bp-hud .fp-bp-status-open {
+  background: #065f46 !important;
+  border: 1px solid #10b981 !important;
+  color: #ffffff !important;
+}
+#venue.festival-section.lihf-page .fp-bp-hud .fp-bp-btn-action.fp-bp-booth-cta {
+  background: #e31e24 !important;
+  border-color: #e31e24 !important;
+  color: #ffffff !important;
+}
+#venue.festival-section.lihf-page .fp-bp-hud .fp-bp-btn-action.fp-bp-booth-cta span {
+  color: #ffffff !important;
 }
 .kd-svg-map {
   width: 100%;
