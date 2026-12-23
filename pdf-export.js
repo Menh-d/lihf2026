@@ -739,7 +739,7 @@
                 <span class="ov-badge">159M LAK POOL</span>
                 <h4>8 Main Culture Pillars</h4>
                 <div class="ov-pills">
-                  <span>Breaking 2v2</span><span>Open Style</span><span>Choreo</span><span>Rap Cypher</span>
+                  <span>Breaking 2v2</span><span>Open Style</span><span>Duo Showcase</span><span>Rap Cypher</span>
                   <span>DJ Scratch</span><span>Live Graffiti</span><span>Concert</span><span>Workshops</span>
                 </div>
               </div>
@@ -1260,7 +1260,7 @@
       parts.push(`
         <section class="doc-chapter">
           <div class="ch-head"><span>01</span><div><h2>ABOUT LIHF 2027</h2><p class="lao">ກ່ຽວກັບເທສະການ • 4 ແກນຫຼັກແຫ່ງວັດທະນະທຳຮິບຮອບລາວ</p></div></div>
-          <p class="doc-lead">Founded in 2017 by Fanglao Dance Studio, the Lao International Hip-Hop Festival (LIHF) enters its 9th edition in January 2027 at Khua Din Market, Vientiane — uniting Breaking, Open Style, Choreography, DJ Turntablism, Graffiti Art, Rap Cyphers, Headline Concerts, and Dance Workshops across 10+ ASEAN &amp; international nations.</p>
+          <p class="doc-lead">Founded in 2017 by Fanglao Dance Studio, the Lao International Hip-Hop Festival (LIHF) enters its 9th edition in January 2027 at Khua Din Market, Vientiane — uniting Breaking, Open Style, Duo Showcase, DJ Turntablism, Graffiti Art, Rap Cyphers, Headline Concerts, and Dance Workshops across 10+ ASEAN &amp; international nations.</p>
           <div class="doc-grid-2">
             ${data.aboutPillars.map((p) => `
               <article class="doc-card avoid-break">

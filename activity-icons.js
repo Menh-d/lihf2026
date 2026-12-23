@@ -6,7 +6,7 @@
  const timers=new Map();
  cards.forEach((card,i)=>{
   const cover=document.createElement('div');cover.className='activity-icon-intro';cover.setAttribute('aria-hidden','true');
-  const img=document.createElement('img');img.src=`assets/activity-icons/activity-${card.dataset.actId||i}.png`;img.alt='';img.decoding='async';
+  const img=document.createElement('img');img.src=card.dataset.icon||`assets/activity-icons/activity-${card.dataset.actId||i}.png`;img.alt='';img.decoding='async';
   cover.append(img);card.append(cover);card.classList.add('has-activity-icon');
  });
  const banner=section.querySelector('.acc-banner');

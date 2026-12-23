@@ -6993,6 +6993,27 @@ nav { height: 60px !important; padding: 0 !important; }
   to { transform: scale(1) translateY(0); opacity: 1; }
 }
 
+/* Keep the duo in frame under the wide modal crop. */
+#activity-detail-modal[data-activity="2"] #am-bg { background-position: center 23%; }
+#activity-detail-modal[data-activity="2"] #am-tagline {
+  font-family: 'Noto Sans Lao', sans-serif;
+  letter-spacing: normal;
+  line-height: 1.55;
+}
+@media (max-width: 760px) {
+  #activity-detail-modal .act-modal-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    flex-shrink: 0;
+  }
+  #activity-detail-modal .act-tab-btn {
+    white-space: normal;
+    letter-spacing: .025em;
+    padding: 9px 3px !important;
+    min-height: 42px;
+  }
+}
+
 /* Modal Banner Header */
 .act-modal-header {
   position: relative;
@@ -20554,7 +20575,7 @@ button.artist-track-play:hover .artist-play-circle,button.artist-track-play.play
 @media(prefers-reduced-motion:reduce){#battles .has-activity-icon>.notched-cover-wrap,#battles .has-activity-icon>.notched-card-info,.activity-icon-intro,.activity-icon-intro img{transition:none!important}}
 
 </style>
-<script src="activity-icons.js" defer></script>
+<script src="activity-icons.js?v=duo-1" defer></script>
 <style data-source="popup-frame.css">
 /* Shared sculpted frame: LIHF red, ivory and charcoal. */
 :is(.activity-modal-overlay,.guest-bio-modal,.benefits-matrix-modal-overlay,.d1-modal){background:rgba(15,8,8,.78)!important;backdrop-filter:blur(14px)!important;padding:24px!important}
@@ -22217,13 +22238,13 @@ html{scrollbar-gutter:stable}
             </div>
           </div>
 
-          <!-- ACTIVITY 03: Crew Choreography Showdown -->
-          <div class="act-card notched-card" data-act-id="2" role="button" tabindex="0">
+          <!-- ACTIVITY 03: Duo Showcase -->
+          <div class="act-card notched-card" data-act-id="2" data-icon="assets/activity-icons/duo.webp" role="button" tabindex="0">
             <div class="notched-cover-wrap">
               <div class="notched-cover">
-                <img src="assets/activities/act_choreo.webp" alt="Crew Choreography Showdown" class="notched-cover-bg" loading="lazy" />
+                <img src="assets/activities/act_duo.webp" alt="Duo Showcase" class="notched-cover-bg" loading="lazy" />
                 <div class="notched-badge-wrap">
-                  <span class="notched-badge">Mega Showcase</span>
+                  <span class="notched-badge">2 Dancers</span>
                 </div>
               </div>
               <div aria-hidden="true" class="notched-notch-block"></div>
@@ -22234,12 +22255,12 @@ html{scrollbar-gutter:stable}
               </span>
             </div>
             <div class="notched-card-info">
-              <h3 class="notched-card-title">Crew Choreography Showdown</h3>
-              <p class="notched-card-desc">Spectacular synchronized choreography showcase on the main festival stage with theatrical lighting and broadcast.</p>
+              <h3 class="notched-card-title">Duo Showcase</h3>
+              <p class="notched-card-desc">Two dancers take the main stage for an original routine lasting 3–4 minutes.</p>
               <ul class="notched-card-tags">
                 <li class="notched-card-tag">🏆 56M LAK Pool</li>
                 <li class="notched-card-tag">Day 2 Finals</li>
-                <li class="notched-card-tag">16 Elite Crews</li>
+                <li class="notched-card-tag">16 Duos</li>
               </ul>
             </div>
           </div>
@@ -24924,7 +24945,7 @@ html{scrollbar-gutter:stable}
             <div class="bento-slide" style="background-image: url('assets/hero/hero_bg_1.jpg');" data-label="Hero Festival Atmosphere"></div>
             <div class="bento-slide" style="background-image: url('assets/activities/act_breaking.webp');" data-label="Breaking 2v2 Battle"></div>
             <div class="bento-slide" style="background-image: url('assets/activities/act_openstyle.webp');" data-label="Open Style Freestyle"></div>
-            <div class="bento-slide" style="background-image: url('assets/activities/act_choreo.webp');" data-label="Crew Choreography"></div>
+            <div class="bento-slide" style="background-image: url('assets/activities/act_duo.webp');" data-label="Duo Showcase"></div>
             <div class="bento-slide" style="background-image: url('assets/activities/act_dj.webp');" data-label="DJ Turntablism"></div>
             <div class="bento-slide" style="background-image: url('assets/activities/act_graffiti.webp');" data-label="Graffiti Live Art"></div>
             <div class="bento-slide" style="background-image: url('assets/activities/act_rap.webp');" data-label="Rap 7-To-Smoke"></div>
@@ -25022,7 +25043,7 @@ html{scrollbar-gutter:stable}
           <div class="lihf-bento-tag-wrap">
             <span class="lihf-bento-tag">⚡ Breaking 2v2</span>
             <span class="lihf-bento-tag">🔥 Open Style</span>
-            <span class="lihf-bento-tag">💃 Choreo</span>
+            <span class="lihf-bento-tag">💃 Duo Showcase</span>
             <span class="lihf-bento-tag">🎤 Rap Cypher</span>
             <span class="lihf-bento-tag">🎧 DJ Scratch</span>
             <span class="lihf-bento-tag">🎨 Live Graffiti</span>
@@ -25478,16 +25499,16 @@ const battleData = [
   },
   {
     num: "03",
-    badge: "Category #03 • Team Showcase",
-    title: "Crew Competition",
+    badge: "Category #03 • Duo Showcase",
+    title: "Duo Showcase",
     prize: "🏆 56,000,000 LAK Prize Pool",
-    desc: "The largest prize pool battle of the festival. Teams of 5 to 8 dancers present 4-minute synchronized choreographies judged on execution, musicality, trick difficulty, and crowd reaction.",
-    comp: "16 Crews (120+ Dancers)",
-    format: "Full Stage Showcase",
+    desc: "Each duo performs an original routine lasting 3–4 minutes. Five judges score timing, partner work, creativity, difficulty, costume and crowd impact.",
+    comp: "16 Duos (32 Dancers)",
+    format: "3–4 Min Stage Routine",
     judge: "5 International Choreographers",
     sched: "Day 2 Prime Finale",
     bg: "linear-gradient(135deg,#3d0000 0%,#660000 50%,#1a0000 100%)",
-    label: "CREW SHOWDOWN"
+    label: "DUO SHOWCASE"
   },
   {
     num: "04",
@@ -26976,7 +26997,7 @@ window.addEventListener('load', () => {
 
 // ── 3D Tilt Tracking & Interactive Modal JS ──
 window.addEventListener('load', () => {
-  const battlesData = [{'id': 0, 'num': '01', 'tag': 'OPEN INTERNATIONAL', 'title': 'Breaking Battle 2v2', 'sub': 'Olympic-caliber B-Boy & B-Girl showdown featuring top dancers from ASEAN, Japan & Europe.', 'prize': '32,000,000 LAK Pool', 'img': 'assets/battle_breaking.jpg', 'desc': 'Open International 2v2 Breaking competition bringing together Olympic-caliber B-Boys and B-Girls across 10+ participating nations. Features high-energy 1-on-1 round-robin qualifiers leading to a high-voltage 2v2 knockout stage.', 'comp': '64 Dancers (32 Crews)', 'format': '1-on-1 Audition → Top 16 KO', 'judge': '3 WDSF Certified Judges', 'sched': 'Day 1 Qualifiers & Day 2 Finals'}, {'id': 1, 'num': '02', 'tag': 'OPEN STYLE FREESTYLE', 'title': 'Open Style Battle 2v2', 'sub': 'HipHop, Popping, Locking, Krump, and Waacking expressional street dance showdown.', 'prize': '27,000,000 LAK Pool', 'img': 'assets/battle_openstyle.jpg', 'desc': 'All-style 2v2 dance battle celebrating pure musicality, improvisation, and versatility. Dancers battle to unpredictable live DJ tracks across HipHop, Funk, House, and Electronic beats.', 'comp': '48 Dancers (24 Crews)', 'format': 'Cypher Audition → Top 16 KO', 'judge': '3 Regional Legends', 'sched': 'Day 1 Stage Showcase'}, {'id': 2, 'num': '03', 'tag': 'CHOREOGRAPHY SHOWDOWN', 'title': 'Crew Competition Showcase', 'sub': '5–8 Members Open — Synchronized high-impact choreography and team concept routines.', 'prize': '56,000,000 LAK Pool', 'img': 'assets/battle_crew.jpg', 'desc': 'The premier group performance spectacle of LIHF. Teams of 5 to 8 dancers present 3-minute choreographed concept routines evaluated on synchronization, musicality, difficulty, and stage presence.', 'comp': '16 Premier Dance Crews', 'format': '3-Min Stage Routine → Final Rank', 'judge': '5 International Panelists', 'sched': 'Day 2 Evening Main Stage'}, {'id': 3, 'num': '04', 'tag': 'LAO NATIONAL CYPHER', 'title': 'Rap 7-To-Smoke Cypher', 'sub': 'High-octane Lao MC cypher battle crowning the top lyricist of Laos.', 'prize': '7,000,000 LAK Pool', 'img': 'assets/battle_mc.jpg', 'desc': 'Fast-paced 7-To-Smoke rap cypher format where 8 top Lao rappers battle head-to-head in continuous 45-second rounds. First MC to achieve 7 consecutive wins takes the championship belt.', 'comp': '8 Selected Lao MCs', 'format': '7-To-Smoke Continuous Ring', 'judge': 'Legendary Lao Rappers & Audience Vote', 'sched': 'Day 1 Night Arena'}, {'id': 4, 'num': '05', 'tag': 'TURNTABLISM & SCRATCH', 'title': 'DJ Open Format Showdown', 'sub': 'Live vinyl scratching, beat juggling, and crowd control competition.', 'prize': '17,000,000 LAK Pool', 'img': 'assets/battle_dj.jpg', 'desc': "Battle of the turntables where Asia's best DJs compete in 6-minute routine sets demonstrating technical scratching, tone play, beat juggling, and crowd hyping ability.", 'comp': '12 Turntablist DJs', 'format': '6-Min Routine Set → Top 4 Finals', 'judge': 'Red Bull Thr33style Champions', 'sched': 'Day 2 Afternoon Stage'}, {'id': 5, 'num': '06', 'tag': 'AEROSOL LIVE GRAFFITI', 'title': 'Graffiti Art Canvas Battle', 'sub': "Live 8-hour mural competition under the theme 'HipHop Beyond Borders'.", 'prize': '15,000,000 LAK Pool', 'img': 'assets/battle_graffiti.jpg', 'desc': 'Street art mastery on giant 3x2 meter canvases. Artists execute live aerosol murals during the festival, judged on letter structure, color harmony, concept, and technique.', 'comp': '10 Featured Aerosol Artists', 'format': 'Live 8-Hour Canvas Creation', 'judge': 'Master Street Artists & Curator Panel', 'sched': 'Day 1 & Day 2 Outdoor Village'}, {'id': 6, 'num': '07', 'tag': 'FESTIVAL FINALE', 'title': 'Headline HipHop Concert', 'sub': '2-Night Concert Finale featuring top Lao headliners, regional & international guests.', 'prize': '3,000+ Audience Capacity', 'img': 'assets/battle_concert.jpg', 'desc': 'The grand finale concert experience uniting thousands of fans. Features live performances from top Lao HipHop artists, ASEAN guest stars, DJ sets, and official award ceremony.', 'comp': 'Headliner Acts & Regional Stars', 'format': 'Live Concert Festival Stage', 'judge': 'Festival Audience Experience', 'sched': 'Day 2 Finale Night'}];
+  const battlesData = [{'id': 0, 'num': '01', 'tag': 'OPEN INTERNATIONAL', 'title': 'Breaking Battle 2v2', 'sub': 'Olympic-caliber B-Boy & B-Girl showdown featuring top dancers from ASEAN, Japan & Europe.', 'prize': '32,000,000 LAK Pool', 'img': 'assets/battle_breaking.jpg', 'desc': 'Open International 2v2 Breaking competition bringing together Olympic-caliber B-Boys and B-Girls across 10+ participating nations. Features high-energy 1-on-1 round-robin qualifiers leading to a high-voltage 2v2 knockout stage.', 'comp': '64 Dancers (32 Crews)', 'format': '1-on-1 Audition → Top 16 KO', 'judge': '3 WDSF Certified Judges', 'sched': 'Day 1 Qualifiers & Day 2 Finals'}, {'id': 1, 'num': '02', 'tag': 'OPEN STYLE FREESTYLE', 'title': 'Open Style Battle 2v2', 'sub': 'HipHop, Popping, Locking, Krump, and Waacking expressional street dance showdown.', 'prize': '27,000,000 LAK Pool', 'img': 'assets/battle_openstyle.jpg', 'desc': 'All-style 2v2 dance battle celebrating pure musicality, improvisation, and versatility. Dancers battle to unpredictable live DJ tracks across HipHop, Funk, House, and Electronic beats.', 'comp': '48 Dancers (24 Crews)', 'format': 'Cypher Audition → Top 16 KO', 'judge': '3 Regional Legends', 'sched': 'Day 1 Stage Showcase'}, {'id': 2, 'num': '03', 'tag': 'DUO CHOREOGRAPHY', 'title': 'Duo Showcase', 'sub': 'Two dancers perform one original routine together on the main stage.', 'prize': '56,000,000 LAK Pool', 'img': 'assets/activities/act_duo.webp', 'desc': 'Each duo performs an original routine lasting 3–4 minutes. Five judges score timing, partner work, creativity, difficulty, costume and crowd impact.', 'comp': '16 Duos (32 Dancers)', 'format': '3–4 Min Stage Routine → Final Rank', 'judge': '5 International Panelists', 'sched': 'Day 2 Evening Main Stage'}, {'id': 3, 'num': '04', 'tag': 'LAO NATIONAL CYPHER', 'title': 'Rap 7-To-Smoke Cypher', 'sub': 'High-octane Lao MC cypher battle crowning the top lyricist of Laos.', 'prize': '7,000,000 LAK Pool', 'img': 'assets/battle_mc.jpg', 'desc': 'Fast-paced 7-To-Smoke rap cypher format where 8 top Lao rappers battle head-to-head in continuous 45-second rounds. First MC to achieve 7 consecutive wins takes the championship belt.', 'comp': '8 Selected Lao MCs', 'format': '7-To-Smoke Continuous Ring', 'judge': 'Legendary Lao Rappers & Audience Vote', 'sched': 'Day 1 Night Arena'}, {'id': 4, 'num': '05', 'tag': 'TURNTABLISM & SCRATCH', 'title': 'DJ Open Format Showdown', 'sub': 'Live vinyl scratching, beat juggling, and crowd control competition.', 'prize': '17,000,000 LAK Pool', 'img': 'assets/battle_dj.jpg', 'desc': "Battle of the turntables where Asia's best DJs compete in 6-minute routine sets demonstrating technical scratching, tone play, beat juggling, and crowd hyping ability.", 'comp': '12 Turntablist DJs', 'format': '6-Min Routine Set → Top 4 Finals', 'judge': 'Red Bull Thr33style Champions', 'sched': 'Day 2 Afternoon Stage'}, {'id': 5, 'num': '06', 'tag': 'AEROSOL LIVE GRAFFITI', 'title': 'Graffiti Art Canvas Battle', 'sub': "Live 8-hour mural competition under the theme 'HipHop Beyond Borders'.", 'prize': '15,000,000 LAK Pool', 'img': 'assets/battle_graffiti.jpg', 'desc': 'Street art mastery on giant 3x2 meter canvases. Artists execute live aerosol murals during the festival, judged on letter structure, color harmony, concept, and technique.', 'comp': '10 Featured Aerosol Artists', 'format': 'Live 8-Hour Canvas Creation', 'judge': 'Master Street Artists & Curator Panel', 'sched': 'Day 1 & Day 2 Outdoor Village'}, {'id': 6, 'num': '07', 'tag': 'FESTIVAL FINALE', 'title': 'Headline HipHop Concert', 'sub': '2-Night Concert Finale featuring top Lao headliners, regional & international guests.', 'prize': '3,000+ Audience Capacity', 'img': 'assets/battle_concert.jpg', 'desc': 'The grand finale concert experience uniting thousands of fans. Features live performances from top Lao HipHop artists, ASEAN guest stars, DJ sets, and official award ceremony.', 'comp': 'Headliner Acts & Regional Stars', 'format': 'Live Concert Festival Stage', 'judge': 'Festival Audience Experience', 'sched': 'Day 2 Finale Night'}];
 
   // 3D Tilt Effect on mousemove
   const cards = document.querySelectorAll('.tilt-card');
@@ -27052,10 +27073,10 @@ window.addEventListener('load', () => {
       comp: "48 Dancers (24 Crews)", format: "Cypher → Top 16 KO", judge: "3 Regional Legends", sched: "Day 1 Stage Showcase"
     },
     {
-      id: 2, num: "03", tag: "CHOREOGRAPHY SHOWDOWN", title: "Crew Competition Showcase",
-      prize: "🏆 56,000,000 LAK POOL", img: "assets/battle_crew.jpg",
-      desc: "Synchronized group choreography performance spectacle. Teams of 5 to 8 dancers present 3-minute concept routines.",
-      comp: "16 Premier Dance Crews", format: "3-Min Stage Routine", judge: "5 Int'l Panelists", sched: "Day 2 Main Stage"
+      id: 2, num: "03", tag: "DUO CHOREOGRAPHY", title: "Duo Showcase",
+      prize: "🏆 56,000,000 LAK POOL", img: "assets/activities/act_duo.webp",
+      desc: "Each duo performs an original routine lasting 3–4 minutes. Five judges score timing, partner work, creativity, difficulty, costume and crowd impact.",
+      comp: "16 Duos (32 Dancers)", format: "3–4 Min Stage Routine", judge: "5 Int'l Panelists", sched: "Day 2 Main Stage"
     },
     {
       id: 3, num: "04", tag: "LAO NATIONAL CYPHER", title: "Rap 7-To-Smoke Cypher",
@@ -27856,32 +27877,32 @@ function replayLogoIntro(){
     {
       id: 2,
       num: "03",
-      badge: "CATEGORY #03 • CHOREOGRAPHY MEGA SHOWCASE",
+      badge: "CATEGORY #03 • DUO CHOREOGRAPHY",
       prize: "🏆 56,000,000 LAK POOL",
-      title: "Crew Competition (5–8 Members)",
-      tagline: "Synchronized Theatrical Group Choreography Championship",
-      img: "assets/activities/act_choreo.webp",
-      statComp: "16 Premier Mega Crews",
+      title: "Duo Showcase",
+      tagline: "ການແຂ່ງຂັນເຕັ້ນເປັນຄູ່ • 2 ຄົນຕໍ່ທີມ • 3–4 ນາທີຕໍ່ຄູ່",
+      img: "assets/activities/act_duo.webp",
+      statComp: "16 Duos (32 Dancers)",
       statVenue: "Main Concert Stage",
       statAud: "Thousands of Cheering Fans",
       statMedia: "4K YouTube Choreography Video",
-      overviewP1: "The Crew Competition is the most theatrical and visually spectacular segment of LIHF. Teams of 5 to 8 dancers present meticulously rehearsed 3-to-4-minute routines featuring intricate formations, theatrical storylines, stunt lifts, and synchronized precision. This category attracts massive fan clubs, schools, and families cheering for their favorite teams.",
+      overviewP1: "Each pair takes the main stage for one original routine lasting 3–4 minutes. The two dancers can mirror each other, trade the lead or move in unison. Judges look for precise timing and how the partners build a shared idea through movement.",
       highlights: [
-        "16 premier mega-crews from Laos, Thailand, and Vietnam competing on a world-class stage",
+        "16 duos from Laos, Thailand and Vietnam",
         "Highest total prize purse in the entire festival (56,000,000 LAK total)",
         "Broadcast-grade stage lighting, LED background visual synchronicity, and line-array audio",
         "Guaranteed packed auditorium with high emotional engagement and community pride"
       ],
       rulesFlow: [
-        { num: "01", title: "Concept Routine Showcase (3–4 Min)", desc: "Each crew performs an original synchronized routine. Minimum 5 dancers, maximum 8 dancers on stage." },
-        { num: "02", title: "Technical Scoring", desc: "5 international judges evaluate routines across choreography difficulty, staging, synchronization, and concept." },
-        { num: "03", title: "Top 3 Podium Celebration", desc: "Top 3 highest-scoring crews awarded grand trophies and cash prizes on the festival main stage." }
+        { num: "01", title: "One Routine per Duo (3–4 Min)", desc: "Exactly two dancers take the stage together. Each pair performs one original routine lasting 3–4 minutes." },
+        { num: "02", title: "Technical Scoring", desc: "Five judges score each routine using the criteria below. For partner work, they look at shared timing, transitions and how the dancers respond to each other." },
+        { num: "03", title: "Top 3 Duos", desc: "The three highest-scoring duos receive trophies and cash prizes on the main stage." }
       ],
       judgingText: "Judged by a panel of 5 international dance directors and renowned choreographers:",
-      criteria: ["Synchronization & Formations (30%)", "Choreography Creativity (25%)", "Stage Stunts & Difficulty (20%)", "Costume & Thematic Concept (15%)", "Crowd Impact (10%)"],
+      criteria: ["Synchronization & Partner Work (30%)", "Choreography Creativity (25%)", "Technical Difficulty & Execution (20%)", "Costume & Thematic Concept (15%)", "Crowd Impact (10%)"],
       timeline: [
         { day: "Day 2 (Sun 24 Jan 2027)", time: "11:00 – 14:00", event: "Stage Rehearsals & Sound Checks" },
-        { day: "Day 2 (Sun 24 Jan 2027)", time: "18:00 – 20:30", event: "Main Stage Competition & Awards" }
+        { day: "Day 2 (Sun 24 Jan 2027)", time: "18:00 – 20:30", event: "Duo Showcase & Awards" }
       ],
       prizes: [
         { place: "🥇 1st Place Champion", amt: "30,000,000 LAK", note: "Grand Championship Cup + Medals" },
@@ -27891,7 +27912,7 @@ function replayLogoIntro(){
       sponsorIntro: "This is the flagship main-stage asset. Sponsors enjoy unrivaled exposure before thousands of captivated spectators:",
       sponsorIdeas: [
         { title: "Main Stage Title Ownership", desc: "Stage named as '[Sponsor Name] Main Stage' with permanent LED branding throughout the broadcast." },
-        { title: "Crew Behind-the-Scenes Vlogs", desc: "Exclusive video series documenting crew rehearsals and preparations, presented by sponsor." }
+        { title: "Duo Rehearsal Diaries", desc: "A sponsor presents short videos of each pair developing and rehearsing their routine." }
       ]
     },
     {
@@ -28115,6 +28136,7 @@ function replayLogoIntro(){
     if (!a) return;
 
     // Header info
+    modal.dataset.activity = a.id;
     document.getElementById('am-bg').style.backgroundImage = `url('${a.img}')`;
     document.getElementById('am-badge').innerText = a.badge;
     document.getElementById('am-prize').innerText = a.prize;
@@ -29925,7 +29947,7 @@ function replayLogoIntro(){
 
 <script src="site-polish.js" defer></script>
 <script src="page-controller.js" defer></script>
-<script src="pdf-export.js" defer></script>
+<script src="pdf-export.js?v=duo-1" defer></script>
 </body>
 </html>
 
