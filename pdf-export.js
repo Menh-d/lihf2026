@@ -301,10 +301,10 @@
             <div class="cover-ribbons">
               <div class="rib rib-y">
                 <img src="${data.assets.ribbonLogo}" alt="">
-                <b>23–24 JANUARY 2027</b>
+                <b>6–7 FEBRUARY 2027</b>
                 <span>TWO DAYS / ONE MOVEMENT</span>
                 <img src="${data.assets.ribbonLogo}" alt="">
-                <b>23–24 JANUARY 2027</b>
+                <b>6–7 FEBRUARY 2027</b>
               </div>
               <div class="rib rib-r">
                 <img src="${data.assets.ribbonLogo}" alt="">
@@ -321,8 +321,8 @@
               </div>
               <div class="cover-date-box">
                 <div class="k-lbl">FESTIVAL DATES</div>
-                <strong>23–24 JAN 2027</strong>
-                <span>SATURDAY – SUNDAY · 23–24 ມັງກອນ 2027 (2 ມື້ເຕັມ)</span>
+                <strong>6–7 FEB 2027</strong>
+                <span>SATURDAY – SUNDAY · 6–7 ກຸມພາ 2027 (2 ມື້ເຕັມ)</span>
               </div>
               <div class="cover-venue-box">
                 <div class="k-lbl">OFFICIAL VENUE</div>
@@ -712,11 +712,11 @@
               <div class="ov-tall">
                 <img src="${data.assets.bentoHero}" alt="Flagship">
                 <div class="ov-tall-body">
-                  <div class="ov-meta">23–24 JANUARY 2027 · KHUA DIN MARKET · ZONE D-E</div>
+                  <div class="ov-meta">6–7 FEBRUARY 2027 · KHUA DIN MARKET · ZONE D-E</div>
                   <h3>LAO INTERNATIONAL HIP-HOP FESTIVAL 2027</h3>
                   <p>Uniting 10,000+ passionate attendees, Olympic-tier breakers from 10+ nations, live concert headliners, graffiti artists, and high-impact brand activations.</p>
                   <div class="ov-4">
-                    <div><b>2 DAYS</b><span>23–24 Jan Nights</span></div>
+                    <div><b>2 DAYS</b><span>6–7 Feb Nights</span></div>
                     <div><b>10,000+</b><span>Expected Fans</span></div>
                     <div><b>10+</b><span>ASEAN Nations</span></div>
                     <div><b>159M</b><span>LAK Prize Pool</span></div>
@@ -1226,7 +1226,7 @@
             <h1>LAO INTERNATIONAL<br>HIP-HOP FESTIVAL <span>2027</span></h1>
             <p class="lao doc-cover-la">ເທສະການຮິບຮອບສາກົນລາວ 2027 • ຂໍ້ສະເໜີໂຄງການ ແລະ ແພັກເກດຜູ້ສະໜັບສະໜູນສະບັບສົມບູນ</p>
             <div class="doc-cover-facts">
-              <div><small>FESTIVAL DATES</small><strong>23–24 January 2027</strong><span class="lao">23–24 ມັງກອນ 2027 (ເສົາ – ອາທິດ)</span></div>
+              <div><small>FESTIVAL DATES</small><strong>6–7 February 2027</strong><span class="lao">6–7 ກຸມພາ 2027 (ເສົາ – ອາທິດ)</span></div>
               <div><small>OFFICIAL VENUE</small><strong>Khua Din Market · Zone D-E</strong><span class="lao">ຕະຫຼາດຂວາດິນ · 798 m² (70×11.4m) · 24 ບູທ</span></div>
               <div><small>ORGANIZER</small><strong>Fanglao Dance Studio</strong><span class="lao">ຟັງລາວ ແດນສ໌ ສະຕູດິໂອ (Est. 2013)</span></div>
             </div>
@@ -1260,7 +1260,7 @@
       parts.push(`
         <section class="doc-chapter">
           <div class="ch-head"><span>01</span><div><h2>ABOUT LIHF 2027</h2><p class="lao">ກ່ຽວກັບເທສະການ • 4 ແກນຫຼັກແຫ່ງວັດທະນະທຳຮິບຮອບລາວ</p></div></div>
-          <p class="doc-lead">Founded in 2017 by Fanglao Dance Studio, the Lao International Hip-Hop Festival (LIHF) enters its 9th edition in January 2027 at Khua Din Market, Vientiane — uniting Breaking, Open Style, Duo Showcase, DJ Turntablism, Graffiti Art, Rap Cyphers, Headline Concerts, and Dance Workshops across 10+ ASEAN &amp; international nations.</p>
+          <p class="doc-lead">Founded in 2017 by Fanglao Dance Studio, the Lao International Hip-Hop Festival (LIHF) enters its 9th edition in February 2027 at Khua Din Market, Vientiane — uniting Breaking, Open Style, Duo Showcase, DJ Turntablism, Graffiti Art, Rap Cyphers, Headline Concerts, and Dance Workshops across 10+ ASEAN &amp; international nations.</p>
           <div class="doc-grid-2">
             ${data.aboutPillars.map((p) => `
               <article class="doc-card avoid-break">
@@ -1596,7 +1596,7 @@
         <section class="doc-chapter avoid-break">
           <div class="ch-head"><span>08</span><div><h2>360° EXECUTIVE OVERVIEW</h2><p class="lao">ສະຫຼຸບພາບລວມເທສະການ LIHF 2027 ໃນມຸມມອງຜູ້ບໍລິຫານ</p></div></div>
           <div class="doc-grid-4">
-            <div class="doc-kpi-card"><span class="dk-num">2 Days</span><strong>Festival Duration</strong><p>23–24 January 2027 (Sat–Sun)</p></div>
+            <div class="doc-kpi-card"><span class="dk-num">2 Days</span><strong>Festival Duration</strong><p>6–7 February 2027 (Sat–Sun)</p></div>
             <div class="doc-kpi-card"><span class="dk-num">10,000+</span><strong>On-Ground Fans</strong><p>78% Gen-Z &amp; Young Urbanites (16–28)</p></div>
             <div class="doc-kpi-card"><span class="dk-num">10M+</span><strong>Media Reach</strong><p>4K Livestreams, TikTok, Reels &amp; PR</p></div>
             <div class="doc-kpi-card"><span class="dk-num">159M LAK</span><strong>Prize Purse</strong><p>8 Olympic &amp; Street Culture Pillars</p></div>
